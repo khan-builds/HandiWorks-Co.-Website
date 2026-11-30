@@ -18,7 +18,7 @@ as branch `LZ-C5.2`.
 | [To do](#to-do) | Every open item, with who owes it. |
 | [Design changes](#design-changes) | A dated log of what changed, and the choices made without asking. |
 | [The hand on the homepage](#the-hand-on-the-homepage) | Where its shape and its motion come from, and how to rebuild it when the CAD changes. |
-| [Simulator](#simulator) | The six guided steps: their files, and how to add a step. |
+| [Simulator](#simulator) | The seven guided steps: their files, and how to add a step. |
 | [Theme](#theme) | Colours, type, building blocks, motion, and the wording from the team poster. |
 | [The plan](#the-plan) | What the site has to do, the decisions, the rules, and the prompts still in use. |
 | [Prompts already run](#prompts-already-run) | Prompts 1 to 7, kept for the record. |
@@ -262,19 +262,35 @@ the merge: the small finger" under [Design changes](#design-changes). It changes
 change to the simulator was in the working folder at the time and was left out, one word
 of `index.html` included. `dist/` in the working folder at 20:38, the 23 `home-*` pictures
 taken at 20:39 and the offline copy `cad-finger.zip` were built from it before the
-commit.
+commit. That copy was deleted at 21:22, when `lift-step.zip` took its place: see the
+offline copies further down.
 
 **The thirty-sixth commit, made, pushed and merged after that, is the "Student dashboard"
 renamed "Dashboard"**: "Call the student dashboard just Dashboard". Lingbo asked for the
 rename and then said "push and merge it all with main". The name is Claude's. It is the
 entry "after that" under [Design changes](#design-changes): one line each in
 `src/components/Nav.astro`, `index.html`, `src/pages/dashboard/student.astro` and
-`src/pages/signin.astro`, and this file. GitHub's `LZ-C5.2` ends at it, and it is the last
-commit in `main` after pull request 8. Another session's simulator step was in the working
+`src/pages/signin.astro`, and this file. GitHub's `LZ-C5.2` ended at it until the
+thirty-seventh, and it is the last commit in `main` after pull request 8. Another session's simulator step was in the working
 folder and was left out, because Lingbo had not seen it: the committed homepage says "Six
 short steps" and the committed dashboard page "Six steps", where the working folder's
 files said "Seven". It was built and checked in a private copy of the folder; `dist/` and
 the pictures in the working folder at the time held the simulator step as well.
+
+**The thirty-seventh commit, made and pushed after pull request 8, is the simulator's
+seventh step**: "Add a parallelogram lift to the simulator, so the four-bar and the six-bar
+show their use". Lingbo asked for a step after the four-bar and the six-bar that shows their
+use. Pull request 8 left it out because Lingbo had not yet seen it; given the report and the
+pictures, Lingbo said "push to the branch". The name is Claude's, offered in that report. It
+is the entry "the same evening: the simulator's new step 5" under
+[Design changes](#design-changes). It changes `src/scripts/sim/steps.ts` (the step, and one
+paragraph of the step after it), `src/scripts/sim/sim.ts`, `src/pages/lessons/simulator.astro`,
+the word "six" in `src/pages/lessons/[track]/index.astro`, `src/pages/lessons/teachers.astro`,
+`src/pages/dashboard/student.astro` and `index.html`, and this file and the root `README.md`.
+GitHub's `LZ-C5.2` ends at it, and it is not in `main`: the live site's simulator has six
+steps until Lingbo asks for another merge. `dist/` as built at 21:15, the pictures in
+`screenshots/rehearsal/` and `screenshots/sim-lift/`, and the offline copy `lift-step.zip`
+were made from it before the commit, and are that commit's site.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -345,7 +361,7 @@ Roadmap is a section of Team.
 | The Kit | Since 2026-11-23, the hand and one finger of Final v3 from the CAD, in the homepage's colours, with Final v3's numbers beside them. Since 2026-11-24 the circuit from the final prototype poster, redrawn as a diagram; the earlier poster's two-motor testing table is gone. | Final v3 is not printed. The final carriage and lead screw were not uploaded, so the CAD assumes them and the page says only "a lead screw". "What is in the box" is a draft. The circuit is redrawn from the poster picture: Clarence's own file would replace it, and nobody on the team has checked the redrawing. |
 | Lessons | Since 2026-11-29 the front page of a section that also holds the Simulator (`/lessons/simulator/`) and For teachers (`/lessons/teachers/`): a contents list under the title, all four lessons in one numbered list (Lesson 1 live, Lessons 2 to 4 "Coming soon"), then a section for the Simulator and one for For teachers. The Intermediate track is one sentence. | Titles for lessons 3 and 4. |
 | Lesson 1 | Billy's lesson from `version-1`: five CAD steps, wiring, the sketch and its download, questions, teacher notes. Every page says "Draft · under team review". Since 2026-11-23 the five step models are the Final v3 finger, cut at five stages, and the lesson gives the finger's length as 291 mm. | Incomplete, in Lingbo's words on 2026-11-21. Its words are Billy's, written for an older finger, and still teach a servo. Billy has not seen the new step models. Team review (prompt 11). Wiring diagram is a labelled placeholder. No slides link. |
-| Sign in, dashboards | Two roles, a made-up class of 20, "Demo data" on both dashboards, Assign visibly switched off. The student dashboard's "Practice" section opens the Simulator: six guided steps for Lesson 1, from a see-saw to the finger of the hand; since 2026-11-29 that page is in Lessons and opens for anyone. See [Simulator](#simulator). | The simulator has not been used by hand in a real browser. Lingbo has not seen its wording or its questions. |
+| Sign in, dashboards | Two roles, a made-up class of 20, "Demo data" on both dashboards, Assign visibly switched off. The student dashboard's "Practice" section opens the Simulator: seven guided steps for Lesson 1, from a see-saw to the finger of the hand (six in `main`: step 5, "A parallelogram lift", was added on 2026-11-29 in the thirty-seventh commit, which is on `LZ-C5.2` only); since 2026-11-29 that page is in Lessons and opens for anyone. See [Simulator](#simulator). | The simulator has not been used by hand in a real browser. Lingbo has not said anything about its wording or its questions. The new step 5 was pushed on Lingbo's word, with no comment on it yet. |
 | Roadmap | Since 2026-11-25 a section of the Team page, "Roadmap" (`/team/#next`); `/roadmap/` sends the reader there. It holds the four next steps from the final prototype poster, in the poster's words, as numbered points (on a page of their own from 2026-11-24). From 2026-11-21 until then the page was empty on purpose. | A fuller roadmap. Lingbo writes it later. Lingbo has not said the poster's four steps should stand here: see [Design changes](#design-changes). |
 | Team | Names and roles from the poster, each person's email, initials for photos, the one line about NYU Tandon, and since 2026-11-25 the roadmap. | Bios and photos. |
 | Every page | The HandiWorks mark in the nav, the footer and the browser tab, traced from the poster. Under Contact in the footer, all four people's addresses. | The real logo file. |
@@ -364,7 +380,8 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. |
+| `sim-lift/` | The simulator's new step 5, "A parallelogram lift", 2026-11-29, from the same build. `lift-six-positions-1440.png`: the stage with the four-bar above and the six-bar below, each at the bottom, part way and the top of its travel. `step-5-four-bar-1440.png` and `step-5-six-bar-1440.png`: the whole page. `step-5-four-bar-390.png` and `step-5-six-bar-390.png`: on a phone. `step-4-before-it-1440.png` and `step-6-new-words-1440.png`: the steps on either side. `lessons-page-simulator-section-1440.png`: the Lessons page's list of the seven steps. |
 | `vex-prices/` | The Problem with VEX's row filled in, 2026-11-29. `crop-table-1440.png` and `crop-table-390.png`: the comparison at both widths. `crop-window-costs-1440.png`: "How we compare" open, at the cost to go further and the rules. `window-1440.png` and `window-390.png`: the whole window. `problem-1440.png`, `problem-390-a.png`, `-b.png`: the whole page. |
 | `progress-finger/` | The row under the homepage story's words, taken again at 20:42 on 2026-11-29 with the finger traced from the CAD. `progress-finger-enlarged.png`: the finger drawn by hand (the thirty-third commit) above and the CAD's outline below, each four times its size with all four parts lit. `words-column-before-and-now.png`: the words' column on the first screen and at "Build one finger", with the four dashes above and as it is now below. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. |
 | `compact-words/` | The homepage story as it stood on the night of 2026-11-29 (the thirtieth commit), before the row under the words changed, against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
@@ -383,16 +400,28 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**Two offline copies are kept since 20:51 on 2026-11-29.** The newer,
-`~/workspace/HelpingHand-site-offline-2026-11-29-cad-finger.zip` (18 MB), is the copy in the
-next paragraph with one file different, the homepage: it has the small finger under the
-words traced from the CAD, the thirty-fifth commit, made after the merge that day and not in
-`main`. Its 41 site files are `dist/` as built at 20:38, compared file by file after
-unzipping; line 2 of its `HOW-TO-OPEN.txt` says what it holds. It was not put through the
-full check below. Open it to see the newest homepage; open the other to see exactly what
-is live. Lingbo's word was to keep one copy: say which, and the other goes.
+**Two offline copies are kept.** The newer,
+`~/workspace/HelpingHand-site-offline-2026-11-29-lift-step.zip` (18 MB), was built on
+2026-11-29 at 21:21 from `dist/` as built at 21:15. It is the working folder's site at that
+time: the thirty-sixth commit, which is the site in `main` after pull request 8 (the small
+finger under the homepage's words traced from the CAD, and "Dashboard" for "Student
+dashboard"), plus the simulator's seventh step, which was not committed then and is the
+thirty-seventh commit: the copy is that commit's site. Its 41 site
+files are that `dist/`, compared file by file after unzipping. Served by its own `serve.py`
+and opened in headless Chrome: the Simulator opened on step 5 and on step 7, the six-bar was
+dragged to the top (277 up), Lessons listed seven step links in the site's own font, the
+one-click student link landed on a page titled "Dashboard", and Home loaded, with no script
+error. It was not put through the full check below. Line 2 of its `HOW-TO-OPEN.txt` says what
+it holds, and the demo path in that file says "Dashboard"; the rest of the file, `serve.py`
+and VEX's manual are the earlier copy's. Open it to see the newest site, the new simulator
+step included. The site that is live is this copy without that step.
 
-**The offline copy of the site that is live is
+It took the place of `~/workspace/HelpingHand-site-offline-2026-11-29-cad-finger.zip` (built
+at 20:51, the thirty-fifth commit's site), which was deleted at 21:22: the two sessions at
+work agreed it, since this copy holds everything that one held. Lingbo's word was to keep one
+copy; the older one below is kept only until Lingbo says which goes.
+
+**The offline copy of the site that was live until pull request 8 is
 `~/workspace/HelpingHand-site-offline-2026-11-29-vex-prices.zip`** (18 MB), built on
 2026-11-29 at 20:32. It holds the same site as the thirty-fourth commit and as `main` after
 pull request 7. It was built before that commit, from a clean copy of the thirty-third
@@ -714,6 +743,11 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
   Lesson 1's "Before class" note and For teachers both need it: a class of 24 is six hands.
 - [ ] **Billy: the "Change it" step** at the end of Lesson 1's CAD part, added on
   2026-11-25, and whether the part still fits one session at 55 minutes.
+- [ ] **Lingbo: a look at the simulator's new step 5, "A parallelogram lift"**, added on
+  2026-11-29. It is the thirty-seventh commit, pushed to `LZ-C5.2` when Lingbo said "push to
+  the branch", and not in `main`: the pictures are in `screenshots/sim-lift/`, and the offline
+  copy `lift-step.zip` has it to drag. Still open: what Lingbo thinks of it, and whether it
+  goes into `main`. Its words are Claude's; Billy has not read them either.
 - [ ] **Lingbo:** titles and one-line summaries for Lessons 2 to 4. The site and Billy's
   branch disagree. Goes on Lessons. Lesson 2 still promises a gear train, which the hand
   does not have: its page says where the gears go is not decided.
@@ -817,6 +851,82 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-29, the same evening: the simulator's new step 5, a parallelogram lift
+
+Lingbo: "for the simutor page: the four bar and six bar dont make much sense as you cant
+see the use. So therefore after the original introduction of both add in one after where the
+four bar and six bar are forced to be made out of parallelograms and demonstrate its usage in
+linear movement". No question was asked back.
+
+**What changed.** The Simulator has seven steps. The new one is step 5, "A parallelogram
+lift". It comes after "A four-bar" (step 3) and "A six-bar" (step 4), which are as they
+were. "A double reverse four-bar" is now step 6 and the finger of the hand is step 7.
+
+| Step 5 | |
+|---|---|
+| The drawing | An upright tower with two pins (the frame), arms out to its right, an end bar with a platform on it, and a box on the platform. Opposite bars are the same length, so every loop is a parallelogram |
+| What the student moves | The platform: by dragging it, with the slider, or with Play. The arms turn through 50°, from 18° below level to 32° above |
+| The one thing to change | Two buttons, "Four-bar" and "Six-bar". The four-bar is the tower, two arms and the end bar. The six-bar has an upper arm twice as long, an upright between the two arms, a top arm and the end bar: two parallelograms that share two bars. A sentence under the buttons counts the bars |
+| What the stage says | "arms turned 22°" in its top left corner. Beside the platform, how far it has risen ("62 up") and "tilt 0°". A dashed line along the platform's path |
+| What to notice | "The arms turn, but the platform never tilts. The six-bar carries it twice as far for the same turn." |
+| The question | For the same turn of the arms, how far the six-bar lifts the platform next to the four-bar. Twice as far: 277 against 138 at the top |
+
+The use it shows is the one in its second paragraph: "That is a robot's lift arm: it carries
+a load up without tipping it."
+
+What changed with it:
+
+| Where | What |
+|---|---|
+| Step 6, "A double reverse four-bar" | Its first paragraph. It was "Make a four-bar whose opposite bars are the same length. It is a parallelogram, and it stays one however it moves, so the bar at its end never tilts." Step 5 now says that, so it is "The lift in the last step keeps its platform level, but swings it out along an arc as it rises.", and the second paragraph begins "Stack a second parallelogram on top that folds the opposite way, and the two swings cancel." Its drawing, its question and what to notice are as they were |
+| The word "six" | "Seven" in seven places: the Simulator page's line under its title and its description, the Lessons page ("Seven steps, from a see-saw to the finger."), For teachers, the student dashboard twice, and Home's simulator card (one word of `index.html`). The Lessons page's list of the steps and its "7 steps, no kit needed" come from the list of steps and changed by themselves |
+| `src/scripts/sim/sim.ts` | The number of steps is no longer written into it. It had "All six answered.", the finger as step number 5 in six places, and `#step-1` to `#step-6` as the only links it knew. All of it now follows the list in `steps.ts` |
+| The step buttons on a phone | Seven did not fit one row at 390 px wide: the seventh sat alone on a second row. On a phone they now share one row, 44 px each at 390 wide, 41 at 360 and 35 at 320. On a laptop nothing changed |
+
+Links to a step by its number still land where they did: the new step is after step 4, and
+the only such link on the site is Lesson 1's "Change it", to step 3.
+
+**"Linear movement".** A four-bar or a six-bar made of parallelograms does not carry its end
+bar along a straight line. It keeps the end bar upright and carries it round a circle. So
+step 5 shows what it does do, a lift that stays level, with the path drawn as the arc it is,
+and step 6 then says what makes the line straight: a second parallelogram that folds the
+other way, so the two swings cancel. Steps 5 and 6 together are the answer to "its usage in
+linear movement".
+
+**Checked.** On the built site in headless Chrome, with a real mouse for the drags. The seven
+links `#step-1` to `#step-7` each open their step, and a link to a step that does not exist
+opens step 1. On step 5: the platform follows a drag in both linkages and stops at the two
+ends; the same turn gives 138 up on the four-bar and 277 on the six-bar; a wrong answer
+and then the right one are marked; Play runs and stops. All seven answered gives "All seven
+answered." No script error. No sideways scroll at 1440, 1280, 1024, 480, 390, 360 and 320 px
+wide, and no label leaves the stage or sits on a bar at the bottom, the middle or the top of
+the travel, at 1440 and at 390. `astro check`: no errors.
+
+Pictures, in `screenshots/sim-lift/`: `lift-six-positions-1440.png` (the stage with the
+four-bar above and the six-bar below, each at the bottom, part way and the top),
+`step-5-four-bar-1440.png` and `step-5-six-bar-1440.png` (the whole page),
+`step-5-four-bar-390.png` and `step-5-six-bar-390.png` (on a phone),
+`step-4-before-it-1440.png` and `step-6-new-words-1440.png` (the steps on either side), and
+`lessons-page-simulator-section-1440.png` (the Lessons page's list of the seven).
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| One new step with two buttons | "add in one after": one step, after both. The buttons keep the tower and the first arms where they are, so the six-bar is seen growing out of the four-bar | Two steps, one after the four-bar and one after the six-bar |
+| The six-bar is the lift a robotics team calls a six-bar: the four-bar with its upper arm doubled and a second parallelogram past the first | It has six bars and one way to move, its two loops share bars as step 4's do, and its use is the four-bar's with twice the reach | Step 4's own six-bar with its lengths made equal. Its three bars then swing together like the rods on a train's wheels, level, with nothing to carry |
+| "Linear movement" is a level lift along an arc, and the straight line is left to step 6 | It is what the linkage does. The paragraph above says why | A drawing that moves its platform in a straight line, which a parallelogram four-bar cannot do |
+| A box on a platform | The complaint was that the use could not be seen. A load that stays upright is the use | The bare linkage with its angles |
+| Step 6's first paragraph was rewritten | It introduced the parallelogram as new, which step 5 has just done | Leaving it, and saying the same thing twice |
+| The arms' angle is written in the stage's top left corner | On a phone's stage a label anywhere near the arms is crossed by a bar at some position. It was tried under the lower arm and under the tower first | A label that travels with the arm |
+| The four-bar fills the left half of the stage | The stage is sized for the six-bar's reach, and both are drawn at one scale so the reach can be compared | Each linkage drawn to fill the stage, which hides that one reaches twice as far |
+| The comparison on The Problem was not touched | It was not asked for. Of its 49 concepts HelpingHand has no rating for number 25, "Arms and lifting mechanisms", and this step would now be the evidence for one | Rating it "Explained" in `src/data/ratings.ts`, which changes a number on The Problem |
+
+**Not done.** Seen as frames from headless Chrome only: nobody has dragged it by hand in a
+real browser. Its words and its question are Claude's, and nobody on the team has read them.
+It is the thirty-seventh commit, on `LZ-C5.2` only: it was left out of pull request 8, and it
+is not in `main`.
+
 ### 2026-11-29, after that: the "Student dashboard" is called "Dashboard"
 
 Lingbo: "rename "student dashboard" to just "dashboard"". Three places on the site showed
@@ -841,8 +951,8 @@ a student's nav button says "Dashboard", a teacher's still says "Teacher dashboa
 | The page's address stays `/dashboard/student/` | A name was asked for; a new address would break every link to the page | `/dashboard/` |
 | This file still says "the student dashboard" where it tells the two pages apart | It is a description there, not the page's name | Rewording twenty passages of the record |
 
-Not changed: `HOW-TO-OPEN.txt` in the offline copies still lists "student dashboard" in the
-demo path. It is the thirty-sixth commit and went into `main` with pull request 8 the same
+Not changed: `HOW-TO-OPEN.txt` in the older offline copy, `vex-prices.zip`, still lists
+"student dashboard" in the demo path; the newer copy's, `lift-step.zip`, says "Dashboard". It is the thirty-sixth commit and went into `main` with pull request 8 the same
 night.
 
 ### 2026-11-29, after the merge: the small finger under the homepage's words traced from the CAD
@@ -3411,25 +3521,42 @@ for the rules above.
 `/lessons/simulator/`, a page of Lessons since 2026-11-29: reached from the Lessons page,
 the footer, Home, Lesson 1's "Change it" step, and the "Simulator" section of the student
 dashboard. It opens for anyone. Until that day it was `/dashboard/student/simulator/` and
-opened only for the student role. Six guided steps for Lesson 1. It is marked "Demo".
+opened only for the student role. Seven guided steps for Lesson 1, since 2026-11-29 (six
+until then). It is marked "Demo".
+
+| Step | What it is |
+|---|---|
+| 1. A see-saw | A lever on a pin, and where the pin is |
+| 2. Two see-saws and a rod | A rod carrying the motion from one lever to the next |
+| 3. A four-bar | A crank that goes round and a far bar that rocks. Lesson 1's "Change it" links here |
+| 4. A six-bar | A second loop hung on the first |
+| 5. A parallelogram lift | The four-bar and the six-bar with opposite bars the same length: a lift that keeps its load level. Two buttons choose which. Added 2026-11-29 |
+| 6. A double reverse four-bar | Two parallelograms folding opposite ways: the platform goes straight up |
+| 7. The finger of the hand | The CAD's own finger, lit one loop at a time, with the 3D finger under it |
 
 | File | What |
 |---|---|
 | `src/pages/lessons/simulator.astro` | The page: its markup and its styles (every class starts with `sim`). |
-| `src/scripts/sim/steps.ts` | Steps 1 to 5. Each is a title, two sentences, what to notice, one question, and a small machine worked out with circles. |
-| `src/scripts/sim/finger.ts` | Step 6: the finger of the hand, with its pins found from the CAD's tables. |
+| `src/scripts/sim/steps.ts` | Steps 1 to 6. Each is a title, two short paragraphs, what to notice, one question, and a small machine worked out with circles. A step may have buttons for the one thing to change (`choices`) and a sentence about the choice that is showing (`says`): step 5 does. |
+| `src/scripts/sim/finger.ts` | Step 7, always the last: the finger of the hand, with its pins found from the CAD's tables. Its buttons and their sentences name steps 1, 3 and 4 by number. |
 | `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. |
-| `src/scripts/hand/view.ts` | The 3D finger under step 6's drawing. |
+| `src/scripts/hand/view.ts` | The 3D finger under the last step's drawing. |
 
 **To add a step,** add one more `Step` to the list at the end of `steps.ts`: its words, the
 range of the part the student moves, the one thing they can change, `draw` (where every bar
-is for one position) and `follow` (which position a pointer asks for). The page's six
-buttons and its counts come from that list.
+is for one position) and `follow` (which position a pointer asks for). The page's
+buttons and its counts come from that list, and so do the Lessons page's list of steps and
+its "7 steps". Since 2026-11-29 nothing in `sim.ts` holds the number of steps. What does
+not follow by itself: the word "Seven" in six sentences (the Simulator page twice, the
+Lessons page, For teachers, the student dashboard twice) and in Home's simulator card in
+`index.html`; and a link to a step by its number, of which the site has one, Lesson 1's
+"Change it" to `#step-3`. A step added before step 4 moves that link and the three numbers
+`finger.ts` names.
 
 **To change a step's wording,** edit its `title`, `body`, `notice` and `question` in the same
 place. Nothing else holds a copy.
 
-**If the CAD renames a finger link,** step 6 stops with a message that names the pair it could
+**If the CAD renames a finger link,** the last step stops with a message that names the pair it could
 not find. The pairs are listed at the top of `finger.ts`.
 
 ## Theme
@@ -3549,7 +3676,7 @@ These are the poster's own parts. Every page is assembled from them.
 - **Contents** (`jump`, `contents-list`), since 2026-11-29, on the Lessons page. `jump` sits
   under the page's title: "On this page", then a link down to each section with one fact
   about it. `contents-list` is what is inside one thing, as numbered lines that are links:
-  a lesson's three parts with their minutes, the simulator's six steps. Every link is
+  a lesson's three parts with their minutes, the simulator's seven steps. Every link is
   underlined, and nothing is folded away. `lesson-list` is every lesson as a row in the two
   columns of `split`.
 - **A row that opens** (`more`). For what most readers do not need: The Kit's circuit and

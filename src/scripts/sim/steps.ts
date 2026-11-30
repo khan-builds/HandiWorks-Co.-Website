@@ -1,9 +1,9 @@
-/** The simulator's first five steps: from one see-saw to a double reverse four-bar.
+/** The simulator's first six steps: from one see-saw to a double reverse four-bar.
 
     Each step is a small machine of bars and pins, worked out with nothing but circles: a pin
     that sits on two bars is where two circles meet. `draw` says where every bar is for one
     position of the part the student moves. Lengths are in the drawing's own units, x to the
-    right and y up. The sixth step, the hand's own finger, is in finger.ts.
+    right and y up. The last step, the hand's own finger, is in finger.ts.
 
     The bars take the colours the homepage gives the finger's links, so that by the last step
     the student has already met each colour doing the same job. */
@@ -29,6 +29,8 @@ export type Step = {
   input: { label: string; min: number; max: number; start: number; round?: boolean };
   /** One thing about the machine the student can change. `choices` makes it a set of buttons. */
   setting?: { label: string; min: number; max: number; start: number; step: number; choices?: string[] };
+  /** A sentence about the choice that is showing, under the buttons. */
+  says?(setting: number): string;
   /** The part of the drawing to show: left, bottom, width, height. */
   window: [number, number, number, number];
   draw(input: number, setting: number): Drawing;
@@ -237,7 +239,75 @@ const sixBarStep: Step = {
   },
 };
 
-// ---- 5. a double reverse four-bar ----
+// ---- 5. a parallelogram lift: the four-bar, then the six-bar ----
+// The two linkages of steps 3 and 4 with one rule added: opposite bars are the same length, so
+// every loop is a parallelogram and stays one. That is where their use shows: the frame is an
+// upright tower, so the bar at the far end stays upright, and what it carries stays level.
+//
+// The four-bar: the tower's two pins, two arms the same length, and the end bar.
+// The six-bar: the upper arm is twice as long, the first end bar becomes an upright with a
+// third pin, and a top arm from that pin holds a second end bar at the long arm's end. Two
+// parallelograms that share the long arm and the upright, and twice the reach.
+const TOWER: Point = [-240, -126], RUNG = 46, SPAN = 165, DIPPED = -18, LIFTED = 32;   // RUNG: between the two pins of every upright. The arms' angle at the bottom and at the top, in degrees
+function carry(turn: number, six: boolean) {
+  const a = rad(turn);
+  const low = TOWER, high: Point = [TOWER[0], TOWER[1] + RUNG];
+  const near1 = from(low, SPAN, a), near2 = from(high, SPAN, a), near3: Point = [near2[0], near2[1] + RUNG];
+  const far1 = from(high, 2 * SPAN, a), far2 = from(near3, SPAN, a);
+  // The pin the platform sits on goes round this point, at this distance.
+  const centre: Point = six ? [high[0], high[1] + RUNG] : high, reach = six ? 2 * SPAN : SPAN;
+  return { low, high, near1, near2, near3, far1, far2, centre, reach, foot: six ? far1 : near1, top: six ? far2 : near2 };
+}
+const liftStep: Step = {
+  title: 'A parallelogram lift',
+  body: ['Take the four-bar and the six-bar again, and make their opposite bars the same length. Every loop is now a parallelogram, and a parallelogram\'s opposite bars stay parallel however it moves.', 'The frame is an upright tower, so the bar at the far end stays upright too. That is a robot\'s lift arm: it carries a load up without tipping it. Drag the platform up, then switch to the six-bar.'],
+  notice: 'The arms turn, but the platform never tilts. The six-bar carries it twice as far for the same turn.',
+  input: { label: 'Lift the platform', min: DIPPED, max: LIFTED, start: 4 },
+  setting: { label: 'Linkage', min: 1, max: 2, start: 1, step: 1, choices: ['Four-bar', 'Six-bar'] },
+  says: (which) => which >= 2
+    ? 'Six bars: the tower, a short arm, an arm twice as long, an upright between them, a top arm and the end bar. Two parallelograms that share two bars, as the two loops of step 4 share one.'
+    : 'Four bars: the tower, two arms the same length, and the end bar. One parallelogram.',
+  window: [-300, -200, 600, 400],
+  draw(turn, which) {
+    const six = which >= 2, m = carry(turn, six);
+    const rise = Math.round(m.reach * (Math.sin(rad(turn)) - Math.sin(rad(DIPPED))));
+    // The end bar and the platform on it are one piece. The load is a box that sits on the platform.
+    const platform: Point[] = [m.foot, m.top, [m.top[0] + 80, m.top[1]]];
+    const load: Point[] = [[m.top[0] + 30, m.top[1] + 10], [m.top[0] + 68, m.top[1] + 10], [m.top[0] + 68, m.top[1] + 44], [m.top[0] + 30, m.top[1] + 44]];
+    return {
+      bars: [
+        { points: [[TOWER[0], TOWER[1] - 28], [TOWER[0], TOWER[1] + RUNG + 16]], colour: FRAME },
+        { points: [m.low, m.near1], colour: SEGMENT_1 },
+        { points: [m.high, six ? m.far1 : m.near2], colour: SEGMENT_1 },
+        ...(six ? [{ points: [m.near1, m.near3], colour: SEGMENT_2 }, { points: [m.near3, m.far2], colour: BAR_2 }] : []),
+        { points: platform, colour: SEGMENT_3 },
+        { points: load, colour: BAR_1, closed: true },
+      ],
+      fixed: [m.low, m.high],
+      joints: six ? [m.near1, m.near2, m.near3, m.far1, m.far2] : [m.near1, m.near2],
+      handle: m.top,
+      traces: [arc(m.centre, m.reach, rad(DIPPED), rad(LIFTED))],
+      labels: [
+        { at: [m.top[0] + 96, m.top[1] + 10], text: `${rise} up`, anchor: 'start' },
+        { at: [m.top[0] + 96, m.top[1] - 16], text: 'tilt 0°', anchor: 'start' },
+        // In the stage's top left corner, where no bar ever comes, on a phone's small stage too.
+        { at: [-284, 172], text: `arms turned ${Math.round(turn - DIPPED)}°`, anchor: 'start' },
+      ],
+    };
+  },
+  follow(x, y, which) {
+    const m = carry(0, which >= 2);
+    return clamp(wrap((angleOf(m.centre, x, y) * 180) / Math.PI), DIPPED, LIFTED);
+  },
+  question: {
+    ask: 'For the same turn of the arms, how far does the six-bar lift the platform, next to the four-bar?',
+    choices: ['Half as far', 'The same', 'Twice as far'],
+    right: 2,
+    why: 'Its long arm is twice the length, so the end of it rises twice as far. The second parallelogram keeps the platform level out there.',
+  },
+};
+
+// ---- 6. a double reverse four-bar ----
 // Two four-bars, each with its opposite bars the same length, so each stays a parallelogram.
 // The upper one folds the opposite way to the lower one, so the top comes back over the base.
 const BASE: Point = [-45, -150], GAP = 44, ARM = 140, FOLDED = 8, RAISED = 58;   // the arms' angle at the bottom and at the top, in degrees
@@ -250,7 +320,7 @@ function lift(height: number) {
 }
 const dr4b: Step = {
   title: 'A double reverse four-bar',
-  body: ['Make a four-bar whose opposite bars are the same length. It is a parallelogram, and it stays one however it moves, so the bar at its end never tilts.', 'Stack a second one on top that folds the opposite way. Robot lifts use this. It is called a double reverse four-bar, or DR4B. Drag the platform up.'],
+  body: ['The lift in the last step keeps its platform level, but swings it out along an arc as it rises.', 'Stack a second parallelogram on top that folds the opposite way, and the two swings cancel. Robot lifts use this. It is called a double reverse four-bar, or DR4B. Drag the platform up.'],
   notice: 'The platform goes straight up. It never tilts, and it stays above the base.',
   input: { label: 'Lift the platform', min: 0, max: 100, start: 35 },
   window: [-300, -200, 600, 400],
@@ -286,4 +356,4 @@ const dr4b: Step = {
   },
 };
 
-export const STEPS: Step[] = [seesaw, twoSeesaws, fourBarStep, sixBarStep, dr4b];
+export const STEPS: Step[] = [seesaw, twoSeesaws, fourBarStep, sixBarStep, liftStep, dr4b];

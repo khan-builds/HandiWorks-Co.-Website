@@ -1,4 +1,4 @@
-/** The simulator page: six guided steps for Lesson 1, from a see-saw to the finger of the hand.
+/** The simulator page: seven guided steps for Lesson 1, from a see-saw to the finger of the hand.
 
     Each step is one small machine the student moves (steps.ts, finger.ts), one thing to change
     about it, a sentence on what to notice and one question. This file draws the machine,
@@ -8,12 +8,13 @@ import { STEPS, type Point, type Step } from './steps';
 import { fingerStep, litLinks } from './finger';
 import { NO_TURN, SIDE_ON, extent, loadHand, startHandView, type Pose, type Shade } from '../hand/view';
 
-type AnyStep = Step & { says?(setting: number): string };
 const root = document.querySelector<HTMLElement>('[data-sim]')!;
 const one = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
 const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
 
-const steps: (AnyStep | null)[] = [...STEPS, null];   // the sixth is built when the hand's data arrives
+/** The last step is the hand's own finger. It is built when the hand's data arrives. */
+const FINGER = STEPS.length;
+const steps: (Step | null)[] = [...STEPS, null];
 const inputs = STEPS.map((step) => step.input.start).concat(35);
 const settings = STEPS.map((step) => step.setting?.start ?? 0).concat(1);
 const done = steps.map(() => false);
@@ -46,7 +47,7 @@ function paint() {
   const type = 13 * (w / (svg.clientWidth || 600));
   for (const label of d.labels ?? []) out += `<text class="sim-label" x="${label.at[0]}" y="${-label.at[1]}" font-size="${type.toFixed(2)}" text-anchor="${label.anchor ?? 'start'}">${label.text}</text>`;
   svg.innerHTML = out;
-  if (at === 5) paintFinger();
+  if (at === FINGER) paintFinger();
 }
 
 // ---- the real finger, beside its drawing in the last step ----
@@ -56,10 +57,10 @@ let finger: { draw(pose: Pose, yaw: number, pitch: number, tilt: number[], shade
 const PALE: [number, number, number] = [0.86, 0.88, 0.92];
 function paintFinger() {
   if (!finger) return;
-  const lit = litLinks(settings[5]);
+  const lit = litLinks(settings[FINGER]);
   // The housing is the frame the two fixed pins sit in.
   const shade: Shade = (part) => (lit.includes(part.endsWith(':module') ? 'frame' : part.split(':')[1]) ? undefined : PALE);
-  finger.draw({ fingers: [0, 0, inputs[5] / 100, 0], thumbCurl: 0, thumbSwing: 0 }, 0.34, -0.2, NO_TURN, shade);
+  finger.draw({ fingers: [0, 0, inputs[FINGER] / 100, 0], thumbCurl: 0, thumbSwing: 0 }, 0.34, -0.2, NO_TURN, shade);
 }
 
 // ---- moving it: the pointer, the slider, Play ----
@@ -183,6 +184,7 @@ const back = one<HTMLButtonElement>('[data-back]');
 const next = one<HTMLButtonElement>('[data-next]');
 const waiting = one<HTMLElement>('[data-waiting]');
 const live = one<HTMLElement>('[data-live]');
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 function showProgress() {
   tabs.forEach((tab, i) => {
     tab.classList.toggle('is-done', done[i]);
@@ -190,7 +192,7 @@ function showProgress() {
     tab.setAttribute('aria-label', `Step ${i + 1}: ${tab.dataset.name}${done[i] ? ', answered' : ''}`);
   });
   const total = done.filter(Boolean).length;
-  one('[data-total]').textContent = total === done.length ? 'All six answered.' : `${total} of ${done.length} answered`;
+  one('[data-total]').textContent = total === done.length ? `All ${COUNT[total] ?? total} answered.` : `${total} of ${done.length} answered`;
 }
 function show(n: number) {
   play(false);
@@ -199,7 +201,7 @@ function show(n: number) {
   count.textContent = `Step ${at + 1} of ${steps.length}`;
   back.disabled = at === 0;
   next.disabled = at === steps.length - 1;
-  fingerBox.hidden = at !== 5;
+  fingerBox.hidden = at !== FINGER;
   live.hidden = !step;
   waiting.hidden = !!step;
   showProgress();
@@ -244,19 +246,20 @@ back.addEventListener('click', () => show(at - 1));
 next.addEventListener('click', () => show(at + 1));
 
 // A link can name its step: .../simulator/#step-3 opens "A four-bar". Lesson 1's "Change it" does.
-show(Number(/^#step-([1-6])$/.exec(location.hash)?.[1] ?? 1) - 1);
+const named = Number(/^#step-(\d+)$/.exec(location.hash)?.[1] ?? 1);
+show(named >= 1 && named <= steps.length ? named - 1 : 0);
 root.dataset.ready = 'steps';
 
-// The sixth step needs the hand's own data: its tables for the drawing, its parts for the picture.
+// The last step needs the hand's own data: its tables for the drawing, its parts for the picture.
 loadHand(root.dataset.handData!).then(({ info, data }) => {
   const [low, high] = extent(info, data, 'finger2:T');
-  steps[5] = fingerStep(info.fingers, [high[0] - 2, (low[2] + high[2]) / 2]);
+  steps[FINGER] = fingerStep(info.fingers, [high[0] - 2, (low[2] + high[2]) / 2]);
   const view = startHandView(fingerCanvas, info, data, { only: (part) => part.startsWith('finger2:'), look: [146, info.fingers.y[2], 56], reach: [152, 76], face: SIDE_ON });   // the finger of Final v3 reaches X 0..291, Z -15..127 mm through its travel
   finger = view;
   if (!view) one('[data-three-note]').textContent = 'This browser could not draw the 3D finger. The drawing above is the same finger.';
   else one<HTMLElement>('[data-three-note]').hidden = true;
   root.dataset.ready = 'all';
-  if (at === 5) show(5);
+  if (at === FINGER) show(FINGER);
 }).catch((error: Error) => {
   waiting.textContent = 'The finger could not be loaded, so this step is missing. ' + (error.message.startsWith('The CAD') ? error.message + '.' : '');
   root.dataset.ready = 'failed';
