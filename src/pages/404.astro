@@ -2,22 +2,25 @@
 import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionLabel from '../components/SectionLabel.astro';
+import Arrow from '../components/Arrow.astro';
 import { p } from '../lib/url';
 import { LESSONS_HOME } from '../lib/lessons';
 
+/* Six links, so three columns make two full rows: Home and the nav's five. Until 2026-11-29
+   there was a seventh, Simulator, which left Team alone on a third row. The Simulator is one
+   click on, from Lessons. */
 const pages = [
   { href: p('/'), label: 'Home' },
   { href: p('/problem/'), label: 'The Problem' },
   { href: p('/kit/'), label: 'The Kit' },
   { href: p(LESSONS_HOME), label: 'Lessons' },
-  { href: p('/lessons/simulator/'), label: 'Simulator' },
   { href: p('/lessons/teachers/'), label: 'For teachers' },
   { href: p('/team/'), label: 'Team' },
 ];
 ---
-<Base title="Page not found" noindex>
+<Base title="Page not found" description="That page is not here. Links to the main pages of the HelpingHand site." noindex>
   <PageHeader title="That page is not here." lede="It may have moved.">
-    <a class="btn btn-primary mt-8" href={p(LESSONS_HOME)}>Go to the lessons</a>
+    <a class="btn btn-primary mt-8" href={p(LESSONS_HOME)}>Go to the lessons <Arrow /></a>
   </PageHeader>
   <section class="section">
     <SectionLabel>Where to go</SectionLabel>

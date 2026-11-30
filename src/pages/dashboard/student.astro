@@ -12,7 +12,7 @@ import { PORTIONS } from '../../lib/lessons';
 
 const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[PORTIONS.length - 1];
 ---
-<Base title="Dashboard" noindex>
+<Base title="Dashboard" description="A student’s view in the HelpingHand classroom demo: progress through Lesson 1 and what is due next." noindex>
   <RoleGate role="student" />
   <PageHeader compact title={`Hi ${me.name}. Next up: ${next.label}.`}>
     <p class="meta mt-3">{me.className}</p>
@@ -20,24 +20,26 @@ const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[P
   </PageHeader>
   <DemoBanner role="student" />
 
-  <section class="section with-aside pt-12!" style="--aside: 22rem">
+  <section class="section section-tight with-aside" style="--aside: 22rem">
     <div>
       <SectionLabel>Your progress</SectionLabel>
-      <h3 class="statement"><a class="hover:underline" href={p(LESSON_1.path)}>{LESSON_1.title}</a></h3>
+      <h3 class="statement"><a class="link" href={p(LESSON_1.path)}>{LESSON_1.title}</a></h3>
       <ol class="process-rail mt-8">
         {PORTIONS.map((pt) => {
           const status = me.progress[pt.key];
           return (
-            <li data-part={pt.key} class:list={[status === 'not-started' && 'is-todo']}>
+            <li data-part={pt.key}>
               <span class="process-num" aria-hidden="true">{pt.step}</span>
-              <h3><a class="hover:underline" href={p(`${LESSON_1.path}${pt.key}/`)}>{pt.label}</a></h3>
-              <p class="flex items-center gap-2 text-small"><span class:list={['dot', DOT_CLASS[status]]} aria-hidden="true"></span>{STATUS_LABEL[status]}</p>
+              <h3><a class="link" href={p(`${LESSON_1.path}${pt.key}/`)}>{pt.label}</a></h3>
+              {/* Grey, as it was while `.process-rail p` set that colour (until 2026-11-30): a
+                  small second line under the part's name. */}
+              <p class="flex items-center gap-2 text-small text-rule"><span class:list={['dot', DOT_CLASS[status]]} aria-hidden="true"></span>{STATUS_LABEL[status]}</p>
             </li>
           );
         })}
       </ol>
 
-      {/* Lesson 1's own way into the simulator. "Practice" further down says more about it. */}
+      {/* Lesson 1's own way into the simulator. "Practice" further down is the other. */}
       <p class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-small">
         <a class="link font-semibold" href={p('/lessons/simulator/')}>Try Lesson 1 in the simulator</a>
         <span class="meta">Seven steps, from a see-saw to the finger of the hand.</span>
@@ -46,39 +48,33 @@ const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[P
       <div class="panel mt-12 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p class="meta">After Lesson 1</p>
-          <p class="mt-1 font-semibold text-navy">Lesson 2 · Gears and managing multiple motors</p>
+          {/* Plain ink, not the navy of the links beside it: Lesson 2 is not written, so this
+              is not a link. */}
+          <p class="mt-1">Lesson 2 · Gears and managing multiple motors</p>
         </div>
         <span class="badge">Coming soon</span>
       </div>
     </div>
 
-    <aside class="grid gap-10">
-      <div>
-        <SectionLabel>Due next</SectionLabel>
-        <ul class="mt-1!">
-          {me.assigned.map((a) => (
-            <li class="flex items-baseline justify-between gap-4 border-b border-edge py-3.5">
-              <a class="font-semibold text-navy hover:underline" href={p(a.path)}>{a.title}</a>
-              <span class="meta whitespace-nowrap">Due {a.due}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <SectionLabel>Bookmarks</SectionLabel>
-        <ul class="mt-4! grid gap-2.5 text-small">
-          {me.bookmarks.map((b) => (
-            <li><a class="link" href={p(b.path)}>{b.title}</a></li>
-          ))}
-        </ul>
-      </div>
+    {/* "Bookmarks" was under "Due next" until 2026-11-30: its two links were both in the rail
+        beside it. */}
+    <aside>
+      <SectionLabel>Due next</SectionLabel>
+      <ul class="ruled mt-4!">
+        {me.assigned.map((a) => (
+          <li class="flex items-baseline justify-between gap-4">
+            <a class="link font-semibold" href={p(a.path)}>{a.title}</a>
+            <span class="meta whitespace-nowrap">Due {a.due}</span>
+          </li>
+        ))}
+      </ul>
     </aside>
   </section>
 
   <section class="section">
     <SectionLabel>Practice</SectionLabel>
     <h3 class="text-lead">Simulator</h3>
-    <p class="measure mt-2 text-rule">Seven short steps for Lesson 1. Start with a see-saw, join two with a rod, and build up, bar by bar, to the finger of the hand. Drag each one, then answer one question.</p>
-    <a class="btn btn-secondary mt-5" href={p('/lessons/simulator/')}>Open the simulator <Arrow /></a>
+    <p class="measure mt-2">Seven short steps. Drag each one, then answer one question.</p>
+    <a class="btn btn-primary mt-5" href={p('/lessons/simulator/')}>Open the simulator <Arrow /></a>
   </section>
 </Base>

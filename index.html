@@ -7,7 +7,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HelpingHand · HandiWorks Co.</title>
     <meta name="description" content="HelpingHand is a robotic hand kit with lessons. Students ages 11 and up design it, wire it, and program it themselves." />
+    <meta name="theme-color" content="#133476" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- What a shared link shows: the same tags as the inner pages (src/layouts/BaseLayout.astro),
+         written out by hand. A link preview needs full addresses, so the site's address is spelled
+         out here: change these three lines if the site moves (`site` and `base` in astro.config.mjs). -->
+    <link rel="canonical" href="https://khan-builds.github.io/HandiWorks-Co.-Website/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HelpingHand · HandiWorks Co." />
+    <meta property="og:description" content="HelpingHand is a robotic hand kit with lessons. Students ages 11 and up design it, wire it, and program it themselves." />
+    <meta property="og:url" content="https://khan-builds.github.io/HandiWorks-Co.-Website/" />
+    <meta property="og:image" content="https://khan-builds.github.io/HandiWorks-Co.-Website/images/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The HelpingHand robotic hand, beside the words: Putting robotics within every student's grasp" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>document.documentElement.classList.add('js');</script>
     <style>
 /* HelpingHand homepage.
@@ -51,6 +65,7 @@
   --navy-tint: color-mix(in oklab, var(--color-navy) 7%, white);
   --navy-line: color-mix(in oklab, white 24%, var(--color-navy));
   --on-navy-soft: color-mix(in oklab, white 82%, var(--color-navy));
+  --navy-raise: color-mix(in oklab, white 14%, var(--color-navy));   /* a hover on navy */
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -105,14 +120,6 @@ video, canvas, svg { display: block; }
 .section > * { min-width: 0; }
 .section[tabindex="-1"]:focus { outline: none; }   /* where "Skip animation" lands: focus moves there without a ring round the whole section */
 main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
-/* A few of the hand's parts in pale sky, in the open space of the page below the story: the
-   outer margins beside the content column, the gap above the first section and the gap below
-   the last. The hand script places them (placeLitter) and keeps each one whole and clear of
-   the content, so nothing needs a backing to cover them. There is no open space on a phone,
-   so there are none. */
-.litter { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.litter canvas { position: absolute; opacity: .5; }
-@media (max-width: 47.99rem) { .litter { display: none; } }
 
 .band { background: var(--color-navy); color: var(--color-white); }
 .band :is(h1, h2, h3) { color: var(--color-white); }
@@ -120,8 +127,9 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .band :focus-visible { outline-color: var(--color-white); }
 
 /* The sentence that leads a section: it is the section's heading, and the small boxed label
-   above it only names the section. */
-.statement { max-width: 24ch; font-size: var(--t-statement); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-ink); text-wrap: balance; }
+   above it only names the section. Navy, like every heading (since the night of 2026-11-29; it
+   was black): black is for body text only. Same as global.css. */
+.statement { max-width: 24ch; font-size: var(--t-statement); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-navy); text-wrap: balance; }
 /* Sentences keep a measure a reader can follow, whatever the width of the column they sit in. */
 .measure { max-width: 34.5rem; }
 /* Words that stay on one line, so a statement of two short sentences breaks between them. */
@@ -148,6 +156,9 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .btn-secondary:hover { background: var(--navy-tint); }
 .btn-on-navy { background: var(--color-white); color: var(--color-navy); }
 .btn-on-navy:hover { background: color-mix(in oklab, white 88%, var(--color-sky)); }
+/* On navy the outlined button turns white, and loses the white fill it has on the page. */
+.band .btn-secondary { border-color: var(--color-white); background: transparent; color: var(--color-white); }
+.band .btn-secondary:hover { background: var(--navy-raise); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Columns split by hairlines, as on the poster. One column on a phone. */
@@ -161,8 +172,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 /* Top to bottom, as on the poster: caption, number, what it counts. A bar is drawn only
    for a percentage, so these three have none. The theme prints the number a page argues
    against in sky, and the one it argues for in white and bold (`stat-number-plain`): these
-   three are the kit's own, so they are white. */
-.stat-panel { display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1.5rem 1.375rem; background: var(--color-navy); color: var(--color-white); }
+   three are the kit's own, so they are white.
+   The 20 px under the caption is written here. The inner pages put the same 20 px there in
+   their markup (`mb-5`, `mt-5`), which is why global.css has no margin on `.stat-caption`. */
+.stat-panel { display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-navy); color: var(--color-white); }
 .stat-caption { margin-bottom: 1.25rem; font-size: var(--t-label); font-weight: 700; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; }
 .stat-number { font-size: var(--t-display); font-weight: 600; line-height: 1; letter-spacing: -0.025em; color: var(--color-sky); font-variant-numeric: tabular-nums; }
 .stat-number-plain { font-weight: 700; color: var(--color-white); }
@@ -182,7 +195,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .wordmark-text { display: inline-flex; align-items: baseline; gap: 0.75rem; }
 /* The HandiWorks mark, traced from the poster: white blocks and a sky link. Navy bands only. */
 .logo-mark { flex: none; width: auto; height: 2.375rem; }
-.wordmark-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.wordmark-name { font-size: var(--t-lead); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .wordmark-co { padding-left: 0.75rem; border-left: 1px solid var(--navy-line); font-size: var(--t-small); font-weight: 400; line-height: 1.2; color: var(--on-navy-soft); }
 .nav-links { display: none; align-items: center; gap: 0.125rem; }
 .nav-link { position: relative; display: inline-flex; align-items: center; height: var(--nav-height); padding: 0 0.875rem; font-size: var(--t-small); font-weight: 600; white-space: nowrap; color: var(--on-navy-soft); transition: color 160ms; }
@@ -190,9 +203,16 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .nav-link::after { content: ""; position: absolute; left: 0.875rem; right: 0.875rem; bottom: -1px; height: 3px; background: var(--color-sky); transform: scaleX(0); transform-origin: left center; transition: transform 320ms var(--ease-out-expo); }
 .nav-link:hover::after { transform: scaleX(1); }
 .nav-link[hidden] { display: none; }
-.nav-cta { min-height: 2.25rem; margin-left: 0.75rem; padding: 0.25rem 1rem; white-space: nowrap; }
+/* The last link is the classroom demo, and its words change with the role: "Classroom demo",
+   "Dashboard" or "Teacher dashboard". Its slot is always as wide as the longest of the three,
+   held open by a line that is never shown, so the links before it do not move when the words
+   change. The words end on the page's right edge. */
+.nav-demo { display: inline-flex; flex-direction: column; align-items: flex-end; }
+.nav-demo::before { content: 'Teacher dashboard'; height: 0; padding-left: 0.875rem; overflow: hidden; visibility: hidden; font-size: var(--t-small); font-weight: 600; white-space: nowrap; }
+.nav-demo .nav-link { padding-right: 0; }
+.nav-demo .nav-link::after { right: 0; }
 .nav-toggle { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.25rem 0.875rem; border: 1px solid var(--color-white); color: var(--color-white); font-size: var(--t-small); font-weight: 600; }
-/* The row holds five links and a button, "Teacher dashboard" at its widest: the company name
+/* The row holds six links, the last one "Teacher dashboard" at its widest: the company name
    gives way first, then the links fold into the menu. "Switch role" is in the menu only; on
    a wide screen the dashboards carry it. Same numbers as global.css. */
 @media (max-width: 71.99rem) {
@@ -207,18 +227,28 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   .nav-links.is-open { position: absolute; left: -1.25rem; right: -1.25rem; top: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 1.25rem 1.25rem; background: var(--color-navy); border-top: 1px solid var(--navy-line); border-bottom: 1px solid var(--navy-line); }
   .nav-links.is-open .nav-link { height: 3rem; padding: 0; border-bottom: 1px solid var(--navy-line); }
   .nav-links.is-open .nav-link::after { display: none; }
-  .nav-links.is-open .nav-cta { margin: 1rem 0 0; min-height: 2.75rem; }
+  .nav-links.is-open .nav-demo { align-items: stretch; }
+  .nav-links.is-open .nav-demo::before { content: none; }
+  /* A menu taller than a phone held sideways scrolls inside itself, and while it is open
+     the page behind it holds still. */
+  .nav-links.is-open { max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-links.is-open > * { flex: none; }
+  html:has(.nav-links.is-open) { overflow: hidden; }
+  .nav-toggle { min-height: 2.75rem; }
 }
 
 /* ---------- scroll story ----------
-   .motion-track is tall; .home sticks under the nav while the page scrolls through it.
+   .motion-track is tall; .home sticks under the nav while the page scrolls through it: about
+   four and a half screens of scrolling (it was seven until 2026-11-29, at 780svh).
    The hand script reads that scroll progress, moves the hand, and fades the four captions.
    The canvas fills the whole stage and the words stand over its left. --hand-over tells the
    hand script so: it draws the hand as large as fits in the room to the right of the words,
    in the middle of that room, and sets --hand-middle and --hand-level, where that middle is,
    for the mark, the shadow and the light behind the hand. Where the hand stands above the
-   words instead (a phone, or reduced motion) --hand-over is 0 and the canvas is the hand's. */
-.motion-track { height: 780svh; }
+   words instead, --hand-over is 2 on a narrow screen: the canvas is the hand's own room and
+   the hand is drawn as large as fits in it. With reduced motion --hand-over is 0: the hand
+   stands still in the middle of its canvas, sized by the canvas's shorter side. */
+.motion-track { height: 540svh; }
 .motion-track .home {
   position: sticky; top: var(--nav-height);
   height: calc(100svh - var(--nav-height));
@@ -229,6 +259,16 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 
 .home-visual { --hand-over: 1; position: absolute; inset: 0; z-index: 0; }
 .home-visual canvas { position: relative; width: 100%; height: 100%; }
+/* Until the hand script has drawn its first frame the stage would be empty, for a third of a
+   second or more on a slow machine. A still of that first frame, the closed hand, stands
+   there meanwhile, and the script takes it away as it draws. It is cut to the box the script
+   fits the first frame by, and laid out here by the same rule: as large as fits in the hand's
+   room, in the room's middle. The room's edges are the script's (STAGE_EDGE: 48 px after the
+   words, 18 under the nav, 22 above the foot, 16 at each side when stacked; the words' column
+   is 22rem): change both together. Only with scripting, and not with reduced motion, whose
+   first frame is another one; and not from 56 to 64rem wide, where the words' column is not
+   22rem. */
+.hand-still { display: none; position: absolute; top: 18px; height: calc(100% - 40px); object-fit: contain; pointer-events: none; }
 /* The HandiWorks mark the parts gather into at the end of the story: it comes up behind them as
    they arrive. The hand script sets its height and --mark, how far the gathering has gone. */
 .story-mark { position: absolute; left: var(--hand-middle, 50%); top: var(--hand-level, 50%); translate: -50% -50%; opacity: var(--mark, 0); pointer-events: none; }
@@ -290,7 +330,6 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .story-skip:hover, .story-skip:focus-visible { color: var(--color-navy); }
 .story-skip svg { width: 1.125rem; height: 1.125rem; }
 .story-hint { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.375rem; color: var(--color-rule); font-size: var(--t-small); font-weight: 400; transition: opacity 200ms linear; translate: 0 var(--bar-lift, 0px); }
-.story-hint svg { width: 0.875rem; height: 0.875rem; flex: none; }
 
 /* Beside the hand on a laptop, the words are a compact column: 22rem wide, whatever the window,
    so the hand has more of the page's width (the hand script measures the column and gives the
@@ -298,6 +337,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
    "Try your own design.", needs at this size. The reduced-motion page and anything narrower
    than 64rem keep the larger type above. */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .js .hand-still { display: block; left: calc(var(--page-inset) + 22rem + 48px); width: calc(100% - 2 * var(--page-inset) - 22rem - 48px); }
   .storyboard { grid-template-columns: 22rem; }
   .story-scene h1 { font-size: var(--t-display); }
   .story-scene h2 { font-size: 2.375rem; line-height: 1.1; white-space: nowrap; }
@@ -320,28 +360,52 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   .story-bar { margin-top: 0.75rem; }
   .story-hint { margin-top: 0.125rem; }
 }
+/* On a narrow screen the hand is as large as fits in its canvas, at every step of the story
+   (the hand script, frameStage). Before 2026-11-29 it was sized by the canvas's shorter side
+   alone, and the first hand was 230 px wide on a 390 px screen. */
+@media (max-width: 55.99rem) and (prefers-reduced-motion: no-preference) {
+  .home-visual { --hand-over: 2; }
+  .js .hand-still { display: block; left: 16px; width: calc(100% - 32px); }
+}
+
+/* A short window, such as a small laptop with the browser zoomed in: the stage is too low for
+   the first screen's words with the row and the hint under them. The hint goes, and the row
+   comes closer to the words. */
+@media (max-height: 34rem) {
+  .story-hint { display: none; }
+  .story-bar { margin-top: 0.5rem; }
+}
 
 /* ---------- page sections ---------- */
 /* The kit: the sentence and its words beside one live finger, then the kit's three numbers as
    one navy strip. */
 .kit-copy .measure { margin-top: 1.25rem; }
 .kit-copy .btn { margin-top: 1.75rem; }
-/* The finger's links are drawn white, so it plays on a navy block. */
-.finger-stage { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; background: var(--color-navy); color: var(--color-white); text-align: center; }
+/* The finger is drawn in the hand's own colours, the story's, so it plays on the story's pale
+   ground: on navy its deep blue first segment could not be told from the block. (Until
+   2026-11-29 it was a sky housing and white links on navy.) */
+.finger-stage { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; background: var(--color-panel); color: var(--color-ink); text-align: center; }
 .finger-stage canvas { width: 100%; height: 100%; }
 #kit .stat-group { margin-top: clamp(2rem, 4vw, 3rem); }
 
 /* Try it now: the two things that run in the browser, side by side. */
-.card-grid { margin-top: 1.75rem; }
+.card-grid { margin-top: 2rem; }
 .card-grid h3 { font-size: var(--t-lead); }
-.card-grid p { margin-top: 0.625rem; color: var(--color-rule); }
-.card-grid .card-lead { color: var(--color-ink); font-weight: 600; line-height: 1.35; }
+.card-grid p { margin-top: 0.625rem; }
+.card-grid .card-lead { font-weight: 600; line-height: 1.35; }
 .card-grid .btn { margin-top: 1.25rem; }
 
-/* closing callout: a lime block */
-.close-note { padding: clamp(2rem, 5vw, 3.5rem); background: var(--color-lime); }
+/* closing callout: a lime block. On a laptop its right side, which the words leave empty,
+   holds the still of the whole hand (the picture For teachers opens with), standing on the
+   block's lower edge. It is set over the block, not in its flow, so the block keeps the size
+   its words give it. Narrower than a laptop the words fill the block and there is no still. */
+.close-note { position: relative; padding: clamp(2rem, 5vw, 3.5rem); background: var(--color-lime); }
 .close-note .statement { max-width: 16ch; color: var(--color-navy); font-size: var(--t-display); letter-spacing: -0.022em; line-height: 1.08; }
 .close-note .btn-row { margin-top: 1.75rem; }
+.close-hand { display: none; }
+@media (min-width: 64rem) {
+  .close-hand { display: block; position: absolute; left: 72%; bottom: 0; width: auto; height: 92%; translate: -50% 0; }
+}
 
 /* ---------- footer: navy band (same as Footer.astro) ---------- */
 .site-footer { border-top: 1px solid var(--navy-line); font-size: var(--t-small); }
@@ -360,9 +424,22 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .footer-links ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; padding-left: 1rem; border-left: 1px solid var(--navy-line); }
 .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.125rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-soft); }
 @media (min-width: 48rem) {
-  .footer-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
+  /* The first column ends where the left column of a split ends, so "Pages" starts on the
+     page's column line. Same as global.css. */
+  .footer-cols { grid-template-columns: calc((100% - 4rem) * 5 / 12 + 1.5rem - 1px) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
   .footer-cols > * + * { padding-left: 2.5rem; border-left: 1px solid var(--navy-line); }
   .footer-cols > :first-child { padding-right: 2.5rem; }
+}
+/* On a phone the two lists sit side by side under the lockup, so the footer is no longer than
+   it was, and every link is 44px tall, so a thumb can hit it. The wider column is the
+   addresses': the longest fits on one line at 360px and wider. Same as global.css. */
+@media (max-width: 47.99rem) {
+  .footer-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.25rem 1.5rem; }
+  .footer-cols > :first-child { grid-column: 1 / -1; }
+  .footer-links { margin-top: 0.25rem; }
+  .footer-links, .footer-links ul { gap: 0; }
+  .footer-links ul { margin-top: 0; }
+  .footer-links a { display: block; padding-block: 0.675rem; }
 }
 
 /* ---------- motion: lines draw ----------
@@ -419,31 +496,49 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <a href="problem/" class="nav-link">The Problem</a>
             <a href="kit/" class="nav-link">The Kit</a>
             <a href="lessons/beginner/" class="nav-link">Lessons</a>
+            <a href="lessons/teachers/" class="nav-link">For teachers</a>
             <a href="team/" class="nav-link">Team</a>
             <a id="nav-switch" href="signin/" class="nav-link" hidden>Switch role</a>
-            <a id="nav-auth" href="signin/" class="btn btn-on-navy nav-cta">Classroom demo</a>
+            <span class="nav-demo"><a id="nav-auth" href="signin/" class="nav-link">Classroom demo</a></span>
           </nav>
         </div>
       </div>
     </header>
     <script>
-      // Runs before the first paint, so the button never flashes "Classroom demo" for someone already in it.
+      // Runs before the first paint, so the link never flashes "Classroom demo" for someone already in it.
       (() => {
         const header = document.querySelector('[data-nav]');
-        let role = null;
-        try { role = localStorage.getItem('hh-role'); } catch {}
         const auth = document.getElementById('nav-auth');
-        if (role === 'student' || role === 'teacher') {
-          auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
-          auth.href = `dashboard/${role}/`;
-          document.getElementById('nav-switch').hidden = false;
-        }
+        const swap = document.getElementById('nav-switch');
+        // The last link follows the demo role. The three labels are also in the styles
+        // (.nav-demo::before holds the longest, to reserve its width): change both together.
+        const sync = () => {
+          let role = null;
+          try { role = localStorage.getItem('hh-role'); } catch {}
+          const known = role === 'student' || role === 'teacher';
+          auth.textContent = !known ? 'Classroom demo' : role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
+          auth.setAttribute('href', known ? `dashboard/${role}/` : 'signin/');
+          swap.hidden = !known;
+        };
+        sync();
+        document.addEventListener('hh-role-change', sync);
+        // Back to a page the browser kept in memory: the role may have changed since.
+        addEventListener('pageshow', (event) => { if (event.persisted) sync(); });
+
         const menu = header.querySelector('[data-menu]');
         const nav = document.getElementById('nav-links');
-        menu.addEventListener('click', () => {
-          const open = nav.classList.toggle('is-open');
+        const setOpen = (open) => {
+          nav.classList.toggle('is-open', open);
           menu.setAttribute('aria-expanded', String(open));
           menu.textContent = open ? 'Close' : 'Menu';
+        };
+        menu.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+        // Escape closes the phone menu and hands the keyboard back to its button. While the menu
+        // is open the page behind it does not scroll: that is one rule in the styles.
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+          setOpen(false);
+          menu.focus();
         });
       })();
     </script>
@@ -458,7 +553,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <div class="story-scenes">
               <article class="story-scene">
                 <h1>HelpingHand</h1>
-                <p class="scene-tagline">Putting Robotics Within Every Student's Grasp</p>
+                <p class="scene-tagline">Putting robotics within every student's grasp</p>
                 <p class="scene-body">A robotic hand kit with lessons. Students ages 11 and up design it, wire it, and program it themselves. About $150 in parts for one hand.</p>
                 <div class="scene-actions">
                   <a class="btn btn-primary" href="kit/">See the kit</a>
@@ -508,9 +603,14 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
               <!-- END FINGER-OUTLINE -->
               <a class="story-skip" href="#kit" data-skip aria-label="Skip animation" title="Skip animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
             </div>
-            <p class="story-hint" aria-hidden="true">Scroll to explore <svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></p>
+            <p class="story-hint" aria-hidden="true">Scroll to explore</p>
           </div>
           <figure class="home-visual">
+            <!-- The story's first frame as a still: the closed hand, shown until the hand script has drawn its own
+                 first frame (see .hand-still in the styles). It is that frame itself, drawn by this page and cut
+                 to the box of STAGE_BOX's first row. scripts/homepage-still.mjs writes the tag below: do not edit
+                 it by hand, and run the script again if the hand, its colours or its first view change. -->
+            <img class="hand-still" alt="" width="1032" height="685" src="data:image/webp;base64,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" />
             <div class="hand-frame" aria-label="Animated mechanical hand"></div>
           </figure>
         </section>
@@ -523,7 +623,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
           <div class="kit-copy">
             <p class="statement">One finger first. Then the whole hand.</p>
             <p class="measure">Each finger is its own module with its own motor. A class starts with one finger in Lesson 1. The whole hand is four fingers and a thumb.</p>
-            <a class="btn btn-primary" href="kit/">See the kit</a>
+            <a class="btn btn-primary" href="kit/">
+              See the kit
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
           </div>
           <figure class="finger-stage" aria-label="Animated finger linkage">
             <canvas role="img" aria-label="One finger module curling and opening: the motor pulls a link, and the three segments follow"></canvas>
@@ -536,9 +639,9 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <p class="stat-label">Six hands, each shared by four students</p>
           </div>
           <div class="stat-panel">
-            <p class="stat-caption">Class sessions in Lesson 1</p>
-            <p class="stat-number stat-number-plain">3</p>
-            <p class="stat-label">CAD, hardware and software: about 130 minutes in all</p>
+            <p class="stat-caption">Class time for Lesson 1</p>
+            <p class="stat-number stat-number-plain">130 min</p>
+            <p class="stat-label">Three class sessions: CAD, hardware and software</p>
           </div>
           <div class="stat-panel">
             <p class="stat-caption">Student ages</p>
@@ -556,7 +659,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <h3>The simulator</h3>
             <p class="card-lead">For students.</p>
             <p>Seven short steps, from a see-saw to the finger of the hand. Drag each one, then answer one question.</p>
-            <a class="btn btn-primary" href="lessons/simulator/">Try the simulator</a>
+            <a class="btn btn-primary" href="lessons/simulator/">
+              Try the simulator
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
           </article>
           <article>
             <h3>The teacher view</h3>
@@ -577,6 +683,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             </a>
             <a class="btn btn-secondary" href="lessons/teachers/">For teachers</a>
           </div>
+          <img class="close-hand" src="images/hand-final-v3.webp" width="560" height="679" alt="The HelpingHand: four fingers and a thumb standing on a palm" loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -610,17 +717,39 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 
     // "Skip animation": land on "The kit", the first section after the story, at once. A smooth
     // scroll would play the whole story on the way past, which is the thing being skipped.
+    // The jump gets a history entry of its own (the address gains #kit), so the browser's Back
+    // button returns to the story, where the arrow was pressed, and does not leave the site.
+    // Back and Forward across that entry go at once too: left to itself the browser would
+    // scroll there smoothly, through the whole story.
     const skip = document.querySelector('[data-skip]');
-    if (skip) skip.addEventListener('click', (event) => {
-      const next = document.querySelector(skip.getAttribute('href'));
-      if (!next) return;
-      event.preventDefault();
+    const next = skip && document.querySelector(skip.getAttribute('href'));
+    if (next) {
       // Flush under the nav, so nothing of the story is left showing above the section.
       const nav = document.querySelector('[data-nav]');
-      scrollTo({ top: next.getBoundingClientRect().top + scrollY - nav.offsetHeight, behavior: 'instant' });
-      next.setAttribute('tabindex', '-1');   // so the keyboard carries on from here, not from the story
-      next.focus({ preventScroll: true });
-    });
+      const land = () => {
+        scrollTo({ top: next.getBoundingClientRect().top + scrollY - nav.offsetHeight, behavior: 'instant' });
+        next.setAttribute('tabindex', '-1');   // so the keyboard carries on from here, not from the story
+        next.focus({ preventScroll: true });
+      };
+      skip.addEventListener('click', (event) => {
+        event.preventDefault();
+        // If the browser will not take the entry, the skip itself still has to work.
+        if (location.hash !== skip.hash) try {
+          history.replaceState({ ...history.state, storyAt: scrollY }, '');   // where Back returns to
+          history.pushState({ skipped: true }, '', skip.hash);
+        } catch {}
+        land();
+      });
+      addEventListener('popstate', (event) => {
+        const state = event.state;
+        if (state && state.skipped) land();
+        else if (state && typeof state.storyAt === 'number') {
+          scrollTo({ top: state.storyAt, behavior: 'instant' });
+          // the arrow is hidden while the story is out of sight, so the keyboard goes back to it once it is drawn again
+          requestAnimationFrame(() => requestAnimationFrame(() => skip.focus({ preventScroll: true })));
+        }
+      });
+    }
   </script>
 <script>// The hand. Its shape and every joint's motion come from the CAD: scripts/hand_motion.py writes
 // the block below, and docs/README.md ("The hand on the homepage") says how to run it.
@@ -678,10 +807,17 @@ const CHAIN=['carriage','link','P','Q','S','R','T'];   // the order the motion t
 // inside the housing, so they lift out of it; the segments go along the finger; the two bars
 // go along it and stand a little above. Not a motion of the CAD.
 const LINE={carriage:[-10,52],link:[10,74],P:[30,0],Q:[48,30],S:[72,0],R:[92,30],T:[118,0]};
-// The story is 13,000 steps long from the top of the scroll to the bottom. A caption starts at each
-// of SCENES. REST is the step shown to a visitor who has asked for less motion: the open hand, held
-// out. At BURST_AT the hand comes apart, in BURST_SECONDS, however fast the page is scrolled.
-const LENGTH=13000, SCENES=[0,1700,7100,9900], REST=1500, BURST_AT=11300, BURST_SECONDS=1.4;
+// The story is 13,000 steps long. Its first START steps, the hand opening, are not scrolled: they
+// play once, on a clock, when the page loads (OPENING, above render). The scroll covers the rest,
+// from step START at the top of the page to LENGTH at the bottom of the track.
+// A caption starts to come up at each of SCENES, as soon as the one before it has gone: each takes
+// FADE steps to go and FADE to come. They are timed so that a caption is fully up while its own
+// picture is on the stage: the first until the four fingers begin to close into one, the second
+// from the one finger that is left until it has been built and has curled, the third while the
+// links light, the fourth from the fingers held over the palm to the end.
+// REST is the step shown to a visitor who has asked for less motion: the open hand, held out. At
+// BURST_AT the hand comes apart, in BURST_SECONDS, however fast the page is scrolled.
+const LENGTH=13000, START=1700, SCENES=[0,4000,7300,9950], FADE=250, REST=1500, BURST_AT=11300, BURST_SECONDS=1.4;
 
 // The story is a list of moves. A move takes one dial from one value to another: it starts at a
 // step and lasts a number of steps. A dial's moves are listed in the order they happen.
@@ -707,9 +843,10 @@ function seek(step){
 function prepareStory(){
  const one=poses[SHOWN], turn=2*Math.PI;
  // HelpingHand. The hand lies flat, palm up and closed, in the CAD's pinch, seen from in front
- // of the fingertips and a little to one side. Scrolling opens it and brings it closer and
- // square on: the thumb leaves first and the fingers follow, index first. That is the CAD's way
- // into the pinch run backward, so nothing touches. It ends open, held out to the viewer.
+ // of the fingertips and a little to one side. It opens and comes closer and square on: the
+ // thumb leaves first and the fingers follow, index first. That is the CAD's way into the pinch
+ // run backward, so nothing touches. It ends open, held out to the viewer. These first START
+ // steps are the ones the page plays by itself when it loads; the scroll starts after them.
  move(story,'spin',OFFER_VIEW.from,0,0,1300,soft);
  move(story,'zoom',OFFER_VIEW.far,OFFER_VIEW.zoom,0,1300,soft);
  move(thumb,'reach',1,0,150,650);
@@ -927,8 +1064,10 @@ function placeBodies(poses,thumb,burst=0,merge=0){
 
 const hero=document.querySelector('.motion-track .home'),track=hero.parentElement;
 const stage=hero.querySelector('.home-visual');
+let standIn=stage.querySelector('.hand-still');   // the first frame as a picture, until the first frame is drawn
 stage.innerHTML='<canvas role="img" aria-label="HelpingHand CAD assembly"></canvas>';
 const canvas=stage.firstElementChild;
+if(standIn)stage.prepend(standIn);
 const fingerStage=document.querySelector('.finger-stage'), fingerCanvas=fingerStage&&fingerStage.querySelector('canvas');
 let handView=null, fingerView=null;
 // Compile the shaders and load the hand's triangles into one canvas.
@@ -1023,7 +1162,6 @@ async function loadHand(){
  prepareScatter(data);prepareMark();
  handView=prepare(canvas,data);
  if(fingerCanvas)fingerView=prepare(fingerCanvas,data);
- litterPage();
  schedule();scheduleFinger();
 }
 // The two views. Each looks square on to the hand's length. `look` is the point of the hand, in
@@ -1063,11 +1201,13 @@ const AWAY=46;
 // largest size that keeps its box inside the room, with the box in the room's middle. Between
 // rows the size and the place follow a smooth line that never goes past a row's values. The
 // boxes were measured, not guessed: docs/README.md, "The hand's size and place", says how.
-// A phone's stacked stage does not use any of this.
+// Stacked above the words on a narrow screen (--hand-over: 2) the room is the canvas itself,
+// less STAGE_EDGE.side px on each side and the same .nav and .foot, and the same boxes fit the
+// hand to it. Only the page with reduced motion (--hand-over: 0) uses none of this.
 const STAGE_BOX=[[0,-.368,.236,-.228,.173],[150,-.366,.238,-.229,.172],[300,-.364,.249,-.234,.168],[400,-.361,.278,-.238,.164],[450,-.359,.307,-.241,.162],[600,-.347,.432,-.249,.197],[760,-.329,.434,-.258,.301],[900,-.332,.438,-.263,.344],[1050,-.373,.438,-.27,.349],[1700,-.373,.44,-.27,.349],[2000,-.35,.389,-.28,.315],[2150,-.325,.326,-.291,.33],[2300,-.301,.292,-.277,.335],[2700,-.301,.292,-.277,.335],[2850,-.298,.219,-.242,.368],[3000,-.321,.169,-.204,.476],[3150,-.311,.151,-.168,.455],[3300,-.3,.068,-.194,.415],[3450,-.291,.045,-.214,.381],[3600,-.291,.045,-.214,.381],[3700,-.271,.05,-.224,.398],[3850,-.263,.053,-.337,.447],[4000,-.157,-.019,-.316,.492],[4450,-.157,.027,-.277,.492],[5000,-.379,.479,-.131,.234],[5300,-.402,.415,-.356,.376],[9700,-.413,.392,-.356,.376],[9850,-.359,.374,-.252,.349],[10150,-.237,.189,-.384,.541],[10300,-.208,.179,-.368,.462],[10450,-.222,.206,-.422,.379],[10700,-.222,.206,-.422,.379],[10800,-.222,.206,-.386,.355],[11050,-.26,.244,-.31,.301],[11300,-.26,.244,-.31,.301]];
 // The same box for the hand in parts, which plays on its own clock and not by the step.
 const STAGE_BURST=[-.425,.297,-.42,.435];
-const STAGE_EDGE={words:48,nav:18,foot:22};
+const STAGE_EDGE={words:48,nav:18,foot:22,side:16};
 // Column k of `keys` (rows of numbers, the step first) at step x: a smooth line through the
 // rows that is level at a turn, so it never overshoots one.
 function ride(keys,k,x){
@@ -1106,8 +1246,6 @@ function turnBetween(from,to,share){
 // lifted out of the palm show beside it, and looked at `rise` mm further up the fingers,
 // because the parts travel further that way.
 const BURST_VIEW={zoom:.58,roll:-.42,lean:.12,rise:34};
-// The sky the parts take when they lie in the open space of the rest of the page.
-const SKY=[.44,.82,.94];
 // Where a point of the hand (mm) lands on the stage, -1 to 1 each way, worked out the way the
 // shader does it for a flat drawing with the hand not turned on its palm.
 function onStage(at,view,scaleX,scaleY){
@@ -1169,12 +1307,12 @@ const gathered=(i,logo)=>smooth(clamp(logo*1.4-.4*chance(i,21)));
 const OFFER_TURN=turnOf(PALM,OFFER_VIEW.lean,OFFER_VIEW.bank), MODULE_TURN=turnOf(MODULE_VIEW.roll,0,MODULE_VIEW.bank);
 function drawHand(view,poses,thumb,burst,tints,fades,w,h,over){
  if(!handView||!w||!h)return;
- // Beside the words (`over`), render() has worked out the size that fits the hand's room
- // (view.base) and where the picture's middle goes, in px right of and below the canvas's
- // middle (view.side, view.set). The picture is drawn into a frame larger than the canvas by
- // twice those, placed so that its middle lands there and none of its edges crosses the
- // canvas. Stacked above the caption the canvas is the hand's own: the hand is sized by its
- // shorter side and stands in its middle.
+ // With a room to fit (`over`: 1 beside the words, 2 stacked above them), render() has worked
+ // out the size that fits the hand's room (view.base) and where the picture's middle goes, in
+ // px right of and below the canvas's middle (view.side, view.set). The picture is drawn into
+ // a frame larger than the canvas by twice those, placed so that its middle lands there and
+ // none of its edges crosses the canvas. With reduced motion (`over` 0) the hand is sized by
+ // the canvas's shorter side and stands in its middle.
  const dots=canvas.width/w;   // canvas pixels to a px of the page
  const fit=(over?view.base:Math.min(w,h))*.138*view.zoom, mm=fit/50.8*dots;   // canvas pixels to a mm of the hand
  const side=over?view.side:0, down=over?view.set+view.drop*mm/dots:0, wide=w+2*Math.abs(side), tall=h+2*Math.abs(down);
@@ -1186,7 +1324,7 @@ function drawHand(view,poses,thumb,burst,tints,fades,w,h,over){
  // thirds of the stage high.
  let nudges=null;
  if(view.logo&&MARK){
-   const unit=markUnit(over?view.room*1.4:w,h), grain=fit/50.8;   // screen pixels to one unit of the mark, and to one mm of the hand
+   const unit=markUnit(over===1?view.room*1.4:w,h), grain=fit/50.8;   // screen pixels to one unit of the mark, and to one mm of the hand
    nudges=bodies.map((placed,i)=>{
      const c=CENTRES[i], at=[placed[0]*c[0]+placed[4]*c[1]+placed[8]*c[2]+placed[12],placed[1]*c[0]+placed[5]*c[1]+placed[9]*c[2]+placed[13],placed[2]*c[0]+placed[6]*c[1]+placed[10]*c[2]+placed[14]];
      const now=onStage(at,view,fit/wide,fit/tall), cell=MARK[i], go=gathered(i,view.logo);
@@ -1196,6 +1334,7 @@ function drawHand(view,poses,thumb,burst,tints,fades,w,h,over){
    });
  }
  paint(handView,HAND_INFO.chunks,bodies,view.look,tints,fades,view.roll,view.lean,view.bank,fit/wide,fit/tall,{turn:view.spin,depth:view.depth,backs:view.backs,nudges});
+ if(standIn){standIn.remove();standIn=null;}   // the hand is drawn: its still has done its work
 }
 loadHand().catch(()=>{for(const place of [stage,fingerCanvas&&fingerStage])if(place)place.textContent='The 3D preview needs WebGL and a current browser.'});
 
@@ -1221,8 +1360,14 @@ let curled=0;
 // the nav and never slide up under it. They go by the scroll itself, not by the story's soft
 // lag behind it, because the stage moves with the scroll.
 const BAR_LEAVES=[.955,.98];
+// The parts' change to the mark's colours is finished by the scroll itself too. Scrolled
+// slowly, each part changes colour as it flies to its place, and is done before these two
+// shares of the scroll matter. Scrolled fast, the coming apart (which has its own clock) and
+// the lag are still playing when the stage starts to slide away under the nav: then every
+// part takes its final colour between these two shares, so none is cut off by the nav half
+// way between two colours.
+const INKS=[.955,.995];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const starts=SCENES.map(step=>step/LENGTH);
 // Where the words stand over the canvas: how far across the stage they reach (CLEAR) and
 // where they start (INSET, the page column's edge), in px. Measured again whenever the window
 // changes size or the font arrives.
@@ -1235,13 +1380,14 @@ function measureWords(){
 // The hand's room for the stage as it is now, and for each row of STAGE_BOX the size that
 // keeps its box in that room and where the picture's own middle then goes, in px from the
 // stage's left and top. The same for STAGE_BURST. Worked out again when the stage or the
-// words change size. It also tells the stylesheet where the room's middle is.
+// words change size. It also tells the stylesheet where the room's middle is. `over` is the
+// stylesheet's --hand-over: 1 beside the words, 2 stacked above them.
 let ROOM=null;
-function frameStage(width,height){
- const x0=CLEAR+STAGE_EDGE.words, x1=width-INSET, y0=STAGE_EDGE.nav, y1=height-STAGE_EDGE.foot;
+function frameStage(width,height,over){
+ const beside=over===1, x0=beside?CLEAR+STAGE_EDGE.words:STAGE_EDGE.side, x1=width-(beside?INSET:STAGE_EDGE.side), y0=STAGE_EDGE.nav, y1=height-STAGE_EDGE.foot;
  const wide=Math.max(120,x1-x0), tall=Math.max(120,y1-y0), middle=[(x0+x1)/2,(y0+y1)/2];
  const fitted=([left,right,up,down])=>{const base=Math.min(wide/(right-left),tall/(down-up));return [base,middle[0]-(left+right)/2*base,middle[1]-(up+down)/2*base];};
- ROOM={width,height,wide,middle,rows:STAGE_BOX.map(row=>[row[0],...fitted(row.slice(1))]),parts:fitted(STAGE_BURST)};
+ ROOM={width,height,over,wide,middle,rows:STAGE_BOX.map(row=>[row[0],...fitted(row.slice(1))]),parts:fitted(STAGE_BURST)};
  hero.style.setProperty('--hand-middle',middle[0]+'px');hero.style.setProperty('--hand-level',middle[1]+'px');
 }
 const mix=(a,b,t)=>a+(b-a)*t, smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
@@ -1274,14 +1420,44 @@ const WASH=[.9,.92,.95], LIT=CHAIN.map(kind=>SCHEME[kind]);
 // window changes size or the font arrives.
 let TALL=null;
 // The story follows the scroll with a short soft lag, so the steps of a mouse wheel do not show
-// as jumps in the hand. `shown` is where the story is, 0 to 1; it settles on the scroll position
-// in about half a second.
-const FOLLOW=11;
+// as jumps in the hand. `shown` is where the story is, as a share of the scroll through it: 0 at
+// the top of the page, which is step START, and 1 at the bottom of the track, step LENGTH. It
+// settles on the scroll position in about half a second.
+// Below 0 is the opening, back to FIRST, which is step 0: the closed hand. That part is played,
+// not scrolled. When the page loads at its top the closed hand is held for OPENING.hold seconds
+// from the first frame drawn, and then `shown` runs up to 0 in OPENING.seconds, at one speed (the
+// moves have their own easing, and the hand is open and still a little before the end). It
+// plays once: after it, the top of the page is the open hand. If the visitor scrolls while it
+// plays, the clock stops and the lag takes over from where the hand is, at the speed it has, so
+// nothing jumps. It is not played for a visitor who has asked for less motion, nor when the
+// page opens part of the way down.
+// A page that moves more than JUMP of the story between two frames was not scrolled there: it
+// was a link, "Skip animation" or the browser's Back button. The story is then set where the
+// page is, at once, and is not run through on the way.
+const FOLLOW=11, FIRST=-START/(LENGTH-START), OPENING={hold:.35,seconds:2.5}, JUMP=.3;
 let shown=null, speed=0, lastTime=0, apart=0;   // apart: how much of the coming apart has played, 0 to 1
+let opening=null;   // the opening's clock: {since} while it waits or plays (since: when the first frame was drawn), false once it is over
+let sought=null;    // where the scroll was at the last frame
 function render(now=performance.now()){
  const target=reduced.matches?0:clamp(((parseFloat(getComputedStyle(hero).top)||0)-track.getBoundingClientRect().top)/Math.max(1,track.offsetHeight-hero.offsetHeight));
  const dt=clamp((now-lastTime)/1000*30)/30;   // seconds since the last frame, a thirtieth at most
- if(shown===null||reduced.matches){shown=target;speed=0;}
+ const jumped=sought!==null&&Math.abs(target-sought)>JUMP;
+ sought=target;
+ if(shown===null&&!target&&!reduced.matches){shown=FIRST;opening={since:null};}   // the page's first frame, at its top: the closed hand, and its clock not yet started
+ if(opening&&(target||reduced.matches)){   // scrolled before the opening was over
+   if(opening.since===null){shown=target;speed=0;}   // and before anything was drawn: start where the page is
+   opening=false;
+ }
+ const set=shown===null||reduced.matches||jumped;
+ if(standIn&&(set||!opening)){standIn.remove();standIn=null;}   // not opening on the story's first frame: the still is of another picture
+ if(set){shown=target;speed=0;opening=false;}
+ else if(opening){
+   if(opening.since===null&&handView)opening.since=now;   // the clock starts with the first frame that can be drawn
+   const played=opening.since===null?0:clamp(((now-opening.since)/1000-OPENING.hold)/OPENING.seconds);
+   shown=FIRST*(1-played);speed=played>0&&played<1?-FIRST/OPENING.seconds:0;
+   if(played>=1)opening=false;
+   else if(opening.since!==null)schedule();
+ }
  else if(shown!==target||speed){
    const gap=shown-target, pace=(speed+FOLLOW*gap)*dt, fade=Math.exp(-FOLLOW*dt);
    shown=target+(gap+pace)*fade;speed=(speed-FOLLOW*pace)*fade;
@@ -1289,11 +1465,12 @@ function render(now=performance.now()){
    else schedule();
  }
  lastTime=now;
- const p=shown;
- seek(reduced.matches?REST:p*LENGTH);
+ const p=shown, step=reduced.matches?REST:START+(LENGTH-START)*p;
+ seek(step);
  // The coming apart is played, not tied to the scroll: once the scroll reaches BURST_AT it runs
  // in BURST_SECONDS at its own pace, and it runs back, a little faster, if the scroll goes back.
- const due=!reduced.matches&&p*LENGTH>=BURST_AT?1:0;
+ const due=!reduced.matches&&step>=BURST_AT?1:0;
+ if(set)apart=due;
  if(apart!==due){apart=clamp(apart+(due?1:-1.5)*dt/BURST_SECONDS);schedule();}
  const settled=smooth(apart);
  const bounds=canvas.getBoundingClientRect();
@@ -1335,24 +1512,26 @@ function render(now=performance.now()){
  const fades=OF_SHOWN.map((mine,body)=>mine?1:OF_FINGER[body]?(hopped(FINGER_OF[body],KIND_OF[body],story.merge)>=.985?0:rest):behind);
  // Every part has its own colour. The trace washes the shown finger pale and lights its links;
  // the gathering at the end turns each part to the colour of its place in the mark.
+ const inked=reduced.matches?0:smooth((target-INKS[0])/(INKS[1]-INKS[0]));
  const tints=BODY_COLOUR.map((own,body)=>{
    let to=null, share=0;
-   if(logo&&MARK){to=MARK[body].colour;share=gathered(body,logo);}
+   if((logo||inked)&&MARK){to=MARK[body].colour;share=Math.max(gathered(body,logo),inked);}
    else if(story.wash&&OF_SHOWN[body]){
      const lit=LINK_OF[body]<0?0:clamp(story.trace-LINK_OF[body]), colour=LIT[Math.max(0,LINK_OF[body])];
      to=[mix(WASH[0],colour[0],lit),mix(WASH[1],colour[1],lit),mix(WASH[2],colour[2],lit)];share=story.wash*mix(.86,1,lit);
    }
    return to?[mix(own[0],to[0],share),mix(own[1],to[1],share),mix(own[2],to[2],share),1]:[own[0],own[1],own[2],1];
  });
- // Beside the words the hand has the room to their right, and frameStage() has the size and
- // the place for each row of STAGE_BOX. Between rows they follow a smooth line; once the hand
+ // Beside the words the hand has the room to their right, stacked above them it has its
+ // canvas, and frameStage() has the size and the place for each row of STAGE_BOX.
+ // Between rows they follow a smooth line; once the hand
  // is in parts they go to STAGE_BURST's. At the very end the mark stands in the room's
  // middle, so by then the picture's own middle is there too.
  const over=parseFloat(getComputedStyle(stage).getPropertyValue('--hand-over'))||0;
  if(over){
    if(CLEAR===null){measureWords();ROOM=null;}
-   if(!ROOM||ROOM.width!==width||ROOM.height!==height)frameStage(width,height);
-   const step=p*LENGTH, inParts=smooth(apart*1.6), still=1-smooth(logo);
+   if(!ROOM||ROOM.width!==width||ROOM.height!==height||ROOM.over!==over)frameStage(width,height,over);
+   const inParts=smooth(apart*1.6), still=1-smooth(logo);
    const [base,across,down]=[1,2,3].map(k=>mix(ride(ROOM.rows,k,step),ROOM.parts[k-1],inParts));
    view.room=ROOM.wide;view.base=base;
    view.side=mix(ROOM.middle[0],across,still)-width/2;
@@ -1363,21 +1542,21 @@ function render(now=performance.now()){
  drum.style.transform='translateZ(220px) rotateX(-8deg) rotateY('+(view.roll-PALM)*180/Math.PI+'deg)';
  hero.style.setProperty('--paper',show);
  hero.style.setProperty('--apart',smooth(apart*2.5));
- markShape.style.height=markUnit(over?view.room*1.4:width,height)*100+'px';   // beside the words the mark may be nearly as wide as the room
+ markShape.style.height=markUnit(over===1?view.room*1.4:width,height)*100+'px';   // beside the words the mark may be nearly as wide as the room
  hero.style.setProperty('--mark',smooth((logo-.55)/.45)*.9);
  hero.style.setProperty('--bank',(story.bank-view.bank)*9+'deg');
  scenes.forEach((scene,i)=>{
-   const opacity=reduced.matches?1:Math.min(i===0?1:clamp((p-starts[i])/.03),clamp(((starts[i+1]??2)-p)/.03));
+   const opacity=reduced.matches?1:Math.min(i===0?1:clamp((step-SCENES[i])/FADE),clamp(((SCENES[i+1]??Infinity)-step)/FADE));
    scene.style.visibility=opacity?'visible':'hidden';
    scene.style.opacity=opacity;
    scene.style.transform='translateY('+((1-opacity)*24)+'px)';
  });
- const current=starts.filter(start=>p>=start).length-1;
+ const current=SCENES.filter(start=>step>=start).length-1;
  steps.forEach((step,i)=>step.classList.toggle('on',i<=current));
  // The small finger curls as the hand's own fingers do: each part is placed by link(), from the
  // CAD's table, and its outline is in the finger's own millimetres, so the turn and the shift
  // go to it as they are. It is drawn palm side down, so the curl goes down the page.
- const curl=reduced.matches?0:soft(clamp((p*LENGTH-CURLS[0])/(CURLS[1]-CURLS[0])));
+ const curl=reduced.matches?0:soft(clamp((step-CURLS[0])/(CURLS[1]-CURLS[0])));
  if(curl!==curled){
    curled=curl;
    for(const shape of SMALL){
@@ -1392,7 +1571,7 @@ function render(now=performance.now()){
  // caption sinks 24 px as it fades and rises as it comes; they sink and rise with it.
  if(!reduced.matches){
    if(!TALL)TALL=scenes.map(scene=>scene.offsetHeight);
-   const showing=TALL.reduce((tall,next,i)=>i?tall+(next-TALL[i-1])*smooth((p-starts[i])/.03+(next>TALL[i-1]?1:0)):next,0);
+   const showing=TALL.reduce((tall,next,i)=>i?tall+(next-TALL[i-1])*smooth((step-SCENES[i])/FADE+(next>TALL[i-1]?1:0)):next,0);
    const seen=Math.max(...scenes.map(scene=>+scene.style.opacity));
    hero.style.setProperty('--bar-lift',(showing-Math.max(...TALL)+(1-seen)*24).toFixed(1)+'px');
  }
@@ -1403,136 +1582,18 @@ function render(now=performance.now()){
    bar.style.visibility=there?'visible':'hidden';   // gone from the keyboard's path too, once it cannot be seen
  }
 }
-// ---- a few of the parts, in the open space of the rest of the page ----
-// Each link of the four fingers (carriage, link, the three segments and the two bars) is drawn
-// once, in sky, to a picture of its own, seen from near its flat side so that its shape reads.
-// A few copies are set down the page below the story, and only where the page is open:
-//   in the outer margin on each side of the content column, one after another down the page
-//     with the two sides out of step, wherever the margin can hold a part whole;
-//   in the gap above the first section, where the story ends, and in the gap below the last,
-//     two small ones each. The gaps between sections are too shallow to give a part room.
-// A part is sized to its place with room to spare, so none is ever behind a word, a panel or
-// a button, and none is cut off by anything. A window narrower than LITTER.narrowest has no
-// open space, and gets no parts. As the page scrolls each turns and drifts a few pixels,
-// never out of its place.
-const LITTER={
- narrowest:768,    // px of window width: below this there are no parts
- edge:12,          // px kept clear between a part and the side of the window
- clear:22,         // px kept clear between a part and the content column beside it
- reach:280,        // px: how far out from the content column a part in a margin may lie
- gapClear:22,      // px kept clear between a part in a gap and the content above or below it
- least:40,         // px: a place that cannot hold a part this large is left empty, so nothing is a speck
- most:104,         // px: the largest a part is drawn
- pitch:320,        // px down the page from one part to the next in a margin
- sway:[6,14],      // px a part in a margin drifts sideways and down as the page scrolls, at most
- gapSway:[8,5],    // the same for a part in a gap
- spin:50,          // degrees a part turns while it crosses the window
- // Where the two parts lie across the gap above the first section and the gap below the last,
- // as shares of the content column's width. Above, they keep to the right of the section's label.
- above:[.58,.9], below:[.16,.64]
-};
-let litter=[], masters=[];
-function litterPage(){
- const perMm=1, ratio=Math.min(devicePixelRatio||1,2);
- const still=HAND_INFO.bodies.map(()=>IDENTITY), sky=HAND_INFO.bodies.map(()=>[...SKY,1]);
- const isLink=body=>OF_FINGER[body]&&LINK_OF[body]>=0;
- masters=HAND_INFO.bodies.map((_,i)=>i).filter(isLink).sort((a,b)=>chance(a,11)-chance(b,11)).map(body=>{
-   const size=Math.ceil(RADII[body]*2*perMm), px=Math.ceil(size*ratio);
-   canvas.width=canvas.height=px;handView.gl.viewport(0,0,px,px);
-   // A link is a flat plate, and a roll of 0 or half a turn looks square at its face: each is
-   // seen from one side or the other, tilted a little so that it still has thickness.
-   const roll=(chance(body,15)<.5?0:Math.PI)+(chance(body,12)-.5)*1.1, lean=(chance(body,13)-.5)*.9;
-   paint(handView,[HAND_INFO.chunks[body]],still,CENTRES[body],sky,NO_TINTS,roll,lean,chance(body,14)*6.28,25.4/RADII[body]*.96,25.4/RADII[body]*.96);
-   const picture=document.createElement('canvas');picture.width=picture.height=px;
-   picture.getContext('2d').drawImage(canvas,0,0);
-   return {picture,size};
- });
- canvas.width=canvas.height=0;   // render() sets the stage's own size again
- placeLitter();
- if(document.fonts)document.fonts.ready.then(placeLitter);   // the words may move once the font is in
-}
-// Lay the parts down the page. The litter starts where the scroll story ends. It is laid again
-// when the window changes size, because the page gets longer or shorter and its margins change.
-function placeLitter(){
- const main=track.parentElement, old=main.querySelector('.litter');
- if(old)old.remove();
- litter=[];
- if(!masters.length||innerWidth<LITTER.narrowest)return;
- const layer=document.createElement('div');layer.className='litter';layer.setAttribute('aria-hidden','true');
- layer.style.top=track.offsetTop+track.offsetHeight+'px';
- main.append(layer);
- const box=layer.getBoundingClientRect(), wide=box.width, tall=box.height;
- // Each section's content: its sides, and where it starts and ends down the layer.
- const sections=[...main.querySelectorAll(':scope > .section')].map(el=>{
-   const r=el.getBoundingClientRect(), style=getComputedStyle(el);
-   return {left:r.left-box.left+parseFloat(style.paddingLeft), right:r.right-box.left-parseFloat(style.paddingRight), top:r.top-box.top+parseFloat(style.paddingTop), bottom:r.bottom-box.top};
- });
- if(!sections.length)return;
- const left=Math.min(...sections.map(s=>s.left)), right=Math.max(...sections.map(s=>s.right));
- let next=0;
- // Set one part down in a place `room` px across, middle at y, anywhere from x0 to x1. It is the
- // next part in the shuffled order that is about that size, drawn no larger than the room.
- function lay(x0,x1,y,room,sway,k){
-   let at=next%masters.length;
-   for(let go=0;go<masters.length;go++){const j=(next+go)%masters.length;if(masters[j].size<=room*1.3){at=j;break;}}
-   next=at+1;
-   const master=masters[at], size=Math.min(master.size,room,LITTER.most);
-   const x=x1-x0>size?x0+size/2+chance(k,40)*(x1-x0-size):(x0+x1)/2;
-   const picture=document.createElement('canvas'), turn=chance(k,19)*360;
-   picture.width=master.picture.width;picture.height=master.picture.height;
-   picture.getContext('2d').drawImage(master.picture,0,0);
-   picture.style.cssText='width:'+size+'px;height:'+size+'px;left:'+x+'px;top:'+y+'px;transform:translate(-50%,-50%) rotate('+turn+'deg)';
-   layer.append(picture);
-   litter.push({picture,at:y,turn,pace:(chance(k,20)-.5)*2,sway});
- }
- // The margins. A part keeps clear of the window's side, of the content beside it and of the
- // footer below, drift and all.
- const [swayX,swayY]=LITTER.sway, strip=Math.min(left-LITTER.edge-LITTER.clear-2*swayX,LITTER.reach);
- if(strip>=LITTER.least)for(const side of [0,1]){
-   const inner=side?right+LITTER.clear+swayX:left-LITTER.clear-swayX, outer=side?inner+strip:inner-strip;
-   const room=Math.min(strip,LITTER.most), most=tall-room/2-swayY-LITTER.gapClear;
-   for(let y=LITTER.pitch*(side?.86:.36), k=side*50;y<=most;k++){
-     if(y>=room/2+swayY+4)lay(Math.min(inner,outer),Math.max(inner,outer),y,room,LITTER.sway,k);
-     y+=LITTER.pitch*(.85+.3*chance(k,42));
-   }
- }
- // The two gaps. Above the first section there is only the end of the story over a part, so it
- // lies high in its gap; below the last it lies midway between the section and the footer.
- const bob=LITTER.gapSway[1], first=sections[0].top, last=sections.at(-1).bottom;
- [[LITTER.above,bob+4,first-LITTER.gapClear-bob],[LITTER.below,last+LITTER.gapClear+bob,tall-LITTER.gapClear-bob]].forEach(([shares,from,to],g)=>{
-   const room=Math.min(to-from,LITTER.most);
-   if(room<LITTER.least)return;
-   shares.forEach((share,n)=>{
-     const x=left+(right-left)*share;
-     lay(x-room/2,x+room/2,(from+to)/2,room,LITTER.gapSway,200+g*10+n);
-   });
- });
- driftLitter();
-}
-function driftLitter(){
- const tall=innerHeight, layer=litter.length&&track.parentElement.querySelector('.litter');
- if(!layer)return;
- const top=layer.getBoundingClientRect().top;
- for(const {picture,at,turn,pace,sway} of litter){
-   const y=top+at;
-   if(y<-300||y>tall+300)continue;
-   const d=reduced.matches?0:clamp((y-tall/2)/tall+.5)-.5;   // -0.5 at the top of the window, 0.5 at the bottom
-   picture.style.transform='translate(-50%,-50%) translate('+pace*d*2*sway[0]+'px,'+d*2*sway[1]+'px) rotate('+(turn+pace*d*LITTER.spin)+'deg)';
- }
-}
 let frame=0;
-function schedule(){if(!frame)frame=requestAnimationFrame(now=>{frame=0;render(now);driftLitter()});}
+function schedule(){if(!frame)frame=requestAnimationFrame(now=>{frame=0;render(now);});}
 prepareStory();render();
-let relay=0;   // the litter is laid again once the window has stopped changing size
-window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{clearTimeout(relay);relay=setTimeout(placeLitter,180);CLEAR=TALL=null;schedule();});
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{CLEAR=TALL=null;schedule();});
 if(document.fonts)document.fonts.ready.then(()=>{CLEAR=TALL=null;schedule();});reduced.addEventListener('change',schedule);
 
 // One finger module on its own, beside "The kit": the same parts and the same tables as the hand
 // above. It runs its carriage to the end of the lead screw and back, and the links follow.
 const fingerChunks=HAND_INFO.chunks.filter(([body])=>HAND_INFO.bodies[body].startsWith('finger'+SHOWN+':'));
 const fingerLook=[FINGERS.x[SHOWN]+150,FINGERS.y[SHOWN],38];
-// On the navy stage: the housing in the poster's sky, the carriage that drives it in lime, the links white.
-const fingerTints=HAND_INFO.bodies.map(name=>name.endsWith(':module')?[.44,.82,.94,1]:name.endsWith(':carriage')?[.83,.96,.62,1]:[.95,.96,.98,1]);
+// Every part in its own colour on the hand (SCHEME), so this finger and the story's are one finger.
+const fingerTints=BODY_COLOUR.map(own=>[...own,1]);
 const alone={poses:poses.map(()=>({pull:0,bend:0,apart:0,rebuilt:0})),thumb:{reach:0}};
 const ease=x=>x*x*(3-2*x);
 let fingerFrame=0, fingerSeen=false;
@@ -1563,8 +1624,8 @@ window.addEventListener('resize',scheduleFinger);reduced.addEventListener('chang
         <div class="footer-cols">
           <div>
             <p class="lockup"><svg class="logo-mark" viewBox="0 0 72 100" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M1.5 11.5 23 2v24L1.5 35.5Z" /><path fill="#FFFFFF" fill-rule="evenodd" d="M1.5 41.5 38 25.5v23.7L23 55.8V74L1.5 83.5ZM8.2 50.8a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0-7.6 0Z" /><path fill="#70D0F0" fill-rule="evenodd" d="M41 22A10.75 10.75 0 0 1 62.5 22V64.87L69.94 82.9A10.75 10.75 0 0 1 50.06 91.1L41.81 71.1A10.75 10.75 0 0 1 41 67ZM47.75 22a4 4 0 1 0 8 0a4 4 0 1 0-8 0ZM56 87a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z" /></svg><span class="lockup-name">HandiWorks <small>Co.</small></span></p>
-            <p class="footer-tagline"><strong>HelpingHand.</strong> Putting Robotics Within Every Student's Grasp</p>
-            <a class="btn btn-on-navy" href="mailto:billyjin@gmail.com,gkhan@gmail.com,clarenceli@gmail.com,lingbo.zhang@gmail.com?subject=HelpingHand%20kit%20request&amp;body=School%20or%20group%3A%0AGrade%20or%20ages%3A%0ANumber%20of%20students%3A%0A%0AWhat%20we%20would%20like%20to%20do%20with%20HelpingHand%3A%0A">Request a kit</a>
+            <p class="footer-tagline"><strong>HelpingHand.</strong> Putting robotics within every student's grasp</p>
+            <a class="btn btn-secondary" href="mailto:billyjin@gmail.com,gkhan@gmail.com,clarenceli@gmail.com,lingbo.zhang@gmail.com?subject=HelpingHand%20kit%20request&amp;body=School%20or%20group%3A%0AGrade%20or%20ages%3A%0ANumber%20of%20students%3A%0A%0AWhat%20we%20would%20like%20to%20do%20with%20HelpingHand%3A%0A">Request a kit</a>
           </div>
           <nav aria-label="Footer">
             <h2 class="footer-heading">Pages</h2>

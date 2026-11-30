@@ -35,12 +35,22 @@ const GEN_Z = { source: 'Gallup and Walton Family Foundation, Voices of Gen Z: P
  * the real world. 42% used technology such as coding programs, robots or 3D printers. 29%
  * built an electrical circuit." The report calls these "hands-on STEM learning classroom
  * activities".
+ *
+ * The 81% has the same base as the other two: every middle and high school student asked, not
+ * only those who used a robot or built a circuit. The page was read again on 2026-11-29 to
+ * settle that, and the report draws the contrast itself, in the paragraph above the three
+ * numbers: "while most Gen Z middle and high school students report learning about how math
+ * and science principles can be applied to real-world scenarios, less than half have engaged
+ * in hands-on STEM learning classroom activities such as building an electrical circuit or
+ * using technology like coding programs or robots." `detail` says both things. Until then it
+ * read "81% say they learned how math and science are used in the real world.", which did not
+ * say 81% of whom and read as a figure against the page's own argument.
  */
 export const gap = {
   caption: 'Middle and high school students who have done it in class',
   first: { value: '42%', fill: 42, short: 'Used coding programs, robots or 3D printers', label: 'of middle and high school students have used technology such as coding programs, robots or 3D printers in class' },
   second: { value: '29%', fill: 29, short: 'Built an electrical circuit', label: 'of middle and high school students have built an electrical circuit in class' },
-  detail: '81% say they learned how math and science are used in the real world.',
+  detail: 'Of the same students, 81% say they learned how math and science are used in the real world: more learn about it than do it.',
   ...GEN_Z,
 };
 
@@ -49,13 +59,18 @@ export const gap = {
  *  the ages HelpingHand starts at. Until 2026-11-25 the three were competition teams,
  *  engineering courses and the budget of a FIRST Robotics Competition team ($24,250): the
  *  first two are under "Access" now, and the third is gone, because that competition is not
- *  one of the options the page compares. */
-export const headline: Figure[] = [
+ *  one of the options the page compares.
+ *
+ *  Since 2026-11-30 a panel is its number, its label and its source. `detail` is no longer in
+ *  the panel: the three are also the first rows of "All the figures", and it is said there.
+ *  `panel` is the one line a panel still carries under its label: HelpingHand's cost beside
+ *  LEGO's, which is the contrast the section is there to make. */
+export const headline: (Figure & { panel?: string })[] = [
   // Table 5.26.
   { value: '51%', label: 'of middle school science classes take up engineering only a few times a year', detail: 'Another 10% never do. 5% do so once or twice a week.', ...NSSME, tag: 'verified' },
   // Table 2.42, "Developing possible solutions".
   { value: '14%', label: 'of middle school science teachers feel very well prepared to teach students to develop possible solutions to an engineering problem', detail: '28% say they are not adequately prepared. Among high school science teachers it is 8% and 34%.', ...NSSME, tag: 'verified' },
-  { value: '$529.95', label: 'for one LEGO Education Computer Science & AI kit, shared by four students', detail: 'A set for 24 students is $3,499. The parts for one HelpingHand, also shared by four, come to about $150.', source: 'LEGO Education, product page (set 45522)', url: 'https://education.lego.com/en-us/products/lego-education-computer-science-and-ai/45522/', year: '2026', tag: 'verified' },
+  { value: '$529.95', label: 'for one LEGO Education Computer Science & AI kit, shared by four students', detail: 'A set for 24 students is $3,499.', panel: 'The parts for one HelpingHand, also shared by four, come to about $150.', source: 'LEGO Education, product page (set 45522)', url: 'https://education.lego.com/en-us/products/lego-education-computer-science-and-ai/45522/', year: '2026', tag: 'verified' },
 ];
 
 /** `label` is the boxed section label, `title` the sentence under it. */

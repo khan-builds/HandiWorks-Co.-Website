@@ -4,9 +4,11 @@
     lessons section and update the structure of the lessons page to follow in the style of
     vitaly freedman"). Its order is the order of Vitaly Friedman's own course page
     (smart-interface-design-patterns.com): a title, a list of what is on the page with a
-    link down to each, then every lesson in one numbered list in one format (number, title,
-    what it covers, how long, and "Coming soon" on the ones not out yet), then what else
-    comes with it.
+    link down to each, then every lesson in one numbered list (number, title, what it covers,
+    how long, and "Coming soon" on the ones not out yet), then what else comes with it.
+    The lesson that opens is the full row, with its parts and its button. The ones to come
+    share one compact row under it: number and title on one line, "Coming soon" under it,
+    what it covers beside it. A lesson with no title yet is its number alone.
 
     Three sections, one layout: on the left what the thing is and the one way in, on the
     right a ruled list of what is inside it, where every line is a link. Nothing opens on
@@ -46,7 +48,11 @@ const minutesOf = (id: string) => portions.filter((x) => x.id.startsWith(id + '/
 const href = (id: string) => { const { track: t, slug } = splitLessonId(id); return `/lessons/${t}/${slug}`; };
 const untitled = (l: (typeof lessons)[number]) => l.data.title === `Lesson ${l.data.number}`;
 
-const simSteps = [...STEPS.map((step) => step.title), FINGER_TITLE];
+/* The simulator's steps as a teacher reads them. Where a step's title is an engineer's term
+   it has a plain name too (`plain` in steps.ts), and the term follows it in brackets. The
+   term's "a" is tied to its next word, so a line never ends on "(a". */
+const termOf = (title: string) => (title.charAt(0).toLowerCase() + title.slice(1)).replace(' ', '\u00a0');
+const simSteps = [...STEPS.map((step) => (step.plain ? `${step.plain} (${termOf(step.title)})` : step.title)), FINGER_TITLE];
 const SIM = '/lessons/simulator/';
 
 /* For teachers, as its own five sections: the names are that page's labels, word for word,
@@ -63,13 +69,13 @@ const forTeachers = [
 ];
 
 const contents = [
-  { id: 'lessons', name: 'Lessons', fact: `${ready.length} of ${lessons.length} ready to open` },
+  { id: 'lessons', name: 'Lessons', fact: first ? `Lesson ${first.data.number}: ${minutesOf(first.id)} minutes` : `${ready.length} of ${lessons.length} ready to open` },
   { id: 'simulator', name: 'Simulator', fact: `${simSteps.length} steps, no kit needed` },
   { id: 'teachers', name: 'For teachers', fact: 'Class time and cost' },
 ];
 ---
 <Base title={tracks.length > 1 ? TRACKS[track].label : 'Lessons'} description="HelpingHand lessons, the simulator, and what a teacher needs to run them. Every lesson has three parts: CAD, hardware and software.">
-  <PageHeader title="Design it. Wire it. Program it." lede={TRACKS[track].tagline}>
+  <PageHeader title={['Design it.', 'Wire it.', 'Program it.']} lede={TRACKS[track].tagline}>
     {tracks.length > 1 && <div class="mt-8"><TrackSelector current={track} /></div>}
     <nav class="jump" aria-labelledby="jump-label">
       <p class="jump-label" id="jump-label">On this page</p>
@@ -91,39 +97,45 @@ const contents = [
       {lessons.map((l) => {
         const open = l.data.status === 'published';
         const minutes = minutesOf(l.id);
+        // A lesson to come: one compact row, the same for each. It is not a link.
+        if (!open) return (
+          <li class="split gap-y-2 py-4">
+            <div>
+              <h3 class="lesson-num">Lesson {l.data.number}{!untitled(l) && `: ${l.data.title}`}</h3>
+              <p class="mt-1.5"><span class="badge">Coming soon</span></p>
+            </div>
+            <p class="measure text-rule">{l.data.summary}</p>
+          </li>
+        );
         return (
           <li class="split">
             <div>
               <h3>
                 <span class="lesson-num">Lesson {l.data.number}</span>
-                {!untitled(l) && <span class:list={open ? 'statement mt-1 block' : 'mt-1 block text-lead font-bold text-navy'}>{l.data.title}</span>}
+                {!untitled(l) && <span class="statement mt-1 block text-navy">{l.data.title}</span>}
               </h3>
               <p class="meta mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-                {open
-                  ? <span class:list={['badge', l.data.reviewed && 'badge-live']}>{l.data.reviewed ? 'Live' : DEMO_LABEL}</span>
-                  : <span class="badge">Coming soon</span>}
-                {open && <span>3 parts{minutes ? ` · about ${minutes} minutes in all` : ''}</span>}
+                <span class:list={['badge', l.data.reviewed && 'badge-live']}>{l.data.reviewed ? 'Live' : DEMO_LABEL}</span>
+                <span>3 parts{minutes ? ` · about ${minutes} minutes in all` : ''}</span>
               </p>
-              {open && <a class="btn btn-primary mt-6" href={p(`${href(l.id)}/`)}>Open Lesson {l.data.number} <Arrow /></a>}
+              <a class="btn btn-primary mt-6" href={p(`${href(l.id)}/`)}>Open Lesson {l.data.number} <Arrow /></a>
             </div>
             <div>
               <p class="measure">{l.data.summary}</p>
-              {open && (
-                <ol class="contents-list mt-6">
-                  {partsOf(l.id).map(({ pt, part }) => (
-                    <li data-part={pt.key}>
-                      {part ? <a class="link" href={p(`${href(l.id)}/${pt.key}/`)}>{pt.label}: {part.data.title}</a> : <span>{pt.label}</span>}
-                      {part ? <span class="meta">{part.data.durationMinutes} min</span> : <span class="badge">Coming soon</span>}
-                    </li>
-                  ))}
-                </ol>
-              )}
+              <ol class="contents-list mt-8">
+                {partsOf(l.id).map(({ pt, part }) => (
+                  <li data-part={pt.key}>
+                    {part ? <a class="link" href={p(`${href(l.id)}/${pt.key}/`)}>{pt.label}: {part.data.title}</a> : <span>{pt.label}</span>}
+                    {part ? <span class="meta">{part.data.durationMinutes} min</span> : <span class="badge">Coming soon</span>}
+                  </li>
+                ))}
+              </ol>
             </div>
           </li>
         );
       })}
     </ol>
-    {track === 'beginner' && <p class="meta mt-5">After these, an intermediate track keeps the same three parts, with harder mechanisms.</p>}
+    {track === 'beginner' && <p class="meta measure mt-5">After these, an intermediate track keeps the same three parts, with harder mechanisms.</p>}
   </section>
 
   <section class="section" id="simulator">
@@ -133,8 +145,8 @@ const contents = [
         <p class="statement">Seven steps, from a <span class="whitespace-nowrap">see-saw</span> to the finger.</p>
         <p class="measure mt-5">It runs in the browser, with no kit needed. Drag each one, then answer one question.</p>
         <p class="meta mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span class="badge">Demo</span>
-          <span>A rough first version. Nothing is saved.</span>
+          <span class="badge">First version</span>
+          <span>Nothing is saved.</span>
         </p>
         <a class="btn btn-primary mt-6" href={p(SIM)}>Open the simulator <Arrow /></a>
       </div>
@@ -156,7 +168,7 @@ const contents = [
           <a class="btn btn-secondary" href={demo('teacher')}>See the teacher view</a>
         </div>
       </div>
-      <ul class="rows" style="--rows-name: 11rem">
+      <ul class="rows">
         {forTeachers.map((t) => (
           <li>
             <p><a class="link" href={p(`${TEACHERS}#${t.id}`)}>{t.name}</a></p>

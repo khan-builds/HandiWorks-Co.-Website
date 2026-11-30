@@ -1,31 +1,110 @@
 ---
 /** The teacher-only part of a lesson page. It shows when the demo role in this browser is
-    "teacher" (see /signin/). Anyone can switch it on: the button under the lesson sets that
-    role and shows the notes in place, so a visitor never has to go looking for them.
-    Put <TeacherOnly title="..."> blocks inside. */
+    "teacher" (see /signin/). Anyone can switch it on: the button under the lesson says what
+    it does, sets that role and shows the notes in place, so a visitor never has to go looking
+    for them. Once open, the notes carry the two ways back: hide them on this page, or leave
+    the teacher view. Put <TeacherOnly title="..."> blocks inside.
+
+    The line beside the button lists the titles of those blocks, so it is true on every page.
+    A link can land on the notes: /lessons/.../software/#teacher-notes (For teachers does).
+    The id is on the heading, which can take focus, so the browser puts the keyboard there
+    too; with no teacher role the same link lands on the button instead.
+    The nav follows a change of role at once: it listens for `hh-role-change` (Nav.astro). */
 import SectionLabel from './SectionLabel.astro';
+
+const body = await Astro.slots.render('default');
+const titles = [...body.matchAll(/<h3[^>]*\sdata-teacher-title[^>]*>([\s\S]*?)<\/h3>/g)]
+  .map((m) => m[1].replace(/<[^>]+>/g, '').trim())
+  .filter(Boolean);
 ---
 <section class="teacher-notes" data-teacher-only hidden>
-  <SectionLabel>Teacher notes</SectionLabel>
-  <p class="meta teacher-notes-flag">Shown because you are exploring as a teacher.</p>
-  <slot />
+  {/* `scroll-mt-0`: the page already keeps a landing place clear of the nav, and a lesson
+      heading's own margin on top of that would leave the notes 88 px further down. */}
+  <SectionLabel id="teacher-notes" class="scroll-mt-0" tabindex="-1" data-teacher-heading>Teacher notes</SectionLabel>
+  <p class="meta teacher-notes-flag">
+    <span>Shown because you are exploring as a teacher.</span>
+    <button type="button" class="btn btn-ghost py-1.5" data-teacher-hide>Hide notes</button>
+    <button type="button" class="btn btn-ghost py-1.5" data-teacher-leave>Leave the teacher view</button>
+  </p>
+  <Fragment set:html={body} />
 </section>
 <p class="teacher-notes-hint" data-teacher-hint>
-  <button type="button" class="btn btn-secondary" data-teacher-show>Show the teacher notes</button>
-  <span class="meta">Timing, common mistakes and answers for this page.</span>
+  <button type="button" class="btn btn-secondary" data-teacher-show>I am a teacher: show the notes</button>
+  {titles.length > 0 && <span class="meta">For this page: {titles.join(' · ')}</span>}
 </p>
 
 <script>
-  const show = () => {
-    document.querySelectorAll('[data-teacher-only]').forEach((el) => el.removeAttribute('hidden'));
-    document.querySelectorAll('[data-teacher-hint]').forEach((el) => el.setAttribute('hidden', ''));
+  const notes = document.querySelectorAll<HTMLElement>('[data-teacher-only]');
+  const hints = document.querySelectorAll<HTMLElement>('[data-teacher-hint]');
+  const heading = document.querySelector<HTMLElement>('[data-teacher-heading]');
+  const opener = document.querySelector<HTMLElement>('[data-teacher-show]');
+
+  const role = () => {
+    try { return localStorage.getItem('hh-role'); } catch { return null; }
   };
-  if (localStorage.getItem('hh-role') === 'teacher') show();
-  document.querySelectorAll<HTMLButtonElement>('[data-teacher-show]').forEach((button) => {
+  // Seeing the notes is exploring as a teacher. The nav shows the new role at once.
+  const setRole = (next: 'teacher' | null) => {
+    try {
+      if (next) localStorage.setItem('hh-role', next);
+      else localStorage.removeItem('hh-role');
+    } catch {}
+    document.dispatchEvent(new CustomEvent('hh-role-change'));
+  };
+  const show = () => {
+    notes.forEach((el) => { el.hidden = false; });
+    hints.forEach((el) => { el.hidden = true; });
+  };
+  // Back to the button, and the keyboard goes with it.
+  const hide = () => {
+    notes.forEach((el) => { el.hidden = true; });
+    hints.forEach((el) => { el.hidden = false; });
+    opener?.focus();
+  };
+
+  if (role() === 'teacher') show();
+
+  // A link that names the notes (#teacher-notes) arrives before they are shown, or when they
+  // are not to be shown at all: go to the notes, or to the button that shows them.
+  const land = () => {
+    if (location.hash !== '#teacher-notes') return;
+    if (heading && notes[0] && !notes[0].hidden) {
+      heading.scrollIntoView();
+      heading.focus({ preventScroll: true });
+    } else if (opener) {
+      opener.scrollIntoView({ block: 'center' });
+      opener.focus({ preventScroll: true });
+    }
+  };
+  land();
+  // The browser looks for the place again once the page has loaded. Follow it, unless the
+  // reader has already scrolled away.
+  if (document.readyState !== 'complete') {
+    const at = window.scrollY;
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (Math.abs(window.scrollY - at) < 4 || window.scrollY < 4) land();
+    }), { once: true });
+  }
+  // Back can bring this page out of the browser's memory as it was left. If the role has
+  // changed since (the teacher view was left on another page), show what is true now.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    const open = role() === 'teacher';
+    notes.forEach((el) => { el.hidden = !open; });
+    hints.forEach((el) => { el.hidden = open; });
+  });
+
+  document.querySelectorAll('[data-teacher-show]').forEach((button) => {
     button.addEventListener('click', () => {
-      // Seeing the notes is exploring as a teacher: the nav button follows on the next page.
-      localStorage.setItem('hh-role', 'teacher');
+      setRole('teacher');
       show();
+      heading?.focus();
+    });
+  });
+  document.querySelectorAll('[data-teacher-hide]').forEach((button) => button.addEventListener('click', hide));
+  document.querySelectorAll('[data-teacher-leave]').forEach((button) => {
+    button.addEventListener('click', () => {
+      setRole(null);
+      hide();
     });
   });
 </script>

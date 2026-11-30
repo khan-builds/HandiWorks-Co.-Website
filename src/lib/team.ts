@@ -3,7 +3,12 @@
 
     Names and roles as on the team poster; emails as Lingbo gave them on 2026-11-18. `bio` and
     `photo` (a path under public/) are filled in as each person sends theirs; until then the
-    Team page shows initials and says so. */
+    Team page shows initials and says so.
+
+    From 2026-11-29 to 2026-11-30 each person also had `made`, one line on what they made
+    ("Wrote Lesson 1, Build a Finger."). Lingbo had it taken off the Team page on 2026-11-30
+    ("for the team page remove contributions"), and the four lines went with it: nobody on
+    the team had confirmed them. A bio is still each person's own to send. */
 export type Member = { name: string; role: string; email: string; bio?: string; photo?: string };
 
 export const team: Member[] = [

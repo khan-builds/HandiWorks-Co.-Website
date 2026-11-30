@@ -21,16 +21,15 @@ modelCaption: The finished finger, from step 5 of the CAD part
 import Callout from '../../../../components/Callout.astro';
 import TeacherNotes from '../../../../components/TeacherNotes.astro';
 import TeacherOnly from '../../../../components/TeacherOnly.astro';
+import { mailto } from '../../../../lib/url';
 
 {/* Lesson 1 is Billy's, ported from the version-1 branch on 2026-11-17 with his wording. On
     2026-11-24 Lingbo said the hand uses DC motors, so the hardware and software parts were
     rewritten from a servo to one DC motor on the motor shield. The page says
-    "Demo · subject to change" until `reviewed: true` is set above.
+    "Draft" (`DEMO_LABEL` in src/lib/lessons.ts) until `reviewed: true` is set above.
     Two sentences in the "New words" box are quoted by The Problem's comparison
     (src/data/ratings.ts): keep "A joint is a round hole with a pin through it." and
     "A link is a bar that swings on a joint." word for word. */}
-
-This lesson has three parts. First you draw the finger. Then you wire it. Then you program it.
 
 The finished finger is about 11.5 inches long (291 mm).
 
@@ -41,6 +40,26 @@ A **joint** is a round hole with a pin through it. A **link** is a bar that swin
 ## What you will have
 
 A finger model that matches the finished example, a copy of it with one change of your own, and a Mega that closes the finger on one press of the button and opens it on the next.
+
+{/* Added on 2026-11-29: the materials list says the finger module is "printed and assembled
+    before the Hardware part", and nothing said what is printed or how to get the files.
+    Printed: the sixteen files in the CAD folder's "PRINT THIS/1 finger" (SLDP CAD, Final v3;
+    Final v1's README names them), the knuckle pin printed twice. Bought: src/data/kit.ts.
+    The carriage and the lead screw were never uploaded to the CAD folder, so the list says
+    they are missing. No print time, no count of screws and no assembly steps: nobody has
+    written them down. The last sentence and its link are the same as on For teachers
+    (src/pages/lessons/teachers.astro, "What you need"): change the two together. */}
+
+## Before class: print and assemble
+
+The finger you wire in the Hardware part is printed and put together before class. For one finger:
+
+- **Printed:** the motor housing in two halves, the finger base, three finger segments in two halves each, two pairs of bars, one link, one spacer and two pins. They print in ordinary PLA plastic with no support material.
+- **Bought:** one DC motor, and the small screws and nuts (M3) that hold the finger together.
+
+The threaded rod the motor turns, and the block that rides on it, are not in the team's files yet.
+
+The files to print and an assembly guide are not published yet. To ask for them, <a class="link" href={mailto('HelpingHand print files and assembly guide')}>write to us</a>.
 
 <TeacherNotes>
 {/* Added on 2026-11-25: the lesson draws a finger in part 1 and wires one in part 2, and

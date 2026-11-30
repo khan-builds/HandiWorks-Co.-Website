@@ -5,18 +5,27 @@ import { p } from '../lib/url';
 import { LESSONS_HOME } from '../lib/lessons';
 import Logo from './Logo.astro';
 
+const TEACHERS = '/lessons/teachers/';
 const links = [
   { key: 'problem', href: p('/problem/'), label: 'The Problem' },
   { key: 'kit', href: p('/kit/'), label: 'The Kit' },
-  /* Four links since 2026-11-29. The Simulator and For teachers are pages of the Lessons
-     section (/lessons/simulator/, /lessons/teachers/): the Lessons page lists both under
-     its title, and "Lessons" stays lit on them. "Lessons" is a plain link, with no menu
-     that opens on hover and no second job for the label. */
+  /* Five links since the night of 2026-11-29, when Lingbo put For teachers back in the nav.
+     Its page is still /lessons/teachers/, inside the Lessons section, so on that page
+     "For teachers" is the lit link and "Lessons" is not. The Simulator stays a page of
+     Lessons, and "Lessons" stays lit on it. "Lessons" is a plain link, with no menu that
+     opens on hover and no second job for the label. */
   { key: 'lessons', href: p(LESSONS_HOME), label: 'Lessons' },
+  { key: 'teachers', href: p(TEACHERS), label: 'For teachers' },
   { key: 'team', href: p('/team/'), label: 'Team' },
 ];
 const path = Astro.url.pathname;
-const isActive = (key: string) => path.includes(`/${key}/`);
+const isActive = (key: string) =>
+  key === 'teachers' ? path.includes(TEACHERS)
+  : key === 'lessons' ? path.includes('/lessons/') && !path.includes(TEACHERS)
+  : path.includes(`/${key}/`);
+/* The last link is the classroom demo: /signin/ until a role is picked, then that role's
+   dashboard. It is lit on either; the script below settles which once it knows the role. */
+const inDemo = path.includes('/signin/') || path.includes('/dashboard/');
 ---
 <header class="site-nav band" data-nav data-base={import.meta.env.BASE_URL}>
   <div class="wrap">
@@ -31,31 +40,57 @@ const isActive = (key: string) => path.includes(`/${key}/`);
           <a href={l.href} class:list={['nav-link', { active: isActive(l.key) }]} aria-current={isActive(l.key) ? 'page' : undefined}>{l.label}</a>
         ))}
         <a id="nav-switch" href={p('/signin/')} class="nav-link" hidden>Switch role</a>
-        <a id="nav-auth" href={p('/signin/')} class="btn btn-on-navy nav-cta">Classroom demo</a>
+        {/* A plain link like the others since the night of 2026-11-29; it was the nav's one
+            filled button. Its slot (`nav-demo`) is as wide as its longest label, so the links
+            before it hold still when the label changes. */}
+        <span class="nav-demo"><a id="nav-auth" href={p('/signin/')} class:list={['nav-link', { active: inDemo }]} aria-current={inDemo ? 'page' : undefined}>Classroom demo</a></span>
       </nav>
     </div>
   </div>
 </header>
 
 <script is:inline>
-  // Runs before the first paint, so the button never flashes "Classroom demo" for someone already in it.
+  // Runs before the first paint, so the link never flashes "Classroom demo" for someone already in it.
   (() => {
     const header = document.querySelector('[data-nav]');
     const base = (header.dataset.base || '/').replace(/\/+$/, '');
-    let role = null;
-    try { role = localStorage.getItem('hh-role'); } catch {}
     const auth = document.getElementById('nav-auth');
-    if (role === 'student' || role === 'teacher') {
-      auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
-      auth.href = `${base}/dashboard/${role}/`;
-      document.getElementById('nav-switch').hidden = false;
-    }
+    const swap = document.getElementById('nav-switch');
+    // The last link follows the demo role. A page that sets or clears the role itself says so
+    // with document.dispatchEvent(new CustomEvent('hh-role-change')), and the link changes at
+    // once, with no page load. The three labels are also in global.css (.nav-demo::before
+    // holds the longest, to reserve its width): change both together.
+    const sync = () => {
+      let role = null;
+      try { role = localStorage.getItem('hh-role'); } catch {}
+      const known = role === 'student' || role === 'teacher';
+      auth.textContent = !known ? 'Classroom demo' : role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
+      auth.href = known ? `${base}/dashboard/${role}/` : `${base}/signin/`;
+      swap.hidden = !known;
+      const here = auth.pathname === location.pathname;
+      auth.classList.toggle('active', here);
+      if (here) auth.setAttribute('aria-current', 'page');
+      else auth.removeAttribute('aria-current');
+    };
+    sync();
+    document.addEventListener('hh-role-change', sync);
+    // Back to a page the browser kept in memory: the role may have changed since.
+    addEventListener('pageshow', (event) => { if (event.persisted) sync(); });
+
     const menu = header.querySelector('[data-menu]');
     const nav = document.getElementById('nav-links');
-    menu.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
       menu.setAttribute('aria-expanded', String(open));
       menu.textContent = open ? 'Close' : 'Menu';
+    };
+    menu.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    // Escape closes the phone menu and hands the keyboard back to its button. While the menu
+    // is open the page behind it does not scroll: that is one rule in global.css.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+      setOpen(false);
+      menu.focus();
     });
   })();
 </script>

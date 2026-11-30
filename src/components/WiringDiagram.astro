@@ -1,0 +1,155 @@
+---
+/** Lesson 1's wiring as a drawing, in the look of the hand's circuit on The Kit
+    (CircuitDiagram.astro). It shows the six rows of the "Connections" table in the lesson's
+    Hardware part and nothing else, and every label is in that table's words: change the two
+    together.
+      - an Arduino Mega 2560 with the Adafruit Motor Shield on top of it
+      - one DC motor, its two wires in the shield's terminal marked M1
+      - the 7.2 V battery: the red wire to the + side of the shield's power terminal, the
+        black wire to the − side
+      - one push button: one leg to Pin 2, the other to GND, through the shield's row of holes
+    It is a diagram, not a picture of the boards: where a terminal sits on the real shield is
+    not shown, because nobody on the team has sent a photo of one wired. Billy's own wiring
+    picture would replace it.
+    The drawing is 720 units wide, so its smallest words are 12 px or more from a 1024 px
+    window up. On a narrow screen it keeps a readable size and scrolls sideways inside its own
+    frame, as the circuit does.
+    The battery's two wires are drawn in the colours the table names: red is `--wire-power`,
+    black is the theme's ink. The button's two wires take `--wire-signal` and the ground grey.
+    The two wire colours are named once, in global.css, and the hand's circuit uses the same
+    two (2026-11-30). The motor terminal is white with a navy outline, like the other
+    terminals: until then it was lime, which the site keeps for a result.
+    The key under the drawing stays (2026-11-30): the drawing itself names only the battery's
+    two wires, and the key is the one place that names the button's two and the motor's two.
+    The motor's two wires are 48 units long, between the terminal and the motor, with no room
+    for a label beside them unless the boards or the motor move. */
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+
+/* Where things sit, in drawing units. */
+const EDGE = 300;          // the left edge of the two boards, where the wires from the left end
+const PLUS = 121, MINUS = 157;   // the power terminal's two sides
+const PIN2 = 204, GND = 238;     // the two holes the button uses
+const M1 = 121;            // the motor terminal's middle
+const MOTOR_X = 650, MOTOR_R = 30;
+---
+<figure class:list={['wiring', cls]}>
+  <div class="wiring-scroll">
+    <svg viewBox="0 0 720 352" role="img" aria-labelledby="wiring-title wiring-desc">
+      <title id="wiring-title">Lesson 1 wiring: one motor, one button and the battery on an Arduino Mega</title>
+      <desc id="wiring-desc">The Adafruit Motor Shield sits on top of the Arduino Mega 2560. The motor's two wires go to the shield's terminal marked M1. The battery's red wire goes to the plus side of the shield's power terminal, and its black wire to the minus side. One leg of the push button goes to Pin 2 and the other to GND, through the shield's row of holes.</desc>
+
+      {/* ---- Wires first, so the parts sit on top of their ends ---- */}
+      <path class="wire wire-red" d={`M184 ${PLUS} H${EDGE}`} />
+      <path class="wire wire-black" d={`M184 ${MINUS} H${EDGE}`} />
+      <path class="wire wire-sig" d={`M144 ${PIN2} H${EDGE}`} />
+      <path class="wire wire-gnd" d={`M144 ${GND} H${EDGE}`} />
+      <path class="wire wire-lead" d={`M576 ${M1 - 5} H${MOTOR_X - MOTOR_R + 4}`} />
+      <path class="wire wire-lead" d={`M576 ${M1 + 5} H${MOTOR_X - MOTOR_R + 4}`} />
+      <text class="t-label" x="242" y={PLUS - 9} text-anchor="middle">Red wire</text>
+      <text class="t-label" x="242" y={MINUS + 20} text-anchor="middle">Black wire</text>
+
+      {/* ---- The Mega, and the shield on top of it ---- */}
+      <rect class="b-solid" x={EDGE} y="28" width="276" height="296" />
+      <text class="t-title on-navy" x="326" y="290">Arduino Mega 2560</text>
+      <text class="t-small on-navy-soft" x="326" y="310">Runs your program</text>
+
+      <rect class="b-line" x={EDGE + 10} y="38" width="256" height="222" />
+      <text class="t-title" x="326" y="68">Adafruit Motor Shield</text>
+      <text class="t-small" x="326" y="88">Sits on top of the Mega</text>
+
+      {/* The power terminal: the battery's two wires. */}
+      <rect class="b-term" x={EDGE} y={PLUS - 15} width="40" height="30" />
+      <text class="t-port" x={EDGE + 20} y={PLUS + 5.5} text-anchor="middle">+</text>
+      <rect class="b-term" x={EDGE} y={MINUS - 15} width="40" height="30" />
+      <text class="t-port" x={EDGE + 20} y={MINUS + 5.5} text-anchor="middle">−</text>
+      <text class="t-label" x={EDGE + 50} y={(PLUS + MINUS) / 2 + 5}>Power terminal</text>
+
+      {/* The row of holes: the button's two legs. */}
+      <rect class="b-term" x={EDGE} y={PIN2 - 14} width="58" height="28" />
+      <text class="t-port" x={EDGE + 29} y={PIN2 + 5} text-anchor="middle">Pin 2</text>
+      <rect class="b-term" x={EDGE} y={GND - 14} width="58" height="28" />
+      <text class="t-port" x={EDGE + 29} y={GND + 5} text-anchor="middle">GND</text>
+      <text class="t-label" x={EDGE + 68} y={(PIN2 + GND) / 2 + 5}>Row of holes</text>
+
+      {/* The motor terminal. */}
+      <text class="t-label" x="558" y={M1 - 27} text-anchor="end">Terminal</text>
+      <rect class="b-out" x="518" y={M1 - 18} width="58" height="36" />
+      <text class="t-port" x="547" y={M1 + 5.5} text-anchor="middle">M1</text>
+
+      {/* ---- Battery ---- */}
+      <rect class="b-solid" x="24" y="94" width="160" height="90" />
+      <text class="t-big on-navy" x="92" y="138" text-anchor="middle">7.2 V</text>
+      <text class="t-small on-navy-soft" x="92" y="158" text-anchor="middle">Battery</text>
+      <text class="t-port on-navy" x="172" y={PLUS + 5.5} text-anchor="end">+</text>
+      <text class="t-port on-navy" x="172" y={MINUS + 5.5} text-anchor="end">−</text>
+
+      {/* ---- Push button ---- */}
+      <rect class="b-line" x="96" y="196" width="48" height="50" />
+      <circle class="fill-navy" cx="120" cy="221" r="11" />
+      <text class="t-label" x="120" y="270" text-anchor="middle">Push button</text>
+
+      {/* ---- Motor ---- */}
+      <circle class="b-motor" cx={MOTOR_X} cy={M1} r={MOTOR_R} />
+      <text class="t-motor" x={MOTOR_X} y={M1 + 7.5} text-anchor="middle">M</text>
+      <text class="t-label" x={MOTOR_X} y={M1 + 56} text-anchor="middle">DC motor</text>
+      <text class="t-small" x={MOTOR_X} y={M1 + 75} text-anchor="middle">In the finger module</text>
+    </svg>
+  </div>
+  <figcaption class="caption wiring-key">
+    <span class="wiring-hint">Swipe sideways to see the whole drawing.</span>
+    <span class="key"><i class="k-red"></i>Battery, red wire</span>
+    <span class="key"><i class="k-black"></i>Battery, black wire</span>
+    <span class="key"><i class="k-sig"></i>Button to Pin 2</span>
+    <span class="key"><i class="k-gnd"></i>Button to GND</span>
+    <span class="key"><i class="k-lead"></i>The motor’s two wires</span>
+    <span class="wiring-from">A diagram, not a picture of the real boards.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .wiring { --c-red: var(--wire-power); --c-signal: var(--wire-signal); --c-ground: var(--color-rule); container-type: inline-size; }
+  .wiring-scroll { overflow-x: auto; background: var(--color-panel); border: 1px solid var(--color-edge); }
+  svg { display: block; width: 100%; min-width: 38rem; height: auto; font-family: var(--font-sans); }
+
+  /* Wires */
+  .wire { fill: none; stroke-linecap: butt; }
+  .wire-red { stroke: var(--c-red); stroke-width: 3.5; }
+  .wire-black { stroke: var(--color-ink); stroke-width: 3.5; }
+  .wire-sig { stroke: var(--c-signal); stroke-width: 2.5; }
+  .wire-gnd { stroke: var(--c-ground); stroke-width: 2.5; }
+  .wire-lead { stroke: var(--color-navy); stroke-width: 1.75; }
+
+  /* Parts */
+  .b-solid, .fill-navy { fill: var(--color-navy); }
+  .b-line, .b-term, .b-out { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2; }
+  .b-motor { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2.5; }
+
+  /* Words: nothing under 13.5 units, which is 12 px in a 1024 px window. */
+  text { fill: var(--color-ink); }
+  .t-title { font-size: 17px; font-weight: 600; fill: var(--color-navy); }
+  .t-big { font-size: 21px; font-weight: 700; }
+  .t-label { font-size: 15px; font-weight: 400; }
+  .t-small { font-size: 13.5px; fill: var(--color-rule); }
+  .t-port { font-size: 14px; font-weight: 600; fill: var(--color-navy); }
+  .t-motor { font-size: 21px; font-weight: 700; fill: var(--color-navy); }
+  text.on-navy { fill: var(--color-white); }
+  text.on-navy-soft { fill: var(--on-navy-soft); }
+
+  /* The key under the drawing */
+  .wiring-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.5rem; }
+  .key { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 400; color: var(--color-ink); white-space: nowrap; }
+  .key i { display: block; width: 1.75rem; height: 0; border-top: 3px solid; }
+  .key i.k-red { border-color: var(--c-red); }
+  .key i.k-black { border-color: var(--color-ink); }
+  .key i.k-sig { border-color: var(--c-signal); }
+  .key i.k-gnd { border-color: var(--c-ground); }
+  .key i.k-lead { border-top-width: 2px; border-color: var(--color-navy); }
+  .wiring-from { flex-basis: 100%; }
+  /* When the frame is narrower than the drawing's 38rem (plus the frame's two hairlines), the
+     drawing scrolls: say so. */
+  .wiring-hint { display: none; flex-basis: 100%; font-weight: 600; color: var(--color-navy); }
+  @container (width < 38.125rem) {
+    .wiring-hint { display: block; }
+  }
+</style>

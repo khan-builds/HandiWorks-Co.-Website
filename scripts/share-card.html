@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  The picture a shared link shows: public/images/share.png, 1200 x 630.
+  src/layouts/BaseLayout.astro names it in og:image on every inner page, and the homepage
+  (index.html) names it by hand.
+
+  This card is the picture's source. The picture is a screenshot of it, taken by headless
+  Chrome in a window of exactly 1200 x 630. To make it again, from the repo's root:
+
+    google-chrome --headless=new --no-first-run --password-store=basic --hide-scrollbars \
+      --user-data-dir="$(mktemp -d)" --force-device-scale-factor=1 --window-size=1200,630 \
+      --virtual-time-budget=3000 --screenshot=public/images/share.png scripts/share-card.html
+
+  Then open the picture and check three things: it is 1200 x 630, the words are in Inter (not
+  a fallback font), and the hand is there. Run twice, the command writes the same file, byte
+  for byte. It leaves a Chrome profile of about 2 MB in the folder `mktemp` made: delete it
+  afterwards. Nothing here is built or served: the card reads the site's own font and the
+  hand's still straight from public/, so it needs no network.
+
+  What to keep in step when the site changes:
+  - the tagline, with the footer (src/components/Footer.astro) and the og:image:alt text;
+  - the colours, with src/styles/global.css (navy #133476, panel #F5F5F5, sky #70D0F0);
+  - the mark's three paths, with src/components/Logo.astro;
+  - the hand: public/images/hand-final-v3.webp, which scripts/model-stills.mjs renders again
+    when the model changes. Make this picture again after it.
+  The type sizes here are the picture's own, not the site's five: it is artwork, not a page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HelpingHand share card</title>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../public/fonts/inter-latin-opsz-normal.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 1fr 492px; font-family: "Inter", sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; background: #133476; color: #FFFFFF; }
+  .words { display: flex; flex-direction: column; justify-content: center; padding: 0 56px 0 80px; }
+  .name { display: flex; align-items: center; gap: 22px; font-size: 80px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
+  .name svg { flex: none; height: 104px; width: auto; }
+  .tag { margin-top: 40px; max-width: 13em; font-size: 42px; font-weight: 400; line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
+  /* The hand stands on the grey panel, as it does on The Kit: its palm is navy and would
+     vanish on the navy half. */
+  .hand { display: grid; place-items: center; background: #F5F5F5; }
+  .hand img { height: 500px; width: auto; }
+</style>
+</head>
+<body>
+  <div class="words">
+    <p class="name">
+      <svg viewBox="0 0 72 100" aria-hidden="true"><path fill="#FFFFFF" d="M1.5 11.5 23 2v24L1.5 35.5Z" /><path fill="#FFFFFF" fill-rule="evenodd" d="M1.5 41.5 38 25.5v23.7L23 55.8V74L1.5 83.5ZM8.2 50.8a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0-7.6 0Z" /><path fill="#70D0F0" fill-rule="evenodd" d="M41 22A10.75 10.75 0 0 1 62.5 22V64.87L69.94 82.9A10.75 10.75 0 0 1 50.06 91.1L41.81 71.1A10.75 10.75 0 0 1 41 67ZM47.75 22a4 4 0 1 0 8 0a4 4 0 1 0-8 0ZM56 87a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z" /></svg>
+      HelpingHand
+    </p>
+    <p class="tag">Putting robotics within every student's grasp</p>
+  </div>
+  <div class="hand"><img src="../public/images/hand-final-v3.webp" alt=""></div>
+</body>
+</html>

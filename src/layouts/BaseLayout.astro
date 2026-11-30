@@ -15,6 +15,13 @@ const {
   noindex = false,
 } = Astro.props;
 const fullTitle = title ? `${title} · HelpingHand` : 'HelpingHand · HandiWorks Co.';
+/* What a shared link shows: the page's own title and description, its full address, and one
+   picture for the whole site (public/images/share.png, 1200 x 630). A link preview needs full
+   addresses, so both are built on `site` from astro.config.mjs. A page marked noindex (the
+   dashboards, the styleguide, the 404 page) gives no address of its own.
+   The homepage (index.html) carries the same tags, written out by hand. */
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL(asset('/images/share.png'), Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,8 +34,16 @@ const fullTitle = title ? `${title} · HelpingHand` : 'HelpingHand · HandiWorks
     <meta name="theme-color" content="#133476" />
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
     <link rel="preload" href={asset('/fonts/inter-latin-opsz-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    {!noindex && <link rel="canonical" href={pageUrl} />}
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={pageUrl} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The HelpingHand robotic hand, beside the words: Putting robotics within every student's grasp" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="min-h-screen antialiased">

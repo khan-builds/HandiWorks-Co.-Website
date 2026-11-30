@@ -10,10 +10,14 @@
       - two push buttons
       - a Wi-Fi module on UART1, marked "proposed", module not chosen
       - a 7.2 V VEX battery feeding both shields' VM+, and one common ground
-    The drawing is 1040 units wide. On a narrow screen it keeps a readable size and scrolls
-    sideways inside its own frame.
-    The two wire colours that are not theme colours are from the hand's palette
-    (src/scripts/hand/view.ts, SCHEME): the link's orange and the middle segment's blue. */
+    The drawing is 1040 units wide. On a narrow screen it keeps a readable size (no word
+    under 12 px, since 2026-11-29: the last rules of the style block) and scrolls sideways
+    inside its own frame.
+    The two wire colours that are not theme colours are named once, in global.css:
+    `--wire-power` (the red Lesson 1's wiring drawing gives the same wire) and `--wire-signal`.
+    Until 2026-11-30 this drawing typed its own, and its power wire was the Hardware part's
+    orange. A motor terminal is white with a navy outline, like every other part: until then
+    it was lime, which the site keeps for a result. */
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 
@@ -175,7 +179,7 @@ const RAIL = 606;     // the common ground rail along the bottom
 </figure>
 
 <style>
-  .circuit { --c-power: #B75F1E; --c-signal: #1B86D1; --c-ground: var(--color-rule); container-type: inline-size; }
+  .circuit { --c-power: var(--wire-power); --c-signal: var(--wire-signal); --c-ground: var(--color-rule); container-type: inline-size; }
   .circuit-scroll { overflow-x: auto; background: var(--color-panel); border: 1px solid var(--color-edge); }
   svg { display: block; width: 100%; min-width: 46rem; height: auto; font-family: var(--font-sans); }
 
@@ -195,7 +199,7 @@ const RAIL = 606;     // the common ground rail along the bottom
   .b-solid, .fill-navy { fill: var(--color-navy); }
   .b-line { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2; }
   .b-proposed { fill: var(--color-white); stroke: var(--color-rule); stroke-width: 2; stroke-dasharray: 7 6; }
-  .b-out { fill: var(--color-lime); stroke: var(--color-navy); stroke-width: 2; }
+  .b-out { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2; }
   .b-motor { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2.5; }
   .chip-address { fill: none; stroke: var(--on-navy-soft); stroke-width: 1.25; }
   .chip-proposed { fill: var(--color-panel); stroke: var(--color-rule); stroke-width: 1.25; stroke-dasharray: 4 3; }
@@ -224,10 +228,19 @@ const RAIL = 606;     // the common ground rail along the bottom
   .key i.k-gnd { border-color: var(--c-ground); }
   .key i.k-proposed { border-top: 2px dashed var(--color-rule); }
   .circuit-from { margin-left: auto; }
-  /* When the frame is narrower than the drawing's 46rem (plus the frame's two hairlines), the
-     drawing scrolls: say so. */
+  /* Words that stay readable (2026-11-29). In a frame under 65rem the drawing is smaller than
+     its own 1040 units, and its smallest words fell under 12 px: 11.5 px on a 1024 px screen,
+     8.8 px on a phone. There the four smallest sizes step up to 14 units and the drawing keeps
+     at least 56rem, so no word is under 12 px at any width. A 1440 px screen is not touched:
+     its frame is 68rem. */
+  @container (width < 65rem) {
+    svg { min-width: 56rem; }
+    .t-small, .t-port, .t-chip, .t-wire { font-size: 14px; }
+  }
+  /* When the frame is narrower than that 56rem (plus the frame's two hairlines), the drawing
+     scrolls: say so. Until 2026-11-29 the drawing shrank to 46rem before it scrolled. */
   .circuit-hint { display: none; flex-basis: 100%; font-weight: 600; color: var(--color-navy); }
-  @container (width < 46.125rem) {
+  @container (width < 56.125rem) {
     .circuit-hint { display: block; }
     .circuit-from { margin-left: 0; flex-basis: 100%; }
   }

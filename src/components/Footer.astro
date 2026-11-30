@@ -12,8 +12,10 @@ const year = new Date().getFullYear();
     <div class="footer-cols">
       <div>
         <p class="lockup"><Logo /><span class="lockup-name">HandiWorks <small>Co.</small></span></p>
-        <p class="mt-5 max-w-xs text-white"><strong>HelpingHand.</strong> Putting Robotics Within Every Student's Grasp</p>
-        <a class="btn btn-on-navy mt-6" href={KIT_REQUEST}>Request a kit</a>
+        <p class="mt-5 max-w-xs text-white"><strong>HelpingHand.</strong> Putting robotics within every student's grasp</p>
+        {/* Outlined: a page that closes on a band already has the filled "Request a kit" there,
+            and one block takes one filled button. */}
+        <a class="btn btn-secondary mt-6" href={KIT_REQUEST}>Request a kit</a>
       </div>
       <nav aria-label="Footer">
         <h2 class="footer-heading">Pages</h2>

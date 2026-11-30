@@ -1,6 +1,8 @@
 ---
-/** Steps that happen in order, as numbered navy circles on one line: Design, Build, Code. */
-interface Props { steps: { title: string; body: string; part?: string }[]; class?: string }
+/** Steps that happen in order, as numbered navy circles on one line: Design, Build, Code.
+    A step may carry `meta`, one small grey line under its name (For teachers: a part's
+    minutes). */
+interface Props { steps: { title: string; body: string; part?: string; meta?: string }[]; class?: string }
 const { steps, class: cls = '' } = Astro.props;
 ---
 <ol class:list={['process-rail', cls]}>
@@ -8,6 +10,7 @@ const { steps, class: cls = '' } = Astro.props;
     <li data-part={s.part}>
       <span class="process-num" aria-hidden="true">{i + 1}</span>
       <h3>{s.title}</h3>
+      {s.meta && <p class="meta">{s.meta}</p>}
       <p>{s.body}</p>
     </li>
   ))}

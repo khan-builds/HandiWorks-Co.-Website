@@ -1,6 +1,6 @@
 ---
-/** A boxed aside inside lesson text. Lime for a note or a tip. "safety" is the navy one:
-    keep it for things that can hurt someone or break the hardware. */
+/** A boxed aside inside lesson text. A note or a tip is an outlined box. "safety" is the
+    navy one: keep it for things that can hurt someone or break the hardware. */
 interface Props { type?: 'note' | 'tip' | 'safety'; title?: string }
 const { type = 'note', title } = Astro.props;
 const heading = title ?? { note: 'Note', tip: 'Tip', safety: 'Safety' }[type];

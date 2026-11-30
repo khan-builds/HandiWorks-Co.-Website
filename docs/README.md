@@ -25,6 +25,35 @@ as branch `LZ-C5.2`.
 
 ## Where things stand
 
+**2026-11-30, 04:45: the design pass is committed and pushed to `LZ-C5.2`.** Lingbo said
+"push everything". It is the two commits after `57b7681`: the one-line fix to the
+simulator's Play ("Keep the simulator's Play running…"), and the pass itself ("Give grey,
+lime and buttons one rule each…"), 31 changed files and one new one
+(`src/components/ClosingBand.astro`). What it is, and what waits for Lingbo, is the first
+entry under [Design changes](#design-changes). Nothing was merged: `main` and the live site
+are at `56fc3f7`, four commits behind the branch.
+
+**2026-11-30, morning: one more commit, pushed to `LZ-C5.2`.** The Kit's "What exists
+today" now says the team has a physical prototype ("Say on The Kit that there is a physical
+prototype", `src/pages/kit.astro` and this file). Lingbo said "push to the branch" after the
+report on it. It is the first entry under [Design changes](#design-changes). Not merged:
+`main` and the live site are at `56fc3f7`, five commits behind the branch.
+
+**2026-11-30, 09:00: the branch was merged into `main` a fifth time, as pull request 10.**
+Lingbo said "push and merge with main" after the report on the Team page. The merge carries
+six commits, everything on `LZ-C5.2` since pull request 9: how the Simulator moves
+(`3dd1c7d`), the site review's fixes with the simulator's navy stage (`57b7681`), the fix to
+the simulator's Play (`64eb05d`), the design pass (`7111131`), The Kit's "A physical
+prototype." (`63d41ab`), and the Team page without the line on what each person made ("Take
+what each person made off the Team page", committed for this merge). `main` had not changed
+since pull request 9, so nothing of a teammate's was overwritten. Before the merge the site
+was built in a private copy (18 pages, `astro check` with no errors) and every page of the
+demo path was opened at 1440 and 390 px wide: no script error, and nothing loaded from
+another site. What the "Deploy site" run and the live site showed is in that pull request's
+conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/10>. The two lines
+above this one, and entries further down that say a commit "is not merged", were written
+before this merge and are true of their own hour only.
+
 Checked against GitHub on 2026-11-24 at 11:35 Pacific.
 
 **The new site was merged into `main` on 2026-11-21, as pull request 6.** Lingbo asked for
@@ -57,6 +86,7 @@ curled at the end. What the "Deploy site" run and the live site showed is in tha
 request's conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/9>.
 Work done after the thirty-eighth commit is not in `main`: another session's change to how
 the Simulator moves was in the working folder that night, not committed, and was left out.
+It is the thirty-ninth commit since, on `LZ-C5.2` only.
 
 ### On GitHub
 
@@ -299,7 +329,8 @@ the word "six" in `src/pages/lessons/[track]/index.astro`, `src/pages/lessons/te
 GitHub's `LZ-C5.2` ended at it until the thirty-eighth, and it went into `main` with pull
 request 9. `dist/` as built at 21:15, the pictures in
 `screenshots/rehearsal/` and `screenshots/sim-lift/`, and the offline copy `lift-step.zip`
-were made from it before the commit, and are that commit's site.
+were made from it before the commit, and are that commit's site. That copy was deleted at
+22:13, when `fluid-simulator.zip` was written: `finger-curl.zip` holds all it held.
 
 **The thirty-eighth commit, made, pushed and merged late that night, is the small finger
 under the homepage's words**: "Build the small finger under the homepage's words as the
@@ -309,12 +340,25 @@ said "push and merge with main". The name is Claude's, offered in that report. I
 entry "late that night" under [Design changes](#design-changes). It changes `index.html`
 (the drawing, two style rules, two comments and a short block of the hand script),
 `scripts/finger_outline.py`, which makes the drawing, and this file. GitHub's `LZ-C5.2`
-ends at it, and it is the last commit in `main` after pull request 9. Another session's
+ended at it until the thirty-ninth, and it is the last commit in `main` after pull request 9. Another session's
 change to the Simulator (five files under `src/`) was in the working folder at the time and
 was left out. The 23 `home-*` pictures in `screenshots/rehearsal/` (21:39), the pictures in
 `screenshots/progress-finger/` and the offline copy `finger-curl.zip` were made from it
 before the commit; a build of the commit itself, in a clean copy, matched that zip's 41
 site files byte for byte.
+
+**The thirty-ninth commit, made and pushed after pull request 9, is how the Simulator
+moves**: "Make the simulator move fluidly: glide, coast, eased Play, and choices that turn
+into each other". Lingbo said the simulator was "still overall clunky" and asked for its
+animations and its use to be "more fluid", and, given the report and the two clips, said
+"push to the branch". The name is Claude's, offered in that report. It is the entry "later
+still: the Simulator moves fluidly" under [Design changes](#design-changes). Five files
+changed under `src/`: `src/scripts/sim/sim.ts`, `steps.ts` and `finger.ts`,
+`src/scripts/hand/view.ts` and `src/pages/lessons/simulator.astro`, and this file. GitHub's
+`LZ-C5.2` ends at it, and it is not in `main`: the live site's simulator still moves as it
+did, until Lingbo asks for another merge. `dist/` as built at 22:05, `lessons_simulator-*`
+in `screenshots/rehearsal/`, the clips in `screenshots/sim-fluid/` and the offline copy
+`fluid-simulator.zip` were made from it before the commit, and are that commit's site.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -404,7 +448,11 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. The two `lessons_simulator-*` pictures were taken again at 22:06 from `dist/` as built at 22:05, which has the change to how the Simulator moves (the thirty-ninth commit, not committed then): at rest the page looks as it did. |
+| `team-no-made/` | Team without the line on what each person made, morning of 2026-11-30, from a build of the working folder (the change was not committed then). `team-rows-1440.png` and `team-rows-390.png`: the four rows at the two widths. `team-1440.png` and `team-390.png`: the whole page. |
+| `kit-today/` | The Kit with "A physical prototype." first under "Built", morning of 2026-11-30, from a build of the working folder (the change was not committed then). `today-1440.png` and `today-390.png`: the "What exists today" block at the two widths. `kit-1440.png`, `kit-390-a.png` and `-b.png`: the whole page. |
+| `sim-navy/` | The Simulator with its navy stage, midnight of 2026-11-29, from a build of the thirty-ninth commit with the simulator's five files laid over it. `before-and-after-step-3.png`: the whole page before and after. `stages-1-to-6-1440.png`: the stage in steps 1 to 6. `page-step-5-1440.png`, `page-step-7-1440.png` (the finger and its 3D view) and `page-step-5-390.png`: whole pages. `four-bar-into-six-bar.png`: four frames of the lift's switch. `the-three-candidates.png`: the three colourings Lingbo chose from, beside the page as it was. |
+| `sim-fluid/` | How the Simulator moves since the change of 2026-11-29 (the thirty-ninth commit, on `LZ-C5.2` only). `simulator-before.gif` and `simulator-after.gif`: ten seconds each of the same mouse doing the same things on the thirty-seventh commit's simulator and on the new one, the red dot being the pointer. `press-away-before.png` and `press-away-after.png`: five frames round a press away from the handle. `four-bar-into-six-bar.png`: six frames of the lift's four-bar growing into its six-bar. |
 | `sim-lift/` | The simulator's new step 5, "A parallelogram lift", 2026-11-29, from the same build. `lift-six-positions-1440.png`: the stage with the four-bar above and the six-bar below, each at the bottom, part way and the top of its travel. `step-5-four-bar-1440.png` and `step-5-six-bar-1440.png`: the whole page. `step-5-four-bar-390.png` and `step-5-six-bar-390.png`: on a phone. `step-4-before-it-1440.png` and `step-6-new-words-1440.png`: the steps on either side. `lessons-page-simulator-section-1440.png`: the Lessons page's list of the seven steps. |
 | `vex-prices/` | The Problem with VEX's row filled in, 2026-11-29. `crop-table-1440.png` and `crop-table-390.png`: the comparison at both widths. `crop-window-costs-1440.png`: "How we compare" open, at the cost to go further and the rules. `window-1440.png` and `window-390.png`: the whole window. `problem-1440.png`, `problem-390-a.png`, `-b.png`: the whole page. |
 | `progress-finger/` | The row under the homepage story's words, taken again at 21:43 on 2026-11-29, with the finger built as the story goes and curled at the end (not committed then). `finger-builds-and-curls-1440.png`: the words and the row at eight steps, twice their size: the four captions, then four frames of the curl. `before-and-now-1440.png`: the page as committed (the thirty-seventh commit) above and the change below, at five steps. `progress-finger-enlarged.png`: the finger four times its size, before and now, on the first screen, at the last caption and at the end of the story. `phone-390.png`: five steps on a phone. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. `words-column-before-and-now.png` is older, from 20:42: the four dashes above and the finger as it was then below. |
@@ -425,6 +473,21 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 All but the last two were taken again on 2026-11-18.
 
 **The newest offline copy is
+`~/workspace/HelpingHand-site-offline-2026-11-29-fluid-simulator.zip`** (18 MB), built on
+2026-11-29 at 22:12 from `dist/` as built at 22:05. It is the thirty-eighth commit's site,
+which is the site that is live since pull request 9, plus one change that was not committed
+then and is the thirty-ninth commit: the Simulator moves fluidly. So the copy is that
+commit's site. Its 41 site files are that `dist/`, compared file by file after
+unzipping. Served by its own `serve.py` and opened in headless Chrome: on step 5 a press away
+from the handle glided the lift there over a few frames, step 7 loaded with its 3D finger,
+Home loaded and Lessons listed seven step links, with no script error. It was not put through
+the full check below. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that
+file, `serve.py` and VEX's manual are the earlier copy's. Open it to feel the new simulator.
+Three zips are in `~/workspace/` until Lingbo says which go: this one, `finger-curl.zip`
+(what is live) and `vex-prices.zip` (what was live before pull request 8). Lingbo's word was
+to keep one.
+
+**The offline copy of the site that is live is
 `~/workspace/HelpingHand-site-offline-2026-11-29-finger-curl.zip`** (18 MB), built on
 2026-11-29 at 21:43. It is the copy described in the next paragraph with one file changed,
 `index.html`: Home with the small finger under the story's words built as the story goes
@@ -436,12 +499,12 @@ private copy of the working folder, compared file by file after unzipping. Serve
 showed one part on the first screen and four at the last caption and was curled at the end,
 and the Simulator, The Kit and The Problem answered. It was not put through the full check
 below. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that file, `serve.py`
-and VEX's manual are the earlier copy's. Open it to see the newest site. It was made beside
-the two below and nothing was deleted, so three zips are in `~/workspace/` until Lingbo says
-which go: Lingbo's word was to keep one.
+and VEX's manual are the earlier copy's. Open it to see exactly what is live.
 
-**Two older offline copies are kept.** The newer of them,
-`~/workspace/HelpingHand-site-offline-2026-11-29-lift-step.zip` (18 MB), was built on
+**One older offline copy is kept, `vex-prices.zip`, described further down. The copy
+described in this paragraph and the next was deleted on 2026-11-29 at 22:13**, when
+`fluid-simulator.zip` was written: `finger-curl.zip` holds everything it held. What it was:
+`~/workspace/HelpingHand-site-offline-2026-11-29-lift-step.zip` (18 MB), built on
 2026-11-29 at 21:21 from `dist/` as built at 21:15. It is the working folder's site at that
 time: the thirty-sixth commit, which is the site in `main` after pull request 8 (the small
 finger under the homepage's words traced from the CAD, and "Dashboard" for "Student
@@ -789,11 +852,18 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
   when Lingbo said "push and merge with main", on the report and the pictures. The pictures
   are in `screenshots/progress-finger/` (`finger-builds-and-curls-1440.png` first), and the
   offline copy `finger-curl.zip` has it to scroll. Still open: what Lingbo thinks of it once
-  seen moving, and which of the three offline zips to keep.
+  seen moving, and which of the three offline zips to keep (`fluid-simulator.zip`,
+  `finger-curl.zip`, `vex-prices.zip`).
+- [ ] **Lingbo: a try of the Simulator as it moves now**, changed late on 2026-11-29. It is
+  the thirty-ninth commit, pushed to `LZ-C5.2` when Lingbo said "push to the branch" on the
+  report and the clips, and not in `main`: `screenshots/sim-fluid/simulator-before.gif` and
+  `simulator-after.gif` show it, and the offline copy `fluid-simulator.zip` has it to drag.
+  It was judged from frames, not by hand, so say if it is too slow, too quick, or coasts too
+  far. Still open: that, and whether it goes into `main`.
 - [ ] **Lingbo: a look at the simulator's new step 5, "A parallelogram lift"**, added on
   2026-11-29. It is the thirty-seventh commit, pushed to `LZ-C5.2` when Lingbo said "push to
   the branch", and in `main` since pull request 9: the pictures are in `screenshots/sim-lift/`,
-  and the offline copies `lift-step.zip` and `finger-curl.zip` have it to drag. Still open:
+  and the offline copies `finger-curl.zip` and `fluid-simulator.zip` have it to drag. Still open:
   what Lingbo thinks of it. Its words are Claude's; Billy has not read them either.
 - [ ] **Lingbo:** titles and one-line summaries for Lessons 2 to 4. The site and Billy's
   branch disagree. Goes on Lessons. Lesson 2 still promises a gear train, which the hand
@@ -897,6 +967,534 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-30, morning: Team no longer says what each person made
+
+Lingbo: "for the team page remove contributions". Each person's row carried one line on what
+they made, since 2026-11-29 ("Wrote Lesson 1, Build a Finger.", "Built the homepage and its
+moving hand.", "Built the team's first finger simulator.", "Designed the hand and built the
+rest of this site."). The four lines are gone. A row is the picture or initials, the name,
+the role and the address, and each row is 93 px high at 1440 px wide.
+
+Two files: `src/pages/team.astro` no longer prints the line, and `src/lib/team.ts` no longer
+holds it (`made` is out of the data, since nothing else read it). A bio, when a person sends
+one, takes the place under the name. Built in a private copy: 18 pages, `astro check` with no
+errors, no script error on the page, and none of the four sentences is in the built page.
+`screenshots/team-no-made/team-rows-1440.png` and `team-rows-390.png` are the rows at the two
+widths; `team-1440.png` and `team-390.png` are the whole page. Committed, pushed and merged
+into `main` the same morning, as pull request 10, when Lingbo said "push and merge with
+main".
+
+**Decided here, not by Lingbo.** "Contributions" was read as those four lines: the page has
+nothing else that says who did what. The roles ("Programming Lead") stay, since they are the
+poster's titles, and so does the Roadmap. The lines were deleted from the data and not only
+hidden: nobody on the team had confirmed them, and this file keeps their words above.
+
+### 2026-11-30, morning: The Kit says there is a physical prototype
+
+Lingbo: "for the what exists now we have a physical prototype. and for not yet list other
+fingers for other lessons". It is the "What exists today" block under The Kit's title, and
+it answers what the site review had left open ("Whether anything has been printed", the third
+of its open points below).
+
+| List | Before | Now |
+|---|---|---|
+| Built | Opened with "The design of the whole hand: the 3D models on this page." | Opens with "A physical prototype." The four lines that were there follow it |
+| Not yet | Opened with "The first full hand is not printed yet." | Opens with "Other fingers for the other lessons are not built yet." The other three lines are as they were |
+
+One file, `src/pages/kit.astro`. Built in a private copy: 18 pages, `astro check` with no
+errors, no script error on the page. `screenshots/kit-today/today-1440.png` and
+`today-390.png` are the block at the two widths; `kit-1440.png` and `kit-390-a.png` are the
+whole page. Committed and pushed to `LZ-C5.2` that morning, when Lingbo said "push to the
+branch"; not merged into `main`.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The line is "A physical prototype." and no more | It is all Lingbo said. No CAD note records a print, so the site cannot say which version it is, or whether it is one finger or the whole hand | "A physical prototype of the hand." |
+| It is the first line under "Built" | It is what a judge asks first, and the review had kept that place for it | Last, after the three links |
+| "The first full hand is not printed yet." is gone | Beside "A physical prototype." the two contradict each other if the prototype is the hand, and if it is one finger the new line under "Not yet" says what is missing | Keeping it |
+| "Other fingers for the other lessons are not built yet." | Lingbo's words made a sentence, like the three lines under it. The summaries of Lessons 3 and 4 already promise "a third finger, a third mechanism" and "a fourth finger" | Naming Lessons 2 to 4, whose titles are not settled |
+
+**Left as it was, for Lingbo to say.** Three places still say Final v3 is not printed, and
+none of them is on the site: the Home row of `README.md` ("which has not been printed"), and
+two lists in this file. They are true or not depending on what the prototype is. Lesson 1
+still says "How long one finger takes to print has not been measured yet."
+
+### 2026-11-30, small hours: a pass for consistency and clarity, planned by four reviewers and built by six sessions
+
+Lingbo: "you are a professional designer, using multiple specialized agents and skills
+generate a plan to improve the consistency and clarity of the site including information
+density, site layout, and site coloring (keep it to its current color palette) and then
+assign tmux window agents to implement these changes", and then "continue when the agents
+finish without me".
+
+**How it was done.** Four reviews of commit `57b7681`, each a separate agent with design
+skills loaded: information density (`impeccable`, the taste skill), layout (`impeccable`, `emil-design-eng`), colour inside the existing palette
+(`impeccable`, `dataviz`), and a measured audit of every page at 1440 x 900 in Chrome. Their
+51 findings were sorted into one plan: built, held for Lingbo, or not built. Six sessions in
+a tmux session called `hh-design` then built it, each owning a set of files: `hd-system`
+(shared styles, footer, Team, 404, styleguide), `hd-problem` (The Problem), `hd-kit` (The Kit,
+For teachers), `hd-lessons` (the Lessons page, Lesson 1), `hd-app` (Simulator, dashboards,
+Classroom demo) and `hd-home` (the homepage below its story). The plan, the four reports and
+each session's before-and-after sheets are in `screenshots/design-pass/` (`plan.md`,
+`reports/`, and a folder per session).
+
+**Committed and pushed to `LZ-C5.2` at 04:45 on 2026-11-30**, when Lingbo said "push
+everything" to another session; not merged into `main`. Until then it sat in the working
+folder on top of `57b7681`: 32 changed files, this one and `README.md` among them, and one
+new one, `src/components/ClosingBand.astro`. It went in as two commits, the fix to Play
+below by itself and the rest together. The site builds (18 pages), `npm run check`
+shows no errors, and `npm run shots` prints no script error and nothing loaded from another
+site on any page. `screenshots/rehearsal/` is this build, taken at 01:25; the set before it
+is `screenshots/rehearsal-before-design-pass/`. Seen in headless Chrome only. Before the
+commit the working folder was built once more in a private copy: 18 pages, `astro check`
+with no errors, and its 55 files are byte for byte the site in the offline copy below.
+
+The offline copy of this build is
+`~/workspace/HelpingHand-site-offline-2026-11-30-design-pass.zip`, made at 01:31: its site is
+byte for byte the build that was checked (55 files), and served by its own `serve.py` seven
+pages, the hand's model and the font all answer. The three zips of 2026-11-29 were left
+beside it (`fluid-simulator`, `finger-curl`, which is the live site, and `vex-prices`).
+
+**What the reviews found.** The skeleton was sound: one set of column edges, one nav, one
+footer, one section spacing, one boxed label, one table, six type sizes. The drift was in
+five places, and each became a rule, now written into [Theme](#theme):
+
+1. Grey carried answers and not only captions: 53% of For teachers' words were grey, 43% of
+   Classroom demo's, 36% of Lessons'. Now a sentence at body size is black (white on navy),
+   and grey is for captions, sources, small secondary lines and "not yet".
+2. Lime did about ten jobs. Now it marks a result and nothing else.
+3. Buttons followed no rule: "Open Lesson 1" was filled on two pages and outlined on two,
+   and 12 of 19 filled buttons that open a page carried an arrow. One rule now decides fill
+   and arrow.
+4. One fact was said two or three times inside a section. Each is now said once. No fact
+   was dropped: some lines moved into the rows that open.
+5. One-off numbers: the closing band built three ways, the status line written three ways,
+   four sizes of numbered circle, three tints for one job. Each is one shared piece now.
+
+**Measured before and after**, with the reviewers' own script, 1440 x 900:
+
+| | Before | After |
+|---|---|---|
+| Words on the 16 pages (nav and footer apart) | 5,839 | 5,399 |
+| Grey share of the words: For teachers | 53% | 4% |
+| Classroom demo | 43% | 0% |
+| Lessons | 36% | 20% (the three coming-soon summaries, grey on purpose) |
+| The Kit | 28% | 22% |
+| Lesson 1, Software | 25% | 1% |
+| Homepage below the story | 24% | 0% |
+| Team | 15% | 0% |
+| Lime elements at rest, whole site | 18 | 12 |
+| Colours on a page at rest that were neither a token nor a named mix | 4 | 1 (the grid line of the simulator's stage) |
+| The Problem, height | 3,819 px | 3,619 px |
+| The Kit, height | 4,571 px | 4,427 px |
+
+**What changed, page by page.**
+
+| Page | Change |
+|---|---|
+| Every page | The footer's "Request a kit" is outlined, so a page that ends on a closing band shows one filled button, not two. The footer's two lists start on the page's column line (15 and 8 px to the right). A link to a section lands with its label 48 px under the nav; before, the foot of the section above showed. An outlined button has a white fill, so it reads as a button on a grey panel |
+| The Problem | The title band's two bars are drawn at their true share on a track (42% was drawn longer than the 51% below it), and both numbers are sky: white is kept for a number that is HelpingHand's. "In most classrooms": each panel is number, label, bar and source; the lines of small print moved into "All the figures" (21 rows, from 18), and LEGO's price is said once in the section, not three times. The comparison: each row's cost for one student is its own bold line ("About $38 each", "About $132 each"), because the first line compares a hand for four with a robot for one; where a price came from is said once, under the table. HelpingHand's name cell is white and its three value cells lime. The table's heading is its claim: "Three of the five options below hand the student a manual." The "Change one bar" drawing is navy line art like the drawing beside it. In the closing band the two buttons sit under the two points. In "How we compare" the key comes before the table, lime means only "made by the student", and "planned" is a dashed grey outline |
+| The Kit | The four printed parts are a list under "The hand" and the section "What one hand is made of" is gone, since it described the same four parts. "What exists today" is two lists with a hairline between. In the cost table only the total is lime, the contingency row says what it is, and the paragraph beside it is three sentences, from six; that paragraph stays in view while the table scrolls. "Open Lesson 1" is filled with an arrow. The closing band is labelled "Talk to us", as on the other pages. The circuit's motor terminals are white and its power wire is the red the lesson calls red |
+| For teachers | "In class": each part's minutes are their own line, the words are black, and the section has one button. The cost is said once. The answers under "Questions" and the notes under "What you need" are black |
+| Lessons | The other parts in a lesson's sidebar are underlined links with their coloured numbers; before, they were grey and looked switched off |
+| Lesson 1 | Overview: the sentence that repeated the three cards is gone, a card's small line is its minutes, and "Concepts" left the sidebar, where "New words" says the same. CAD: two sentences that described the page's own layout are gone, and "Sizes in millimeters." under five figures. Software: the notes that explain each line of the program are black. Materials show on the overview and the Hardware part only. "Start with CAD" at the overview's foot is on the right, where "Next" is on a part |
+| Simulator | "What to notice" is an outlined box, so lime on the page is the right answer, the done dot, the handle and the load. "Step 1 of 7" is no longer shown (the numbered row says it); a screen reader still hears it. A disabled "Back" has the site's disabled look. The step's title is as bold as every other heading its size |
+| Dashboards | Student: "Bookmarks" is gone (both its links are in the list beside it), "Practice" is one line and a filled button, and a part not started keeps its coloured number. Teacher: the key to the dots is hidden on a laptop, where every cell spells its state out. Links are underlined on both |
+| Classroom demo | The two role descriptions are black |
+| Team | What each person made is at body size in black, on its own line under the name. The closing band is the shared one |
+| Homepage, below the story | "Try it now" is black. "See the kit" (in "The kit") and "Try the simulator" carry the arrow. The story, the hand, the words beside it, the progress finger and the first screen's buttons are untouched: at 13 scroll positions, once the hand has come to rest, no pixel of the story differs at 1440 or at 390 |
+
+**New shared pieces**, all in `src/styles/global.css` unless named: `.status-line`,
+`.section-tight`, `.split-lead`, `.ruled`, the tokens `--navy-raise`, `--navy-fill`,
+`--wire-power` and `--wire-signal`, a disabled look for `.btn:disabled`, and the component
+`ClosingBand.astro`. `ProcessRail` takes an optional `meta` line per step. They are described
+under [Theme](#theme) and shown at `/styleguide/`.
+
+**A bug found on the way, apart from the design work.** The simulator's Play sometimes moved
+nothing: 6 of 60 presses in a headless test of `57b7681`, the button left on "Pause". When
+the first frame's time was not later than the press, the loop stopped with Play still on.
+One line of `src/scripts/sim/sim.ts` changed (the last line of `tick()`: `if (busy)` became
+`if (busy || playing)`), and 0 of 120 presses stalled afterwards; Pause still stops it, and a
+settled step asks for no frames. It is a commit of its own, so it can be taken back without
+the design pass.
+
+**Decided here, not by Lingbo.** The choices a visitor can see.
+
+| Choice | Why | Not taken |
+|---|---|---|
+| The simulator's "What to notice" box is outlined, not lime | The theme has said since 2026-11-25 that a note is an outlined box, and beside a lime right answer the lime note read as a second answer | Leaving the one lime notice on the site |
+| The Problem's 29% is sky, like 42% | Both are shortfalls. On the homepage a white number is HelpingHand's own | The poster's pair, one sky and one white |
+| HelpingHand's name cell in the comparison is white | Lime is for a cell that holds a result; For teachers' table already did this | The whole row lime, name included |
+| The cost for one student is a bold second line, not a fifth column | A fifth column changes the table Lingbo settled as four plain columns | The column (held, below) |
+| The Kit loses the statement "The body is printed. The rest is bought." | It went with its section; the printed list and the cost table say it | Carrying the sentence over as the list's heading |
+| "Besides the parts, a classroom needs…" sits under the cost table, in the right column | It is about what is bought beyond the table | Full width under the section |
+| On For teachers the minutes read "About 55 minutes in Lesson 1" | The statement above speaks of every lesson, and 55 minutes is Lesson 1's | "About 55 minutes" |
+| On Team each "made" line is on its own row under the name | Beside the address, Lingbo's line broke in two and made that row 28 px taller than the others | Leaving it beside the address |
+| The wiring drawing keeps its colour key | Naming every wire on the drawing needs the boards moved | Redrawing it |
+| "Concepts" stays in the sidebar of the three parts | Only the overview repeats it | Hardware only |
+| The student dashboard keeps both ways into the simulator | Lingbo asked for each of them | Cutting "Practice" |
+| The status words under the student's three parts stay grey | They are small secondary lines | Black |
+| The footer's button is outlined on every page | One look for the footer | Removing it on pages with a closing band |
+| Stat captions keep their tracking | At 0.06em two captions on the homepage wrap between 768 and 780 px wide | Matching the other small capitals |
+
+**Held for Lingbo: nothing built.** Each changes something Lingbo chose or is the wording of
+a claim.
+
+1. The homepage's lime closing block, or the navy band every other page ends on. Both are
+   drawn in `screenshots/design-pass/home/ending-lime-now-or-navy-band.png`. The lime block
+   is 60% of all the lime on the site.
+2. A fifth column, "Per student", in The Problem's comparison.
+3. The simulator's "What to notice" out of the resting state: in 4 of 7 steps it answers
+   the question printed under it. It would save about 115 px a step, which is most of what
+   a step lacks to fit a 780 px-high window.
+4. The 81% sentence out of The Problem's title band (already on Lingbo's list).
+5. Home: "$920" as "About $920", and a fact in place of "Designed for guided first builds".
+6. One sky for the CAD part's colour and the site's accent. They are 1.15 to 1 apart and
+   sit on the same screens.
+7. An arrow on the first screen's "See the kit", inside the story.
+8. The dashboards' "Sample class" strip moved into the title band.
+9. For teachers' breadcrumb, now that the page is a nav link.
+10. One "Before class" in Lesson 1, not two (already on Lingbo's list).
+11. On a phone the homepage's wordmark is 18 px, from 20, as on every inner page. It is in
+    the nav above the story; one line of `index.html` puts it back.
+
+**Not built, and why.** A statement for the two sections that have only a label (new
+words); The Problem's title 42 px lower than other titles (it is centred on its stat block
+on purpose).
+
+**Seen and left.** `scripts/screenshots.mjs` takes each frame of the homepage's story 700 ms
+after the scroll, while the hand is still catching up, so those frames differ from run to
+run: `home-1440-02` to `-06` in the two rehearsal folders differ for that reason alone. It
+also fails with "Chrome exited before it was ready" when `TMPDIR` is a long path. The
+simulator opened by a link that names a step draws the focus box round the step's title.
+The "How we compare" window's VEX cell still carries "Prices from search results".
+
+**Not checked.** A real mouse, trackpad, phone or screen reader; hover states beyond the
+few measured.
+
+### 2026-11-29, midnight: the Simulator's stage is navy, and the page is drawn in the site's own colours
+
+Lingbo: "can you improve the aesthetics of the simulator", then "make the color scheme of it
+better too and matching with the rest of the website". The colour was put to Lingbo as three
+rendered candidates beside the page as it was (`screenshots/sim-navy/the-three-candidates.png`):
+a navy stage; the site's blues on the light panel; the hand's colours kept, with a better
+finish. Lingbo chose the navy stage. Everything else here was decided without asking.
+
+**What changed.** The steps, their words, their questions and how the page moves are as they
+were. What the page looks like is not.
+
+| Part | Before | Now |
+|---|---|---|
+| The stage | A pale grey panel | A navy panel with a hairline grid, as the site's bands and its stat panel are navy and the homepage's stage is ruled |
+| The bars | The hand's own colours: three blues, an orange and a yellow | What the theme puts on navy. Bars that swing run from sky to white along the chain. A rod, which carries the motion, is an outline in sky. The frame is a soft blue-white, dotted as before. No orange or yellow |
+| What is moved or watched | A dashed sky circle for the handle, an orange box for the lift's load | Lime, the site's highlight: the handle is a lime ring, the load a lime box |
+| Pins | White with a navy edge; a navy disc where the frame holds one | Navy with a white edge; a white disc where the frame holds one |
+| Readouts on the stage | A monospace face, black | Inter, the site's one typeface, white, with figures that keep their width |
+| The finger's three angles (step 7) | Beside each pin, where they sat on a pin or a bar at some point of the travel | Three lines in the stage's top left corner: "knuckle 32°", "middle joint 50°", "tip 73°" |
+| The 3D finger (step 7) | The hand's colours on pale grey | On the same navy, each link the colour its bar has in the drawing above, so the two read as one |
+| The step buttons | Squares | Circles on a line, as the site's timeline is, the open one filled navy, a lime dot when answered. The theme keeps circles for numbered points |
+| The sliders | A grey track | Navy up to the thumb |
+| Play | A word | A play or pause mark beside the word |
+| The answers | Outlined rows | A ring to the left of each, as a choice has; the right one's becomes the tick |
+| The key under the stage | Small markers on white | Each marker on a chip of the stage's navy, as it looks on the stage, and never parted from its words by a line break |
+
+The stage's colours are no longer the hand's. They are set in two places and described under
+[Simulator](#simulator), "How it looks": the bars in `src/scripts/sim/steps.ts`, the pins,
+handle, labels and grid in the page's styles. A change to the hand's colours no longer shows
+in the simulator.
+
+It is in the same four files as the review's fixes to the simulator (`hh-sim`'s, in the entry
+below) and was built on top of them: `src/pages/lessons/simulator.astro`,
+`src/scripts/sim/sim.ts`, `steps.ts` and `finger.ts`. `src/scripts/hand/view.ts` lost the
+optional fourth number the thirty-ninth commit gave it, which nothing uses now.
+
+**Checked.** In a build of the thirty-ninth commit with only those five files laid over it:
+`astro check` no errors; the four test runs of the entry "later still" (71 results: the seven
+links, drags with a real mouse, answers, Play, keys at once, reduced motion) with no script
+error; the design skill's detector finds nothing. On navy, white is 11.8 to 1, the middle
+bars 8.8, sky 6.7, the frame 5.5, lime 10.8, the 3D rods 3.7. A part of the finger that is
+not lit is 1.8 to 1 on purpose: it is there to stand back. At 1440, 1024, 530 and 390 px wide
+nothing scrolls sideways and each marker of the key stays with its words. `hh-sim` checked its
+own items against the result and found them holding.
+
+Pictures, in `screenshots/sim-navy/`: `before-and-after-step-3.png` (the whole page, the
+thirty-ninth commit's beside this), `stages-1-to-6-1440.png`, `page-step-5-1440.png`,
+`page-step-7-1440.png` (the finger with its 3D view), `page-step-5-390.png`,
+`four-bar-into-six-bar.png`, and `the-three-candidates.png`.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The bars leave the hand's colours altogether | The hand's dark blues cannot be seen on navy, and "matching with the rest of the website" is navy, white, sky and lime | A navy stage with the hand's lighter colours only, which is neither one thing nor the other |
+| A rod is an outline, a bar that swings is solid | Two kinds of bar need telling apart without a second hue | A second colour for rods |
+| Lime for the handle and the load | It is the site's highlight, and those are the two things to find | A white ring, which is one more white thing on the stage |
+| The 3D finger takes the stage's colours | Under a navy drawing in sky and white, a finger in the hand's blues and golds on grey read as a different thing | Leaving it in the hand's colours, as on The Kit |
+| The finger's angles moved to a corner | Beside their pins they sat on a pin or a bar at some positions | Leaving them, or a rule that moves each one out of the way and makes it jump |
+| Step buttons as circles on a line | The Lessons page already lists the same seven steps as numbered circles, and the theme keeps circles for numbered points | Keeping the squares |
+| The lime "What to notice" box, the title and the text column are as they were | They are the site's shared pieces | Restyling them for this page alone |
+
+**Not done.** Seen as pictures from headless Chrome only. The drawing on The Problem that links
+here ("Change one bar") still wore the hand's colours on a light panel then; the design pass
+of 2026-11-30 made it navy line art. It was committed with the review's fixes, in the same
+files, as `57b7681`, and pushed just after midnight.
+
+### 2026-11-29, overnight: a review of the whole site, and its fixes by seven sessions at once
+
+Lingbo: "go through the SLDP website LZ-C5.2 branch and make an itemized to do to improve the
+website as a designer and user". Three separate reviews (a designer's read of pictures of every
+page, a live click-through as a teacher, a judge and a student, and measured checks of links,
+contrast, keyboard, widths and loading) gave a list of 48 numbered items. Then: "run multiple
+new claude agents in tmux to fix all these issues". Seven sessions were started in a tmux
+session called `hh-fix`, each owning a set of files, so that no two edited the same file:
+`hh-system` (shared styles, nav, footer, page frame), `hh-kit` (the 3D model frames, The Kit),
+`hh-sim` (Simulator, Lessons page), `hh-pages` (The Problem, Team, dashboards, Classroom demo
+page, 404), `hh-lesson` (Lesson 1's text and pictures), `hh-teach` (lesson page templates,
+teacher notes, For teachers, Lesson 2's page) and `hh-home` (the homepage).
+
+**Committed on `LZ-C5.2` at about midnight**, when Lingbo said "commit them to the branch
+LZ-C5.2": one commit on top of `3dd1c7d`, "Fix the findings of the site review, and give the
+simulator a navy stage" (the name is Claude's). It carries the Simulator's navy stage of the
+entry above as well, because the simulator's four files hold both. Not pushed when written,
+and not in `main`. It is 44 changed files and nine
+kinds of new ones: `public/images/lesson-1/`, `public/images/posters/`,
+`public/images/share.png`, `scripts/lesson-1-stills.mjs`, `scripts/share-card.html`,
+`scripts/homepage-still.mjs`, and the components `CodeNotes`, `StepFigure` and `WiringDiagram`. With all of it the site builds (18 pages), `npm run check`
+shows no errors, and no page on the judge's path has a script error or loads anything from
+another site. `screenshots/rehearsal/` is this build; the set before it is
+`screenshots/rehearsal-before-fix-pass/`, and each session's own before-and-after pictures are
+in `screenshots/fix-pass/`. `screenshots/rehearsal/` was taken at 23:45, so its simulator
+pages also show the navy stage another session built that night on a later order of Lingbo's
+(its own entry); the simulator pictures in `screenshots/fix-pass/sim/` are from before that
+restyle. The simulator's four files hold both pieces of work, so they can only be committed
+together. No offline copy has been made of this build.
+
+**The 48 items and what became of each.**
+
+| # | Item | What was done |
+|---|---|---|
+| 1 | The 3D models took the mouse wheel, so the page stopped scrolling over them | Zoom is off on all eight models and the caption reads "Drag to turn." Six wheel ticks over a model now scroll the page 600 px; they scrolled it 0. |
+| 2 | Simulator: "Next step" left the new step's title above the nav | On every step change the row of step numbers goes to 16 px under the nav and focus goes to the step's title. The header is 175 px, from 208. **A step still does not fit a 780 px-high window**: with the row under the nav the buttons end 82 to 323 px too low. |
+| 3 | Simulator: the last step was a dead end | The last step ends on "Open Lesson 1" and a link to For teachers. |
+| 4 | The Kit's main picture turned its back | The hand opens palm side, fingers up, turned 18°, at 82% of its frame's height, and does not turn by itself. The finger's frame is 595 x 248, and the finger fills 82% of its width. |
+| 5 | "How we compare" window | The nine columns are named above the strip. The window's text takes the keys. Back closes it. The opener is a button. |
+| 6 | The Lessons title broke mid-sentence | "Design it. Wire it." over "Program it." at every width. |
+| 7 | "Read a lesson with its notes" landed where no notes showed | It lands on the notes (`#teacher-notes`), the heading 88 px from the top. |
+| 8 | "Show the teacher notes" was offered to everyone, with no way back | The button reads "I am a teacher: show the notes". Open notes carry "Hide notes" and "Leave the teacher view". The nav changes at once. The line beside the button lists that page's own notes. |
+| 9 | Rehearse the offline copy and the zoom | Lingbo's. Not done. |
+| 10 | Nothing real is shown: a photo, four portraits | Owed by the team. Not done. |
+| 11 | No one place said what exists today | A block at the top of The Kit: "Built" (four lines) and "Not yet" (four lines). |
+| 12 | Nothing said how the finger is printed and assembled | Lesson 1's overview has "Before class: print and assemble"; For teachers has one line. Both say the files and a guide are not published yet. No print time: none is written down. |
+| 13 | Lesson 1's Hardware part had no picture | A wiring drawing above the table (`WiringDiagram.astro`), with the table's own words as labels. |
+| 14 | Lesson 1's CAD part had no sizes and no names | Under each of the five models, a side view with parts named and sizes in millimeters (`StepFigure.astro`), measured from the step models. Steps 3 and 4 mark with a dashed line where that step's model stops (188 mm and 244 mm along the finger), because a flat cut seen from the side looked like the picture's edge. A picture of the CAD tool is still owed. |
+| 15 | The Problem's heading argued with its own table | "…and a LEGO kit for four costs over $500." Each row that states a group size gives a cost per student (HelpingHand about $38, LEGO about $132). HelpingHand's row says a 3D printer is not included. |
+| 16 | "81% say they learned…" read as arguing against the problem | "Of the same students, 81% say they learned how math and science are used in the real world: more learn about it than do it." The source gives the 81% the same base as the 42% and 29%. |
+| 17 | Two buttons on The Kit, one in Lesson 1 | "Two buttons give control by hand. Lesson 1 uses one." |
+| 18 | For teachers used terms with no explanation | A few plain words on Arduino Mega, Arduino IDE, PLA and support material, hex keys, Tinkercad. |
+| 19 | "A rough first version"; Lesson 2's page | The phrase is gone. Lesson 2's page is a title, one sentence, one "Coming soon" and a link back. |
+| 20 | The Lessons list | The first fact is "Lesson 1: 130 minutes". The three coming lessons are one compact row each. No title was invented for Lessons 3 and 4. |
+| 21 | Team was the thinnest page | One line per person on what they made, taken from this file. The roadmap is untouched. |
+| 22 | The teacher dashboard's emphasis was upside down | No cell is lime. Four cells are tinted. A line above the table counts who is behind. |
+| 23 | The homepage's first picture did not read as a hand | The closed hand opens by itself when the page loads: held 0.35 s, then 2.5 s. |
+| 24 | Captions and pictures drifted apart | Captions now start at steps 0, 4000, 7300 and 9950 and fade over 250. **No new scene for the fourth caption**: it does not fit (see below). |
+| 25 | Two down arrows; Back after a skip left the site | "Scroll to explore" has no arrow. The skip adds a history entry. |
+| 26 | Three page endings | White runs under a closing band (84 px), so it stands clear of the footer. The homepage's lime block holds the hand's still. |
+| 27 | "The kit" section on the homepage | The finger wears the hand's own colours, on pale grey. The strip reads "130 min". |
+| 28 | Title bands | The hand's still is in The Kit's band. A still on navy has a 1 px soft-white outline. |
+| 29 | The Kit listed the bought parts three times | One cost table with a "What it does" column. The "Bought" list is gone. |
+| 30 | Heading colour | Every heading is navy, on the inner pages and under the homepage's story. |
+| 31 | The boxed label was used for everything | Inside a sidebar, a panel or a row that opens, it is a plain small-capitals heading. Page sections keep the box. |
+| 32 | Tables and lists did not line up | One table look. Two lists start their second column on the split's line. Three are left (see below). |
+| 33 | Things that looked clickable and were not | The Problem's five circles are labels beside the parts. Objectives have plain markers. Concepts is one line. The role cards have the pointer. |
+| 34 | Small slips | For teachers' three buttons are on one line. The nav no longer shifts. The 404 page has six links. |
+| 35 | Simulator wording | Readouts carry "mm". Three steps have plain names on the Lessons page. One hint and three answers are rewritten. The sliders speak their value. |
+| 36 | Measured misses | Teacher notes run 61 to 73 characters a line. The Hardware number chips are `#B35C1C` (4.70:1). The finger step's labels are 13 px. |
+| 37 | Keyboard | The focus ring is white in The Problem's stat panels. Space opens "How we compare". Focus goes to the notes' heading. |
+| 38 | Reduced motion | No model turns by itself under that preference, and the prompt is off everywhere. |
+| 39 | Shared links showed no picture | Every page has a canonical link and `og:` and `twitter:` tags. `public/images/share.png` is the picture. |
+| 40 | Loading | Each model has a still in its frame until it loads; The Kit fetches 1.34 MB before any scroll, from 2.8. The homepage shows a still of its first frame. The role check runs before a dashboard's content. |
+| 41 | Phone | Footer in two columns with 44 px links; the menu closes on Escape. The homepage's hand fits the stage's width (352 x 232 from 232 x 153). The Problem shows two options and folds four. Lesson parts put Materials before the lesson. Code notes sit above their lines. The simulator's instruction is above its drawing. |
+| 42 | Between 896 and 1023 px the homepage's type is larger than on a laptop | **Not done.** The compact type there makes the hand 2% to 7% smaller. Lingbo's call. |
+| 43 | The addresses beside "Request a kit" | One line of the four addresses under the button, on The Kit and on For teachers. |
+| 44 | One word per status | "Draft" on Lesson 1, "Sample class" on the dashboards, "First version" on the simulator, "planned" for "(WIP)" on The Problem. |
+| 45 | For teachers in the nav | Five links; "Classroom demo" is a plain link, and nothing shifts when its label changes. |
+| 46 | The poster's lines in sentence case | "Putting robotics within every student's grasp"; "Founded at NYU Tandon, 2026, as a semester-long design project."; The Problem opens "Popular robotics kits are costly enough to shut schools out, and many of them have students follow a manual." |
+| 47 | The pale loose parts on the homepage | Removed. |
+| 48 | The homepage's story was seven screens | `.motion-track` is 540svh, from 780: 4.5 screens of scrolling, from 6.9. Drawn at the same step, the hand is pixel for pixel what it was, at 261 steps. |
+
+**Decided by Lingbo that night.**
+
+- The new sessions start in `/home/lzhang/workspace` and nowhere else: "answer Yes i trust
+  this folder only in /home/lzhang/workspace".
+- Items 43 to 48 each change something Lingbo chose earlier. Asked about each, Lingbo chose
+  all six. So these earlier decisions no longer hold: the nav of four links and a button;
+  "Demo · subject to change" and "* (WIP)"; the poster's capitals and its paragraph on The
+  Problem; the parts littered down the homepage; the story's length.
+- Six scratch folders left in `/tmp` by sessions that had ended (3.3 GB) were deleted, after
+  one session's picture was cut short by the limit there.
+
+**Decided here, not by Lingbo.** The choices a visitor can see. Each session's full list is
+in its own report to the coordinating session.
+
+| Choice | Why | Not taken |
+|---|---|---|
+| The story's cut is even: the opening leaves the scroll, and everything else takes three quarters of the scrolling it took | One number, and no pose or size table is touched | Squeezing the holds more than the moves |
+| The opening takes 2.5 s after a 0.35 s hold (`OPENING` in `index.html`) | Long enough to read as a hand opening | Shorter, or eased |
+| "Build one finger." waits until the fingers close into one, so the first screen's words stay up over the hand being taken apart | The caption then sits over its own picture | Bringing it up earlier, over four fingers |
+| A jump of more than 30% of the story (a link, the skip, Back) sets the story at once | Without it Back replayed the story backward in half a second | Leaving the lag to run |
+| The finger in "The kit" stands on pale grey, not navy | On navy its deep blue first segment disappears | Keeping navy |
+| The closing band is set off by white, not by a deeper footer | A deeper footer changes every page and still reads as one slab | The deeper footer |
+| The last nav link sits at the right end of a reserved slot, and is lit on its own page | Nothing shifts when the label changes | Left-aligned; never lit |
+| "Teacher notes" keeps its boxed label | It opens a section of the page | Plain |
+| A still on navy gets a hairline outline, the same on The Kit and For teachers | The palm then has an edge | A grey tile, which is the loud box turned down on 2026-11-25 |
+| "What exists today" sits straight under The Kit's title band, so the hand's model starts at 1,012 px, from about 570 | A judge reads it first | After "The hand" |
+| The cost table has five columns at 1440 and is 702 px tall in its column, from about 410 | The new column needs the width | The narrow form, with the note under each name |
+| The finger on The Kit still turns by itself | Item 4 named the hand only | Stopping it too |
+| The simulator's unit is mm on all seven steps | Only the finger step is really in mm; one unit reads plainly | "units", or bare numbers |
+| A step change scrolls the page even when the step row is in view | The item said every change | Only when the row is hidden |
+| Per-student figures on Makeblock, Sphero and FIRST as well | Those rows state a group size | Only HelpingHand and LEGO |
+| "Behind" on the teacher dashboard means not finished with the part due first | It names four students, one of whom has started nothing | Every "Not started" cell (18) |
+| The four Team lines: "Wrote Lesson 1, Build a Finger." (Billy), "Built the homepage and its moving hand." (Golam), "Built the team's first finger simulator." (Clarence), "Designed the hand and built the rest of this site." (Lingbo) | Each is something this file records | "Drew the hand's circuit" for Clarence, which this file does not say |
+| The 404 page drops Simulator | Six links fill two rows | Two columns, which still leaves one link alone |
+| "Read a lesson with its notes" stays on the Software part | Its three notes are the ones For teachers promises | The overview or the CAD part |
+| Opening the notes still makes the visitor a teacher across the site | The button now says so, and "Leave the teacher view" undoes it | Showing notes without setting the role |
+| Lesson 2's one sentence still promises a gear train | It is the lesson's summary | The sentence about a second finger |
+| The wiring drawing is a diagram, and says so: "A diagram, not a picture of the real boards." | Where a terminal sits on the real shield is not written down | Drawing the board from memory |
+| "Drive bar" points at the long bar; "Block" names the brick part in step 2 | The lesson's text and The Kit's words | Leaving the block unnamed |
+| The printed list adds: "The threaded rod the motor turns, and the block that rides on it, are not in the team's files yet." | The CAD notes say so; the list would otherwise look complete | Leaving them out silently |
+| On a phone the code's notes move above their lines, and code lines are not wrapped | The item named the notes | Wrapping the three lines that still run past the box |
+
+**For Lingbo to decide or supply.**
+
+1. Item 42: compact type between 896 and 1023 px, at the price of a hand 2% to 7% smaller
+   there. It is one number in `index.html`.
+2. The fourth caption, "Try your own design.", still has no picture of a link being changed.
+   A scene for it needs the finger solved with one bar at another length, a way to draw the
+   changed bar, about a third of a screen more scrolling, new rows in `STAGE_BOX`, and two
+   answers: by how much the bar changes, and whether a bar the CAD does not have may be shown.
+3. Whether anything has been printed. The CAD notes say of Final v3: "Nothing is printed and
+   no real part was measured." If a finger exists, one sentence goes first under "Built".
+   Answered on 2026-11-30: Lingbo said "we have a physical prototype", and "A physical
+   prototype." is that sentence.
+4. The simulator: whether mm is right, and whether to give up height inside a step so that
+   one fits a 780 px-high window.
+5. The Kit: the cost table's height, and whether the finger should stop turning.
+6. The Problem: the 81% sentence and its extra line; the rule for "behind" on the teacher
+   dashboard.
+7. Team: confirm the four lines with the team, Clarence's above all. Not needed since
+   2026-11-30: Lingbo had the four lines removed.
+8. Lesson 1: the names "Block" and "Drive bar"; one "Before class" or two (the new section
+   and the teacher note both carry the heading); on a phone, wrap the three long code lines
+   or let them scroll.
+9. Three lists left unaligned (item 32): The Kit's "Printed" list, the lists inside a split's
+   right column, and The Problem's "All the figures".
+10. The share picture is new artwork: look at `public/images/share.png`.
+11. Still owed: a photo of a printed part, four portraits, a screenshot of the CAD tool,
+    Billy's photo of the wiring, the print time and screw list for one finger, the files for
+    the threaded rod and its block, titles for Lessons 3 and 4.
+
+**Out of date in this file**, to bring up to date once the points above are settled:
+"Decisions" (the nav); "Theme" (the statement's colour, the closing band, "Status labels",
+"Stills", and white on the Hardware orange, which is 4.498:1 and not 4.6:1); "Rules for every
+prompt" rule 5 and "Words from the poster" (the old capitals and paragraph); "The hand on the
+homepage" (the captions' shares of the scroll, "13,000 steps from top to bottom", "It does not
+move until the page is scrolled", the litter, the three-colour finger); "Simulator" (the
+"Demo" label, the new fields of a step); "Who owes what" (the wiring now has a drawing; the
+photo is still owed). New scripts to mention: `scripts/lesson-1-stills.mjs` (after
+`scripts/finger_steps.py`), and `scripts/model-stills.mjs`, which now makes the posters: after
+any change to a model or its opening view, build, run it, and build again.
+`scripts/share-card.html` is the source of `public/images/share.png`: its header gives the
+window size and the Chrome command that makes the picture from it, byte for byte.
+`scripts/homepage-still.mjs` draws the homepage's first frame and rewrites the one
+`<img class="hand-still">` tag in `index.html`: run it after any change to the hand, its
+colours or its first view.
+`scripts/check-homepage.mjs` now fails the build if the story's numbers stop agreeing, so it
+must be committed together with `index.html`.
+
+**Not checked.** A real mouse, trackpad, phone or screen reader: everything was seen in
+headless Chrome. Nobody has scrolled the shorter story by hand; its opening's pace and its
+new speed are the two things most worth one look on the demo laptop.
+
+### 2026-11-29, later still: the Simulator moves fluidly
+
+Lingbo: "the simulator is still overall clunky so change it such that all the animations and
+usage of it is more fluid". No question was asked back: what was clunky was looked for in the
+page's own script, where every change happened in one frame. Nine things were found and all
+nine changed. The steps, their words, their drawings and their questions are as they were.
+
+| What was clunky | Now |
+|---|---|
+| A press anywhere on the stage threw the machine to the pointer in one frame | The machine glides to the pointer in about a quarter of a second and then follows it exactly, so the handle stays under the pointer |
+| Letting go stopped it dead | Let go while still moving and it carries on and slows. A crank spins on, for most of a turn after the fastest flick. A part with two ends goes on for up to four tenths of its travel and stops at its end. Let go at rest and it stays |
+| Play started and stopped at full speed, and after a pause it set off again from one side | Play eases in and eases out, and after a pause it goes on the way it was going |
+| The slider under the stage moved in notches, so its thumb ticked under Play | The thumb glides. A click on the slider's track glides the machine there. The slider of "the one thing to change" is the same |
+| "Four-bar" and "Six-bar", and the finger's four views, swapped in one frame, and the text below them jumped by two lines | The six-bar grows out of the four-bar in about half a second. One view of the finger fades into the next, in the drawing and in the 3D finger under it. Room is kept for the longest sentence under the buttons, so nothing below moves |
+| A new step replaced the old one in one frame, and "Next step" left the reader at the foot of the new step | The words and the machine come in with a short fade (0.22 s), a machine seen for the first time glides into place, which shows what moves, and the page scrolls back up to the step buttons |
+| A right or a wrong answer changed colour in one frame | The right answer fills and its tick comes in, a wrong one shakes its head once, the sentence under them fades in, and the lime corner comes in on the step's button |
+| The handle did nothing until it was dragged | It grows a little while the pointer is over the stage, and presses in and fills while it is held |
+| Every pointer event rebuilt the whole drawing, several times a frame | One loop draws once a frame, into elements that are kept and moved. Drawing a frame takes 0.02 to 0.07 ms, 0.4 with the 3D finger |
+
+**From the keyboard nothing is eased.** An arrow key on a slider, or Enter on a step button
+or a choice, changes things at once: a key is pressed many times in a row, and waiting for
+each press is what feels slow. The sliders' keys are the page's own now: an arrow moves a
+fiftieth of the slider, Page Up and Page Down a tenth, Home and End go to the ends.
+
+**With "reduce motion" set** there is no glide, no coasting and no movement on a fade:
+everything is at once, as it was, and the answers still change colour.
+
+**How it is built.** No library. A step has a place it is asked to be and a lag behind that
+place, and a spring with no bounce brings the lag to nothing: a quarter of a second to catch
+up with a jump, half a second for a change worth watching. A drag does not go into the lag,
+which is why the handle does not trail the pointer. It is written up under
+[Simulator](#simulator), "How it moves", and at the top of `src/scripts/sim/sim.ts`. Five
+files changed: `sim.ts` (rewritten), `steps.ts` and `finger.ts` (a step with buttons is told
+how much of each choice is showing), `src/scripts/hand/view.ts` (a part of the 3D finger can
+be coloured part way) and the page's styles in `src/pages/lessons/simulator.astro`.
+
+**Checked.** On the built site in headless Chrome with a real mouse, the page asked frame by
+frame what it was drawing. A press 28° away from the handle: the lift goes there over about
+0.3 s, a few degrees a frame, where it was all 28° in one. In a drag, what is drawn is
+what the pointer asks for. A flick coasts and stops; a slow release does not coast. Play: the
+first frames move 0.04° and the speed builds; a pause slows over 0.3 s. "Six-bar": its share
+goes from 0 to 1 over 0.6 s, and a second click half way turns it round with no jump. The
+finger's "The push" to "Second loop" fades straight from one to the other, without lighting
+the first loop on the way. From the keyboard and with "reduce motion" each of these is one
+frame. Under Play the frames come every 16.7 ms, as they did before the change. The earlier
+walk through all seven steps (links, drags, answers, "All seven answered.", the other pages)
+gives what it gave. 71 results in four runs, no script error; no sideways scroll at 1280,
+1024, 390 and 360 px wide. At rest the seven steps were photographed from this build and from
+the thirty-eighth commit's: the pictures are the same but for a few pixels of the handle's
+dashed ring. `astro check`: no errors.
+
+To see it, in `screenshots/sim-fluid/`: **`simulator-before.gif` and `simulator-after.gif`**,
+ten seconds each of the same mouse doing the same things on the thirty-seventh commit's
+simulator and on this one (a press away from the handle, a drag, a flick, "Six-bar", Play,
+Pause, step 6; the red dot is the pointer). `press-away-before.png` and
+`press-away-after.png`: five frames round that first press. `four-bar-into-six-bar.png`: six
+frames of one growing into the other.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| What "clunky" covers | No list was given, and the script had one cause for all of it: nothing took more than a frame | Asking which part, the evening before the last day |
+| A drag is exact; only a jump is eased | The handle has to stay under the pointer. A spring on the drag itself trails it by about 15 px | Springing everything |
+| No bounce | A machine that swings past where it was put, or a lift that overshoots its top, reads as wrong | A small bounce, which is livelier |
+| It coasts when let go while moving | It is the difference between a release and a stop. The crank is the one that shows it | Stopping dead, which is truer to a stiff linkage |
+| Keys are not eased | See above | Easing them like the pointer |
+| A machine glides into place the first time its step opens | It shows which part moves before anything is read. Once a step, not every visit | Nothing; or a hint that keeps pulsing |
+| A new step scrolls the page back to the step buttons | The reader starts each step at its top | Moving "Back" and "Next step" to a place that does not move, which changes the page's layout |
+| No animation library | The spring is ten lines, and the page loads nothing it did not before | Anime.js, which The Problem uses |
+| The stage still takes every touch on a phone | The phone pass waits until after Dec 1 | Letting a finger scroll the page past the stage |
+
+**Not done.** It was judged from numbers, frames and the two clips, in headless Chrome. Nobody
+has felt it by hand in a real browser, and feel is the whole of this change: the lengths (a
+quarter and a half second) and how far it coasts are the two things to say if they are off.
+Not tried with a trackpad or on a phone. It is the thirty-ninth commit, on `LZ-C5.2` only:
+it is not in `main`.
 
 ### 2026-11-29, late that night: the small finger under the homepage's words is built as the story goes, and curls at the end
 
@@ -1078,7 +1676,7 @@ a student's nav button says "Dashboard", a teacher's still says "Teacher dashboa
 | This file still says "the student dashboard" where it tells the two pages apart | It is a description there, not the page's name | Rewording twenty passages of the record |
 
 Not changed: `HOW-TO-OPEN.txt` in the older offline copy, `vex-prices.zip`, still lists
-"student dashboard" in the demo path; the newer copy's, `lift-step.zip`, says "Dashboard". It is the thirty-sixth commit and went into `main` with pull request 8 the same
+"student dashboard" in the demo path; the copies made since say "Dashboard". It is the thirty-sixth commit and went into `main` with pull request 8 the same
 night.
 
 ### 2026-11-29, after the merge: the small finger under the homepage's words traced from the CAD
@@ -3435,10 +4033,12 @@ colours for its own parts. `BODY_COLOUR` works each part's colour out from that 
 trace's colours (`LIT`) are read from the same table, so when the trace lights a link it
 gives the link its own colour back.
 
-The same table is repeated in two places, because they are separate programs: `SCHEME` in
-`src/scripts/hand/view.ts` (the 3D finger in the simulator) and the
-bar colours at the top of `src/scripts/sim/steps.ts` (the simulator's drawings). Change all
-three together. To try a new colour, `oklch.com` converts between the two notations; keep
+The same table is repeated in one other place, because it is a separate program: `SCHEME` in
+`src/scripts/hand/view.ts`, which draws the 3D finger. Change the two together. Until
+2026-11-29 there was a third copy, the bar colours at the top of `src/scripts/sim/steps.ts`.
+The simulator's stage has had its own colours since that night (see [Simulator](#simulator),
+"How it looks"), and its 3D finger is recoloured to match them, so the simulator no longer
+follows the hand's table. To try a new colour, `oklch.com` converts between the two notations; keep
 every colour inside what a screen can show.
 
 **The hand's size and place.** There are two stages, chosen by the stylesheet.
@@ -3659,7 +4259,8 @@ for the rules above.
 the footer, Home, Lesson 1's "Change it" step, and the "Simulator" section of the student
 dashboard. It opens for anyone. Until that day it was `/dashboard/student/simulator/` and
 opened only for the student role. Seven guided steps for Lesson 1, since 2026-11-29 (six
-until then). It is marked "Demo".
+until then). It is marked "First version" since the review of that night ("Demo" is kept for
+the Classroom demo).
 
 | Step | What it is |
 |---|---|
@@ -3674,10 +4275,27 @@ until then). It is marked "Demo".
 | File | What |
 |---|---|
 | `src/pages/lessons/simulator.astro` | The page: its markup and its styles (every class starts with `sim`). |
-| `src/scripts/sim/steps.ts` | Steps 1 to 6. Each is a title, two short paragraphs, what to notice, one question, and a small machine worked out with circles. A step may have buttons for the one thing to change (`choices`) and a sentence about the choice that is showing (`says`): step 5 does. |
+| `src/scripts/sim/steps.ts` | Steps 1 to 6. Each is a title, two short paragraphs, what to notice, one question, and a small machine worked out with circles. A step may have buttons for the one thing to change (`choices`) and a sentence about the choice that is showing (`says`): step 5 does. Since the review of 2026-11-29 a step also has `todo` (one instruction, shown above the drawing on a narrow screen), and may have `plain` (a plain name for the Lessons page), words for its sliders' values (`input.text`, `setting.text`, read by a screen reader) and a `question.hint`; `UNIT` is the unit the readouts carry. The stage's bar colours are at the top of this file. |
 | `src/scripts/sim/finger.ts` | Step 7, always the last: the finger of the hand, with its pins found from the CAD's tables. Its buttons and their sentences name steps 1, 3 and 4 by number. |
-| `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. |
+| `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. "How it moves", below, is here. |
 | `src/scripts/hand/view.ts` | The 3D finger under the last step's drawing. |
+
+**How it looks** (since the night of 2026-11-29). The stage is the theme's navy with a hairline
+grid, and what is drawn on it is what the theme puts on navy. None of it is the hand's own
+colour table.
+
+| What | Colour | Where it is set |
+|---|---|---|
+| Bars that swing on a pin: the first, the middle one, the last | Sky `#70D0F0`, sky half way to white `#B5E6F7`, white | `SEGMENT_1`, `SEGMENT_2`, `SEGMENT_3` in `steps.ts` |
+| A rod, which carries the motion from one bar to the next | An outline in sky. Make one with `rod(points)` | `ROD_INK` in `steps.ts`; `hollow` on the bar |
+| The frame (dotted), a tower or a base | A soft blue-white, `#9FB2DC` | `FRAME` in `steps.ts` |
+| What is moved or watched: the handle, a lift's load, the finger's carriage | Lime, the site's highlight | `.sim-handle` and `.sim-load` in the page's styles; `CARRIAGE` in `steps.ts`; `load` on the bar |
+| A part of the finger that is not lit | Navy a little raised, `#3F5A99` | `PALE` in `steps.ts` |
+| Pins, labels, traces, the grid | White and navy from the theme's tokens | `.sim-joint`, `.sim-fixed`, `.sim-label`, `.sim-trace`, `.sim-stage` in `simulator.astro` |
+| The 3D finger | Each link the colour its bar has in the drawing, a deeper sky for rods | `WEARS` in `sim.ts` |
+
+A new step uses these and no others. A bar that swings is solid and a rod is an outline in
+every step, so the finger at the end is read with what the first six steps taught.
 
 **To add a step,** add one more `Step` to the list at the end of `steps.ts`: its words, the
 range of the part the student moves, the one thing they can change, `draw` (where every bar
@@ -3692,6 +4310,35 @@ Lessons page, For teachers, the student dashboard twice) and in Home's simulator
 
 **To change a step's wording,** edit its `title`, `body`, `notice` and `question` in the same
 place. Nothing else holds a copy.
+
+**How it moves** (since the thirty-ninth commit, of 2026-11-29; the top of `sim.ts` says the
+same in fewer words). Nothing on the stage changes in one frame, and no
+library does it.
+
+- A step has a place it is asked to be (`inputs`, `settings`) and a lag behind that place.
+  A spring with no bounce brings the lag to nothing (`settle`). What is drawn is the place
+  plus the lag (`shown`).
+- `aim(value, glide)` asks for a place. A drag asks without `glide`, so the handle stays
+  under the pointer. A jump asks with it, and the difference goes into the lag: a press away
+  from the handle, a click on a slider's track.
+- Two lengths, as Apple's springs are given: `FOLLOW`, 0.25 s, to catch up with a jump, and
+  `MORPH`, 0.5 s, for a change worth watching (one choice turning into another, a machine
+  gliding into place the first time its step opens).
+- A step with choice buttons is drawn with `shares`: how much of each choice is showing. The
+  old one's share falls as the new one's rises, so the lift's six-bar grows out of its
+  four-bar and one view of the finger fades into another without passing through the views
+  between. A new step with buttons has to draw itself for shares that are part way.
+- Let go while moving and the part coasts (`coast`), a crank for longer than a part with two
+  ends. Play has a rate that eases between 0 and 1 (`rate`).
+- One loop (`tick`) does all of it once a frame and stops when nothing is moving. The stage's
+  elements are kept and their attributes changed (`keep`); they are not made again.
+- A key is not eased: `e.detail > 0` tells a pointer's click from a key's. With "reduce
+  motion" set nothing is eased either.
+- The fades of the words, the answers and the step buttons are in the page's styles and in
+  `enter`, with the site's own easing, `--ease-out-expo`.
+
+To check it with no display, the page leaves `window.helpingHandSim`: `shown()` is what is
+drawn this frame, `moving()` whether the loop is running, `paint()` draws once.
 
 **If the CAD renames a finger link,** the last step stops with a message that names the pair it could
 not find. The pairs are listed at the top of `finger.ts`.
@@ -3725,10 +4372,10 @@ Sampled from the poster.
 | `white` | `#FFFFFF` | page background, text on navy |
 | `panel` | `#F5F5F5` | quiet panels and rows on the white page |
 | `edge` | `#ECEEF2` | hairline borders, dividers |
-| `lime` | `#E5FEC3` | the highlight, for results only: result cells in tables, "done" and "live" states, a total. Since 2026-11-25 a note or a tip in a lesson is an outlined box, not a lime one |
+| `lime` | `#E5FEC3` | the highlight, for results only: a cell that holds a result, a total, a right answer, "done" and "live". Since 2026-11-25 a note or a tip in a lesson is an outlined box, not a lime one, and since 2026-11-30 that holds everywhere: an empty cell, a row's name cell and a notice (`.note`) are never lime. Two things keep lime that are not results: the simulator's handle and load, and the homepage's closing block |
 | `sky` | `#70D0F0` | the accent, on navy only: big numbers, the logo mark, small decorative strokes |
 | `ink` | `#000000` | body text |
-| `rule` | `#595959` | the thin rule beside a section label, secondary text |
+| `rule` | `#595959` | the thin rule beside a section label; captions, sources and small secondary lines at 14px; anything that is "not yet". Never a sentence at body size (since 2026-11-30) |
 
 Contrast, measured:
 
@@ -3741,6 +4388,13 @@ Contrast, measured:
 | sky on white | 1.8:1 | never text; decoration only |
 
 Light only. There is no dark mode. Navy bands are part of the light theme.
+
+Since 2026-11-30 four more names in `:root`, none of them a new colour. `--navy-raise` is
+white 14% in navy: a raised surface or a hover on navy (it replaced mixes of 10%, 14% and
+16%). `--navy-fill` is navy 22% in white: a data fill on white, as in the "How we compare"
+window. `--wire-power` (`#9D2F16`, the code's brick) and `--wire-signal` (`#1B86D1`) are the
+two wire colours the circuit on The Kit and the wiring drawing in Lesson 1 share; the
+battery's wire was orange in one and brick in the other.
 
 Since 2026-11-25 three more colours appear on the inner pages, all taken from the hand's own
 colour table (`SCHEME` in `index.html` and `src/scripts/hand/view.ts`), so the pages and the
@@ -3757,6 +4411,9 @@ for keywords, the theme's grey for comments, the hand's carriage brick `#9D2F16`
 and constants, its first-segment blue `#21459D` for functions, and its link orange darkened
 to `#8F4712` for text in quotes. Each is 6:1 or better on the grey panel. Until 2026-11-25
 the code used a stock editor theme, and two of its colours were under 4.5:1.
+Since 2026-11-30 the notes at the end of each line of Lesson 1's program (the `CodeNotes`
+block) are black, not grey: they are what the lesson asks the student to read. A comment in
+any other code keeps the grey.
 
 ### Type
 
@@ -3782,9 +4439,14 @@ One family: Inter, self-hosted, no other typeface. One copy of the font files li
   The homepage's first screen and its four scene headings keep their own larger sizes.
 - Page titles: 700. White on a navy band; navy on the homepage's light stage.
 - Section labels: 600, uppercase, white on a navy box, 13px.
-- Text on white is black. The sentence that leads a section is black and bold, or regular
-  with its key words in bold, which is how the poster writes. Navy text is for small
-  headings and links. Grey is for captions and sources.
+- Text on white is black, and since 2026-11-30 that is every sentence at body size: an
+  answer, the note beside a name, what a thing is. Until then grey carried 27% of the words
+  on the demo path. Grey is for captions, sources, small secondary lines and what is "not
+  yet". On navy the same split is white and soft white.
+- Headings, the sentence that leads a section and links are navy. A link is always
+  underlined (`.link`), because a heading beside it is navy too.
+- A small heading at 20px is 600: a card's title, a step's name, the title of a row that
+  opens.
 - Numbers that matter (stats, counts): large. Sky at 600, white at 700.
 - No monospace labels. Code blocks in lessons use the system monospace stack.
 
@@ -3819,20 +4481,55 @@ These are the poster's own parts. Every page is assembled from them.
 - **A row that opens** (`more`). For what most readers do not need: The Kit's circuit and
   specifications, The Problem's research and sources. Closed until asked for.
 - **Closing band** (`band-close`). The navy band that ends a selling page with its one
-  action: "Request a kit" on The Kit, For teachers and Team.
+  action: "Request a kit" on The Kit, For teachers and Team. Since 2026-11-30 those three
+  are one component, `ClosingBand.astro`: a label ("Talk to us" unless given), a statement
+  at the left, the words and the button at the right, and the line of four addresses when
+  `addresses` is set. The Problem's band is its own: two numbered points with its two
+  buttons under them. The footer's "Request a kit" is outlined, so the band's is the one
+  filled button at a page's foot.
 - **Panel.** `panel` grey block for supporting text.
 - **Stat panel.** Navy block. Top to bottom: small uppercase caption, big number, what it
   counts, a round-ended bar as long as the number, source. The number the page argues
-  against is `sky`; the one it argues for is white. A bar is drawn only for a percentage.
+  against is `sky`; the one it argues for is white. A bar is drawn only for a percentage,
+  at its true share of a track (since 2026-11-30).
   Several figures share one block, split by hairlines.
 - **Result table.** Navy header row with white text, `lime` cells for the results, thin grey
-  lines between all cells.
+  lines between all cells. Lime only where a cell holds a result: not an empty cell, and not
+  the name that starts the row.
 - **Numbered point.** Navy circle with a white number, sitting on the left edge of a `panel`
-  row.
+  row. Numbered circles come in two sizes: 44px (a numbered point, a step of the rail, the
+  simulator's steps) and 28px (a line of a contents list, a sidebar, a step in a lesson's
+  text).
 - **Timeline.** A navy line with small open circles. On a wide screen the date and the text
   swap sides from one step to the next, as in the poster's "Next steps".
-- **Buttons.** Primary: navy fill, white text. Secondary: 1px navy border, navy text.
-  On a navy band: white fill, navy text. All 14px.
+- **Buttons.** Primary: navy fill, white text. Secondary: 1px navy border, navy text, white
+  fill. On a navy band the same two classes flip: white fill with navy text, and a white
+  outline. All 14px. Which is which, since 2026-11-30:
+  1. Filled is the one way onward from a block (a section, a band, a row of cards): at most
+     one in a block.
+  2. Outlined is the second choice beside a filled button, a way back, and anything that
+     acts on this page.
+  3. A right arrow on every filled button that opens another page of the site, and on no
+     outlined button. A left arrow on a way back. The out-arrow on a button that leaves the
+     site.
+  4. No arrow for mail ("Request a kit"), an action in place, or a download.
+  5. A button that cannot be pressed is dashed grey on the grey panel, whether it carries
+     `disabled` or `aria-disabled`.
+  The first screen of the homepage is the one place the rule is not applied: its "See the
+  kit" is inside the story and has no arrow.
+- **Status line** (`status-line`). The one line under a page's title: the status label,
+  then a short sentence in `meta`. One form on every page since 2026-11-30; the dashboards
+  carry theirs in the grey strip under the band.
+- **A note** (`note`). The one thing on a page that needs saying, in an outlined box, the
+  same box a lesson's aside is. Not lime.
+- **Smaller pieces**, since 2026-11-30. `section-tight` opens a page that is worked in (the
+  simulator, the dashboards) 40px under its band. `split-lead` keeps the left column of a
+  split in view while a tall right column scrolls (The Kit's cost). `ruled` is a plain ruled
+  list, a navy rule on top and a hairline under each row, for a list that is not name and
+  note. A link to a section lands with its label 48px under the nav.
+- **Spacing inside a section.** Label to what follows 28px; statement to its paragraph
+  20px; statement or paragraph to the block they are about 32px; one block to the next
+  48px.
 - **Status labels.** Three words in one look, a navy outline: Prototype, Demo, Coming soon.
   They stay, because the site is a mock and says so, one to a page, under its title. Lime is
   kept for "Live", a lesson the team has signed off. "Demo · subject to change" is Lingbo's
@@ -3843,6 +4540,8 @@ These are the poster's own parts. Every page is assembled from them.
   [Colours](#colours)): on the part's number wherever it is shown (Lessons, a lesson's
   overview and sidebar, For teachers, the student dashboard) and in a strip under the title
   of the part's page. Set `data-part="cad"` (or `hardware`, `software`) on the element.
+  Since 2026-11-30 the number keeps its colour whatever the part's state and whichever page
+  it is on; a part not started is told by its dot and its word.
 - **Stills.** Where a header shows the hand without a viewer it uses a picture rendered from
   the same models: `public/images/hand-final-v3.webp` on For teachers and
   `finger-final-v3.webp` on Lessons, on the navy band, wide screens only.

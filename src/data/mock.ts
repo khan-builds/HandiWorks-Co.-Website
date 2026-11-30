@@ -54,11 +54,6 @@ export const studentPersona = {
     { title: 'Lesson 1 · Hardware', due: 'in 6 days', path: '/lessons/beginner/01-finger-module/hardware/' },
     { title: 'Lesson 1 · Software', due: 'in 11 days', path: '/lessons/beginner/01-finger-module/software/' },
   ],
-  bookmarks: [
-    { title: 'Lesson 1 · CAD', path: '/lessons/beginner/01-finger-module/cad/' },
-    { title: 'Lesson 1 · Hardware', path: '/lessons/beginner/01-finger-module/hardware/' },
-    { title: 'Lesson 2 · Gears and managing multiple motors', path: '/lessons/beginner/02-gears-and-motors/' },
-  ],
 };
 
 export const STATUS_LABEL: Record<Status, string> = { done: 'Done', 'in-progress': 'In progress', 'not-started': 'Not started' };

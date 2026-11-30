@@ -64,9 +64,10 @@ function drawing(root: HTMLElement) {
   const parts = [1, 2, 3, 4, 5].map((n) => root.querySelector<SVGElement>(`[data-part="${n}"]`)!);
   const ticks = [1, 2, 3, 4, 5].map((n) => root.querySelector<SVGElement>(`[data-tick="${n}"]`)!);
   const crank = root.querySelector<SVGLineElement>('[data-crank]')!, rocker = root.querySelector<SVGLineElement>('[data-rocker]')!;
-  const rod = root.querySelector<SVGPolylineElement>('[data-rod]')!, path = root.querySelector<SVGPolylineElement>('[data-trace]')!;
+  // The rod is drawn twice, a navy bar and a white core over it: both move.
+  const rods = [...root.querySelectorAll<SVGPolylineElement>('[data-rod]')], path = root.querySelector<SVGPolylineElement>('[data-trace]')!;
   const pinB = root.querySelector<SVGCircleElement>('[data-pin-b]')!, pinC = root.querySelector<SVGCircleElement>('[data-pin-c]')!, tip = root.querySelector<SVGCircleElement>('[data-tip]')!;
-  if (parts.includes(null!) || !crank || !rocker || !rod || !path || !pinB || !pinC || !tip) return;
+  if (parts.includes(null!) || !crank || !rocker || !rods.length || !path || !pinB || !pinC || !tip) return;
 
   // Left: the five steps, ticked off as each part drops into place. Then again, the same.
   document.documentElement.classList.add('duo-live');
@@ -85,7 +86,8 @@ function drawing(root: HTMLElement) {
     const at = pose(turn, shape), fix = (v: number) => v.toFixed(1);
     crank.setAttribute('x2', fix(at.b[0])); crank.setAttribute('y2', fix(at.b[1]));
     rocker.setAttribute('x2', fix(at.c[0])); rocker.setAttribute('y2', fix(at.c[1]));
-    rod.setAttribute('points', [at.b, at.c, at.tip].map((q) => q.map(fix).join(',')).join(' '));
+    const bent = [at.b, at.c, at.tip].map((q) => q.map(fix).join(',')).join(' ');
+    for (const rod of rods) rod.setAttribute('points', bent);
     pinB.setAttribute('cx', fix(at.b[0])); pinB.setAttribute('cy', fix(at.b[1]));
     pinC.setAttribute('cx', fix(at.c[0])); pinC.setAttribute('cy', fix(at.c[1]));
     tip.setAttribute('cx', fix(at.tip[0])); tip.setAttribute('cy', fix(at.tip[1]));

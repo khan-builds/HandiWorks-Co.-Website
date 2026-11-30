@@ -24,10 +24,11 @@ export function splitLessonId(id: string): { track: TrackKey; slug: string } {
   return { track, slug };
 }
 
-/** What a lesson's label says. A lesson the team has not signed off is a demo, in Lingbo's
-    words of 2026-11-24: "demo subject to change". Set `reviewed: true` in its frontmatter and
+/** What a lesson's label says. A lesson the team has not signed off is a draft: one word,
+    chosen by Lingbo on 2026-11-29 in place of "Demo · subject to change" (2026-11-24), so
+    "Demo" is left for the Classroom demo alone. Set `reviewed: true` in its frontmatter and
     it becomes "Live". */
-export const DEMO_LABEL = 'Demo · subject to change';
+export const DEMO_LABEL = 'Draft';
 
 /** A coming-soon lesson gets a page of its own once it has more to say than a line: its
     concepts. Until then it is one row under "Coming next" and nothing links to it. */
