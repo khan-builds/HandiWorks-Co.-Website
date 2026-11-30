@@ -2,13 +2,17 @@
 /** The one nav of the site: a navy band. The homepage (index.html) carries a hand-built copy of
     this markup and its styles, so change both together. */
 import { p } from '../lib/url';
+import { LESSONS_HOME } from '../lib/lessons';
 import Logo from './Logo.astro';
 
 const links = [
   { key: 'problem', href: p('/problem/'), label: 'The Problem' },
   { key: 'kit', href: p('/kit/'), label: 'The Kit' },
-  { key: 'lessons', href: p('/lessons/beginner/'), label: 'Lessons' },
-  { key: 'roadmap', href: p('/roadmap/'), label: 'Roadmap' },
+  /* Four links since 2026-11-29. The Simulator and For teachers are pages of the Lessons
+     section (/lessons/simulator/, /lessons/teachers/): the Lessons page lists both under
+     its title, and "Lessons" stays lit on them. "Lessons" is a plain link, with no menu
+     that opens on hover and no second job for the label. */
+  { key: 'lessons', href: p(LESSONS_HOME), label: 'Lessons' },
   { key: 'team', href: p('/team/'), label: 'Team' },
 ];
 const path = Astro.url.pathname;
@@ -27,14 +31,14 @@ const isActive = (key: string) => path.includes(`/${key}/`);
           <a href={l.href} class:list={['nav-link', { active: isActive(l.key) }]} aria-current={isActive(l.key) ? 'page' : undefined}>{l.label}</a>
         ))}
         <a id="nav-switch" href={p('/signin/')} class="nav-link" hidden>Switch role</a>
-        <a id="nav-auth" href={p('/signin/')} class="btn btn-on-navy nav-cta">Sign in</a>
+        <a id="nav-auth" href={p('/signin/')} class="btn btn-on-navy nav-cta">Classroom demo</a>
       </nav>
     </div>
   </div>
 </header>
 
 <script is:inline>
-  // Runs before the first paint, so the button never flashes "Sign in" for someone in the demo.
+  // Runs before the first paint, so the button never flashes "Classroom demo" for someone already in it.
   (() => {
     const header = document.querySelector('[data-nav]');
     const base = (header.dataset.base || '/').replace(/\/+$/, '');

@@ -46,10 +46,11 @@ const DEMO_PATH = [
   '/lessons/beginner/01-finger-module/cad/',
   '/lessons/beginner/01-finger-module/hardware/',
   '/lessons/beginner/01-finger-module/software/',
+  '/lessons/simulator/',
+  '/lessons/teachers/',
   '/signin/',
   '/dashboard/teacher/',
   '/dashboard/student/',
-  '/roadmap/',
   '/team/',
 ];
 
