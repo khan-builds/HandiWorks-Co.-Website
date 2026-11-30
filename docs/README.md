@@ -133,8 +133,8 @@ teachers, Team, Lessons, sign-in, the teacher dashboard and the style guide,
 each, and their write-up.** Lingbo asked two sessions for one change each that afternoon,
 in the same working folder, and then told both "push to branch". One session made all
 three. The two changes are separate commits so that either can be undone alone. The names
-are Claude's. GitHub's `LZ-C5.2` ends at the third, `main` has none of them, and so the
-live site has none of them.
+are Claude's. GitHub's `LZ-C5.2` ended at the third until the twenty-eighth commit that
+evening, `main` has none of them, and so the live site has none of them.
 
 **The twenty-fifth commit (`a3ecbb3`) is the Simulator and For teachers inside Lessons**:
 "Move the Simulator and For teachers into Lessons and make the Lessons page a contents
@@ -159,10 +159,21 @@ than only taking up half of the screen"). It is the first entry under
 nothing else: the scroll story's styles, the first caption's markup, and the hand script's
 sizing. `git revert 8a8361f` takes the hand back to where it was and leaves Lessons alone.
 
-**The twenty-seventh commit changes this file and the root `README.md` only**: the
-write-up of both changes, which the two sessions wrote into the same two files. The site
-was built before it: 19 pages, and its 46 files are the same, file for file, as the ones in
-the offline copy named below.
+**The twenty-seventh commit (`01f616a`) changes this file and the root `README.md` only**:
+the write-up of both changes, which the two sessions wrote into the same two files. The
+site was built before it: 19 pages, and its 46 files were the same, file for file, as the
+ones in the offline copy of 17:08 that day.
+
+**The twenty-eighth commit, made and pushed that evening, is a third change of
+2026-11-29**: "Put the homepage's words back on the left and draw the hand as large as fits
+beside them". Lingbo found the words too small and oddly placed under the hand in the
+twenty-sixth commit, chose to have them back on the left as before, with the hand as large
+as fits beside them, and then said "push". The name is Claude's. It is the first entry
+under [Design changes](#design-changes). It changes `index.html` (the scroll story's
+styles and the hand script; against the twenty-fifth commit it is 93 lines added and 29
+removed), this file and the root `README.md`. GitHub's `LZ-C5.2` ends at it, and it is not
+in `main`. The site was built before it: 19 pages, every link between them followed, and
+its 46 files are the same, file for file, as the ones in the offline copy named below.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -251,8 +262,9 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide, taken on 2026-11-29 between 16:53 and 16:56 with both changes of that day in: the Simulator and For teachers inside Lessons (the two are `lessons_simulator-*` and `lessons_teachers-*`; the pictures under their old names were deleted) and the homepage's hand in the middle of the stage (the 23 `home-*` pictures, taken last at 17:07 from the final build). The style guide's four pictures in the folder are from 2026-11-25. 60 images. |
-| `hand-stage/` | The homepage story before and after the hand was given the whole stage on 2026-11-29. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide, taken on 2026-11-29 between 16:53 and 16:56 with both changes of that day in: the Simulator and For teachers inside Lessons (the two are `lessons_simulator-*` and `lessons_teachers-*`; the pictures under their old names were deleted) and the homepage (the 23 `home-*` pictures, taken last at 17:56, with the words back on the left and the hand as large as fits beside them). The style guide's four pictures in the folder are from 2026-11-25. 60 images. |
+| `hand-beside/` | The homepage story as it stands since the evening of 2026-11-29, the words on the left and the hand as large as fits beside them, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
+| `hand-stage/` | The caption version of 2026-11-29 that `hand-beside/` replaced: the homepage story before and after the hand was given the whole stage. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
 | `rehearsal-before-2026-11-25/` | The same pages as they stood at commit `a420005`, before the overhaul, to set beside the new ones. 65 images. |
 | `model-stills/` | What `scripts/model-stills.mjs` writes: the hand and the finger on a clear background, before they are cropped into `public/images/`. |
 | `problem-v2/` | The rebuilt Problem page and The Kit at both widths; `motion-drawing-1` to `-3` and `motion-table-1` and `-2`, frames of the page moving; `window-1440.png` and `window-390.png`, "How we compare" open; `crop-kit-cost.png`, The Kit's cost table. `problem-robotics/`, the morning's pictures, was deleted. |
@@ -266,8 +278,19 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-stage.zip`**
-(18 MB), built on 2026-11-29 at 17:08 from the working folder: the twenty-fourth commit plus
+**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-hand-beside.zip`**
+(18 MB), built on 2026-11-29 at 17:57 from the working folder: the twenty-seventh commit
+plus the third change of that day. It holds the same site as the twenty-eighth commit,
+which was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still
+says that change is not committed. It is the copy described in the
+next paragraph with the homepage's words back on the left and the hand as large as fits
+beside them. Its 46 site files are `dist/` as built, compared file by file after
+unzipping, and VEX's manual in it is the same file, carried over. Line 2 of its
+`HOW-TO-OPEN.txt` says what it holds; the rest of that file is the earlier copy's.
+`screenshots/rehearsal/` is the same build.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-stage.zip`
+(18 MB), the caption version, built on 2026-11-29 at 17:08 from the working folder: the twenty-fourth commit plus
 both changes of that day. It holds the same site as the twenty-sixth and twenty-seventh
 commits, which were made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still says the two
 changes are not committed. It is the copy described in the next
@@ -617,7 +640,89 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-29, evening: the homepage's words back on the left, the hand as large as fits beside them
+
+Lingbo, on seeing the change in the entry below: "the formatting for the text is too small
+now and its placed oddly". Asked where the words should go, with four drawings to choose
+from (above the hand, under it, on the left as before, or where they were but larger),
+Lingbo chose **"On the left, as before"**: the words in their column on the left at their
+earlier sizes, and the hand beside them as large as fits.
+
+**What changed.** The words, the four dashes, "Skip animation" and "Scroll to explore" are
+exactly what they were before the entry below: title 68 px, tagline 30, text 20, the three
+scene headings 68, in the left column. The caption along the foot of the stage, the rule on
+the bottom edge and the link in the top corner are gone. What is kept from that change is
+its aim: on a laptop the hand is drawn as large as the room to the right of the words
+allows, and stands in the middle of that room, where before today it stood at a fixed spot
+and a fixed size.
+
+**How large the hand is drawn**, in a 1440 x 900 window, the box round what is drawn:
+
+| Step | Scene | Before today | Now |
+|---|---|---|---|
+| 0 | First screen, the closed hand | 547 x 360 | 776 x 512 |
+| 1500 | The open hand, held out | 735 x 561 | 779 x 595 |
+| 2300 | The four modules coming out | 536 x 552 | 759 x 780 |
+| 3450 | The fingers as lines of parts | 300 x 531 | 436 x 773 |
+| 4100 | The one line that is left | 100 x 645 (cut off at the foot) | 108 x 727 (whole) |
+| 6650 | The one finger, curled | 510 x 625 | 545 x 669 |
+| 9600 | The one finger, straight | 696 x 565 | 749 x 607 |
+| 10700 | The fingers held above the palm | 385 x 720 | 416 x 778 |
+| 11200 | The whole hand before it comes apart | 385 x 463 | 545 x 655 |
+| 12000 | The hand in parts | 584 x 695 | 651 x 774 |
+| 12990 | The mark | 487 x 627 | 487 x 627 |
+
+The first screen's hand is 1.42 times as wide and as tall as it was this morning. Every
+step filmed is larger than it was except two: the mark, which is the same, and step 10200,
+a moment on the way back to the whole hand, which is 6% smaller. The one finger is 7%
+larger, not more: it lies at its old angle again, because the room beside the words is
+about square and the finger at that angle already fills it.
+
+**How it is built.** The homepage was taken back to what it was before the entry below
+(commit `a3ecbb3`), and one thing was added to that: the hand script measures how far
+across the stage the words reach, takes the stage to their right as the hand's room, and
+for each scene draws the hand at the largest size that keeps a measured box inside that
+room. The boxes are the table `STAGE_BOX`. "The hand's size and place", under "The hand on
+the homepage", says how it works and how to change it. Against `a3ecbb3`, `index.html`
+differs by 93 lines added and 29 removed, all in the scroll story's styles and the hand
+script; no markup changed.
+
+**Checked.** No script error at 1440 x 900, 1512 x 860, 1366 x 768, 1280 x 720,
+1920 x 1080, 1024 x 768 and 900 x 760. At 1440 x 900, filmed at 85 steps, the hand is
+never closer than 52 px to the words, 24 px to the window's right edge, 23 px to the nav
+or 27 px to the foot of the stage; at the other six sizes, filmed at 26 steps, never closer
+than 48, 26, 18 and 21 px. On a phone (390 x 844) and a tablet (768 x 1024), 12 frames are
+pixel for pixel what `a3ecbb3` shows, and so is the reduced-motion page at 1440, 1024 and
+390 px wide. The hand's data in `index.html` is byte for byte what it was.
+
+Pictures are in `screenshots/hand-beside/`: `first-screen-1440-before.png` (this morning)
+and `first-screen-1440.png`; `story-1440-before.png` and `story-1440.png`, 21 steps each;
+and the story at 1024 x 768, 1280 x 720 and 1920 x 1080. `screenshots/hand-stage/` holds
+the caption version that this replaced.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The words are restored exactly, dashes included | "As before" was the choice. The dashes that filled bit by bit, part of the caption version, went with it: on four short dashes the first one's sliver of fill looked like a fault | Keeping the filling dashes |
+| The hand is put in the middle of its room and sized scene by scene | It is what makes "as large as fits" true at every window size: the room's shape changes with the window, so a fixed size per scene would overflow on one laptop or waste room on another | The old fixed spot with one larger size |
+| 48 px between the words and the hand, 28 px to the window's edge, 18 to the nav, 22 to the foot | Close enough to use the room, far enough that the palm never crowds the title | Wider margins and a smaller hand |
+| The whole hand, just before it comes apart, is drawn about a sixth smaller than would fit | At full size the view came in by half within 200 steps as the last fingers dropped | Filling the room there too |
+| The one finger lies at its old angle | Laid flatter, as in the caption version, it is limited by the room's width and comes out smaller | The flatter lay |
+
+**Not done.** Like every change to the story it has been seen only as frames from headless
+Chrome; it needs one look in Chrome on the laptop that will show it. The view now moves
+between scenes in ways it did not: as the hand opens on the first screen, for one, it used
+to come a quarter closer and now draws back about 6%, because the first screen's hand
+starts as large as the room allows. If any of those reads as restless in motion, the row
+to change is named in "The hand's size and place".
+
 ### 2026-11-29: the homepage hand in the middle of the whole screen, the words as its caption
+
+**Replaced the same evening by the entry above**: Lingbo found the words too small and
+oddly placed under the hand, and chose to have them back on the left. What follows is kept
+as the record of what was tried and measured; the caption, the rule on the bottom edge,
+`STAGE_KEYS` and `STAGE_LAY` it describes are no longer in the page.
 
 Lingbo: "the animation for the home page should be larger and a more central focus rather
 than only taking up half of the screen". Nothing more was said and no question was asked
@@ -2514,42 +2619,49 @@ every colour inside what a screen can show.
 **The hand's size and place.** There are two stages, chosen by the stylesheet.
 
 *Stacked* (a phone, anything narrower than 896 px, and the page with reduced motion): the
-canvas is the upper part of the stage and the words stand under it. The hand is sized by
-the canvas's shorter side and nothing below applies.
+canvas is the upper part of the stage and the words stand under it. `--hand-over` is 0.
+The hand is sized by the canvas's shorter side, stands in its middle, and nothing below
+applies.
 
-*The whole stage* (a laptop, since 2026-11-29): the canvas fills the stage, the words lie
-across its foot, and the stylesheet sets `--hand-over: 1` on `.home-visual` to say so. The
-script then works in "the room", the stage above the words:
+*Beside the words* (a laptop): the words stand in a column on the left, the canvas fills
+the whole stage behind them, and the stylesheet sets `--hand-over: 1` on `.home-visual`.
+Since the evening of 2026-11-29 the script then gives the hand the room to the right of
+the words:
 
-- `measureCaptions()` measures how much of the stage's foot the words take: the first
-  screen's (165 px at 1440 x 900) and the tallest of the other three captions' (73 px). It
-  measures again when the window changes or the font arrives. The room grows from the one
-  to the other over the first `ROOM_GROWS` (450) steps of the second caption, and the
-  script sets `--hand-clear` on the stage, which places the shadow, the mark and "Scroll to
-  explore".
-- The hand's base size is `HAND_SIZE` (1.24) of the room's height, or of `HAND_WIDE` (0.57)
-  of the stage's width where that is less, on a stage squarer than about 3:2. `span()`
-  works that out, with a floor of 60 px for a window so low the words leave no room.
-- `STAGE_KEYS` frames the story for the room. Each row is a step and three numbers: how many
-  times larger to draw the hand than the view's own zoom does, how far down the room to set
-  the picture, and how far to the right, the last two as shares of the room's height.
-  `ride()` draws a smooth line through the rows that never overshoots one. `STAGE_BURST` is
-  the same three numbers for the hand in parts, which plays on its own clock.
-- `STAGE_LAY` (0.4 radians) lays the one module flatter across the stage. `STAGE_MARK`
-  (0.82) is the closing mark's height as a share of the room.
+- `measureWords()` measures how far across the stage the words reach (568 px in a 1440 px
+  window). It measures again when the window changes size or the font arrives.
+- `STAGE_EDGE` is how far the hand keeps from the words (48 px), the window's right edge
+  (28), the nav (18) and the foot of the stage (22). What is left is the room.
+- `STAGE_BOX` has one row for each of 33 steps of the story: the box round what is drawn at
+  that step, as how far it reaches left, right, up and down from the view's own middle, in
+  shares of the size the view's zoom multiplies. `STAGE_BURST` is the same box for the hand
+  in parts, which plays on its own clock.
+- `frameStage()` works out, for the room as it is now, the largest size at which each row's
+  box fits and where the picture's middle must go to put the box in the room's middle.
+  `ride()` draws a smooth line through those between rows, level at a turn so that it never
+  overshoots a row. `frameStage()` also sets `--hand-middle` and `--hand-level`, which
+  place the shadow, the closing mark and the light behind the hand.
 
-The story's own dials and moves do not know about any of this, which is why a phone's
-story did not change when the laptop's was reframed.
+So the hand is not a fixed size: a scene that is tall is limited by the stage's height, one
+that is wide by the room's width, and a wider or squarer window changes which. The story's
+own dials and moves do not know about any of this, and a phone's story is untouched.
 
-**To reframe a scene on the whole stage**, change its rows in `STAGE_KEYS` and look. The
-rows were set from measurements, not by eye: the story was filmed at 85 steps in headless
-Chrome with every row set to `[step, 1, 0, 0]`, the box round the drawn hand was read back
-from the canvas at each step, and the size and the two shifts that centre that box in the
-room with about 20 px to spare were worked out from it. A row's size must stay under what
-fits at every step between it and its neighbours, not only at the row itself: the open hand
-at steps 750 to 900 and the single line of parts at 3850 to 4150 are the tight places. If
-the words under the hand get taller (a larger heading, a longer sentence), the room gets
-shorter and every scene shrinks with it, so nothing needs changing for that.
+**To reframe a scene beside the words**, change its rows in `STAGE_BOX` and look. A larger
+box draws the scene smaller. Two rows with the same box hold the size between them: that is
+how the open hand (1050 to 1700), the one finger (5300 to 9700) and the others stay still
+while their parts move. The whole hand before it comes apart (11050 to 11300) has a box
+about a sixth larger than it needs, on purpose, so the view does not rush in.
+
+The boxes were measured, not guessed. The story was filmed in headless Chrome at 181 steps
+with `STAGE_BOX` set to one square box, `[[0,-.5,.5,-.5,.5]]`, which draws every step at
+one size about the room's middle; the box round the drawn hand was read back from the
+canvas at each step; and each row was given the box round every frame it has to hold,
+widened until the hand stayed inside its room at every frame filmed, at seven window
+sizes. The filming and fitting scripts were scratch files and are not in the repo: what
+they did is this paragraph. After a change to the CAD's motion (`scripts/hand_motion.py`)
+or to the story's moves, the boxes are stale wherever the parts now reach further, and the
+sign is a part running under the words or off the stage. If the words get wider, the room
+gets narrower and every wide scene shrinks with it, so nothing needs changing for that.
 
 **The parts go on down the page, in its margins.** Below the story, a few of the same parts
 lie beside the rest of the homepage in pale sky. `litterPage()` draws each part once into a
@@ -2569,10 +2681,7 @@ the story's own parts: the story ends on the mark.
 **Below the story** the page has three sections since 2026-11-25: "The kit" (`id="kit"`,
 where "Skip animation" lands), "Try it now", and the closing lime block. The four dashes
 and "Skip animation" fade out between 95.5% and 98% of the story's scroll, so they no
-longer slide under the nav. Since 2026-11-29 each dash fills from the left as the scroll
-goes through its caption's part of the story (`--fill`), and on a laptop the four are one
-rule along the foot of the stage, each as long as its part, with "Skip animation" in the
-stage's top right corner.
+longer slide under the nav.
 
 The coming apart, the fingers loosened into lines and hopped into one, the gathering into
 the mark and the litter are the things in the story that are **not motions of the CAD**. No
