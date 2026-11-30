@@ -266,20 +266,28 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
    one click from the top of the site without a third box. */
 .scene-link { align-self: center; padding-block: 0.5rem; font-size: var(--t-small); font-weight: 600; color: var(--color-navy); text-decoration: underline; text-underline-offset: 0.25em; }
 .scene-link:hover { text-decoration-thickness: 2px; }
-/* The four dashes and "Skip animation". They are there for the whole story and leave with it:
-   the hand script fades them out over the story's last steps, so they are gone before the
-   stage scrolls away under the nav. */
-.story-bar { display: flex; align-items: center; gap: 1.25rem; margin-top: 2rem; }
-.story-steps { display: flex; gap: 6px; }
-/* "Skip animation": small and quiet beside the dashes. It goes straight to "The kit", the first
-   section after the story (the script at the foot of main does the jump). */
-.story-skip { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; padding: 0.25rem 0.625rem; border: 1px solid color-mix(in oklab, var(--color-navy) 38%, white); background: var(--color-white); color: var(--color-navy); font-size: var(--t-small); font-weight: 600; line-height: 1.2; white-space: nowrap; transition: background-color 160ms, border-color 160ms; }
-.story-skip::after { content: ""; position: absolute; inset: -0.375rem; }   /* a finger-sized target round a small label */
-.story-skip:hover { border-color: var(--color-navy); background: var(--navy-tint); }
-.story-skip svg { width: 0.875rem; height: 0.875rem; flex: none; }
-.story-steps i { width: 2rem; height: 5px; background: color-mix(in oklab, var(--color-navy) 16%, white); transition: background-color 320ms var(--ease-out-expo); }
-.story-steps i.on { background: var(--color-navy); }
-.story-hint { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.875rem; color: var(--color-rule); font-size: var(--t-small); font-weight: 400; transition: opacity 200ms linear; }
+/* Where the story is, and the way out of it, just under the words. The progress is one finger
+   of the hand drawn small from its side: the housing and the three segments, one part for
+   each caption. A part takes its colour on the hand when its caption begins (the hand script
+   gives each part that colour, --step, from the hand's own table). The arrow beside it skips
+   the animation. The captions are not all one height, so the hand script lifts the row by
+   --bar-lift to keep it under whichever caption is showing. The row is there for the whole
+   story and leaves with it: the script fades it out over the story's last steps, so it is
+   gone before the stage scrolls away under the nav. */
+.story-bar { display: flex; align-items: center; gap: 0.375rem; margin-top: 1.25rem; translate: 0 var(--bar-lift, 0px); }
+.story-steps { flex: none; width: 9.5rem; height: auto; overflow: visible; }
+.story-steps .step { fill: color-mix(in oklab, var(--color-navy) 15%, white); transition: fill 320ms var(--ease-out-expo); }
+.story-steps .step.on { fill: var(--step, var(--color-navy)); }
+.story-steps .pin { fill: var(--color-white); }
+/* "Skip animation" is an arrow and nothing else: no words and no box, quiet until the pointer
+   or the keyboard reaches it. Its name is in the markup, for a screen reader and as a tooltip.
+   It goes straight to "The kit", the first section after the story (the script at the foot of
+   main does the jump). */
+.story-skip { position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; color: color-mix(in oklab, var(--color-navy) 60%, white); transition: color 160ms; }
+.story-skip::after { content: ""; position: absolute; inset: -0.375rem; }   /* a finger-sized target round a small arrow */
+.story-skip:hover, .story-skip:focus-visible { color: var(--color-navy); }
+.story-skip svg { width: 1.125rem; height: 1.125rem; }
+.story-hint { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.375rem; color: var(--color-rule); font-size: var(--t-small); font-weight: 400; transition: opacity 200ms linear; translate: 0 var(--bar-lift, 0px); }
 .story-hint svg { width: 0.875rem; height: 0.875rem; flex: none; }
 
 /* Beside the hand on a laptop, the words are a compact column: 22rem wide, whatever the window,
@@ -294,7 +302,6 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   .scene-tagline { margin-top: 0.75rem; font-size: 1.625rem; }
   .scene-body { margin-top: 0.875rem; font-size: 1.125rem; }
   .scene-actions { margin-top: 1.25rem; }
-  .story-bar { margin-top: 1.75rem; }
 }
 
 @media (max-width: 55.99rem) {
@@ -308,9 +315,8 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   .scene-body { margin-top: 0.5rem; font-size: var(--t-small); line-height: 1.45; }
   .scene-actions { gap: 0.5rem; margin-top: 0.75rem; }
   .scene-actions .btn { min-height: 2.5rem; padding-inline: 1rem; }
-  .story-bar { margin-top: 1rem; }
-  .story-skip { margin-left: auto; }
-  .story-hint { margin-top: 0.5rem; }
+  .story-bar { margin-top: 0.75rem; }
+  .story-hint { margin-top: 0.125rem; }
 }
 
 /* ---------- page sections ---------- */
@@ -471,10 +477,17 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
                 <p class="scene-body">Change a link, predict how the grip will move, then test it. Your next design starts with what you learn.</p>
               </article>
             </div>
-            <!-- The four dashes say where the story is; the link beside them leaves it, for "The kit". -->
+            <!-- Where the story is: one finger, its housing and three segments, a part for each caption.
+                 The arrow beside it leaves the story for "The kit". -->
             <div class="story-bar">
-              <div class="story-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <a class="story-skip" href="#kit" data-skip>Skip animation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+              <svg class="story-steps" viewBox="0 0 128 16" aria-hidden="true" focusable="false">
+                <rect class="step" x="0" y="2" width="50" height="12" rx="2" />
+                <rect class="step" x="46" y="4.25" width="32" height="7.5" rx="3.75" />
+                <rect class="step" x="72" y="4.25" width="30" height="7.5" rx="3.75" />
+                <path class="step" d="M99.75 4.25H113c4.6 0 8.6.9 11.6 2.1a1.78 1.78 0 0 1 0 3.3c-3 1.2-7 2.1-11.6 2.1H99.75a3.75 3.75 0 0 1 0-7.5Z" />
+                <circle class="pin" cx="49.75" cy="8" r="1.5" /><circle class="pin" cx="75.5" cy="8" r="1.5" /><circle class="pin" cx="100.25" cy="8" r="1.5" />
+              </svg>
+              <a class="story-skip" href="#kit" data-skip aria-label="Skip animation" title="Skip animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
             </div>
             <p class="story-hint" aria-hidden="true">Scroll to explore <svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></p>
           </div>
@@ -1177,7 +1190,7 @@ for(let i=0;i<12;i++){
 }
 hero.prepend(scenery);
 const scenes=[...hero.querySelectorAll('.story-scene')];
-const steps=[...hero.querySelectorAll('.story-steps i')], hint=hero.querySelector('.story-hint'), bar=hero.querySelector('.story-bar');
+const steps=[...hero.querySelectorAll('.story-steps .step')], hint=hero.querySelector('.story-hint'), bar=hero.querySelector('.story-bar');
 // The dashes and "Skip animation" leave before the story does. They fade between these two
 // shares of the scroll through the story, so they are gone while the stage still stands under
 // the nav and never slide up under it. They go by the scroll itself, not by the story's soft
@@ -1229,6 +1242,12 @@ const LINK_OF=HAND_INFO.bodies.map(name=>CHAIN.indexOf(name.split(':')[1]));
 // The pale grey a part takes while it waits for the trace. When the trace reaches a link of the
 // chain it gives the link its own colour back, in CHAIN's order.
 const WASH=[.9,.92,.95], LIT=CHAIN.map(kind=>SCHEME[kind]);
+// The small finger under the words, which shows where the story is, takes the same colours:
+// its housing the palm's navy, and its three segments the hand's three.
+['palm','P','S','T'].forEach((kind,i)=>steps[i]&&steps[i].style.setProperty('--step','rgb('+SCHEME[kind].map(share=>Math.round(share*255)).join(' ')+')'));
+// How tall each caption stands, in px, for placing that finger. Measured again whenever the
+// window changes size or the font arrives.
+let TALL=null;
 // The story follows the scroll with a short soft lag, so the steps of a mouse wheel do not show
 // as jumps in the hand. `shown` is where the story is, 0 to 1; it settles on the scroll position
 // in about half a second.
@@ -1330,6 +1349,17 @@ function render(now=performance.now()){
  });
  const current=starts.filter(start=>p>=start).length-1;
  steps.forEach((step,i)=>step.classList.toggle('on',i<=current));
+ // The finger and the arrow sit just under whichever caption is showing. They are laid out
+ // under the tallest, the first screen's, and lifted by what a shorter one leaves. They move
+ // while no words are in their way: up to a shorter caption as it fades in, after the taller
+ // one has gone, and down for a taller one while the shorter one before it fades out. A
+ // caption sinks 24 px as it fades and rises as it comes; they sink and rise with it.
+ if(!reduced.matches){
+   if(!TALL)TALL=scenes.map(scene=>scene.offsetHeight);
+   const showing=TALL.reduce((tall,next,i)=>i?tall+(next-TALL[i-1])*smooth((p-starts[i])/.03+(next>TALL[i-1]?1:0)):next,0);
+   const seen=Math.max(...scenes.map(scene=>+scene.style.opacity));
+   hero.style.setProperty('--bar-lift',(showing-Math.max(...TALL)+(1-seen)*24).toFixed(1)+'px');
+ }
  if(hint)hint.style.opacity=clamp(1-p/.02);
  if(bar){
    const there=clamp((BAR_LEAVES[1]-target)/(BAR_LEAVES[1]-BAR_LEAVES[0]));
@@ -1458,8 +1488,8 @@ let frame=0;
 function schedule(){if(!frame)frame=requestAnimationFrame(now=>{frame=0;render(now);driftLitter()});}
 prepareStory();render();
 let relay=0;   // the litter is laid again once the window has stopped changing size
-window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{clearTimeout(relay);relay=setTimeout(placeLitter,180);CLEAR=null;schedule();});
-if(document.fonts)document.fonts.ready.then(()=>{CLEAR=null;schedule();});reduced.addEventListener('change',schedule);
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{clearTimeout(relay);relay=setTimeout(placeLitter,180);CLEAR=TALL=null;schedule();});
+if(document.fonts)document.fonts.ready.then(()=>{CLEAR=TALL=null;schedule();});reduced.addEventListener('change',schedule);
 
 // One finger module on its own, beside "The kit": the same parts and the same tables as the hand
 // above. It runs its carriage to the end of the lead screw and back, and the links follow.

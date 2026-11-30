@@ -209,7 +209,18 @@ and `public/downloads/helpinghand_bench.ino`, and changes
 `src/pages/dashboard/student.astro`, `scripts/screenshots.mjs`, this file and the root
 `README.md`. It is the entry "2026-11-29, later that night" under
 [Design changes](#design-changes). Built with it, the site is 18 pages and 41 files; that
-build is `dist/`, the offline copy named below and `screenshots/rehearsal/`.
+build was `dist/`, the offline copy before the one named below, and
+`screenshots/rehearsal/` until the homepage's pictures were taken again.
+
+**The thirty-third commit, made and pushed last that night, is a seventh change of
+2026-11-29**: "Draw the story's progress as a small finger under the words, and make Skip
+animation a bare arrow". Lingbo asked for "Skip animation" as a bare arrow and for the
+progress dashes to be finger-themed and closer to the text, and then said "push". The
+name is Claude's. It is the first entry under [Design changes](#design-changes). It
+changes `index.html` (the rules, markup and script lines of the row under the story's
+words: 54 lines added, 24 removed) and this file. GitHub's `LZ-C5.2` ends at it, and it is
+not in `main`. `dist/`, the offline copy named below and the 23 `home-*` pictures in
+`screenshots/rehearsal/` were built from the same `index.html` before the commit.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -298,8 +309,9 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. |
-| `compact-words/` | The homepage story as it stands since the night of 2026-11-29 (the thirtieth commit), against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). |
+| `progress-finger/` | The row under the homepage story's words since the last change of 2026-11-29. `words-column-before-and-now.png`: the words' column on the first screen and at "Build one finger", before above and now below. `progress-finger-enlarged.png`: the finger with all four parts lit, four times its size. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. |
+| `compact-words/` | The homepage story as it stood on the night of 2026-11-29 (the thirtieth commit), before the row under the words changed, against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
 | `hand-beside/` | The homepage story as it stood from the late evening of 2026-11-29 until that night (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
 | `hand-stage/` | The caption version of 2026-11-29 that `hand-beside/` replaced: the homepage story before and after the hand was given the whole stage. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
 | `rehearsal-before-2026-11-25/` | The same pages as they stood at commit `a420005`, before the overhaul, to set beside the new ones. 65 images. |
@@ -315,7 +327,17 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-arduino-page-removed.zip`**
+**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-progress-finger.zip`**
+(18 MB), built on 2026-11-29 at 20:23 from the working folder: the thirty-second commit
+plus the seventh change of that day. It holds the same site as the thirty-third commit,
+which was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still
+says that change is not committed. It is the copy described in
+the next paragraph with the homepage's row under the words changed: the progress a small
+finger, "Skip animation" an arrow. Its 41 site files are `dist/` as built, compared file by
+file after unzipping. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that
+file, `serve.py` and VEX's manual are the earlier copy's.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-arduino-page-removed.zip`
 (18 MB), built on 2026-11-29 at 20:08 from the working folder: the thirty-first commit plus
 the removal of "Test your code". It holds the same site as the thirty-second commit, which
 was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still says the
@@ -693,6 +715,67 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29, last that night: the story's progress as a small finger under the words, and "Skip animation" as a bare arrow
+
+Lingbo: "for the skip animation button maek it more discrete and lowkey by makign it just
+an arrow with no skip annimation text and no outline just an arrow; make the lines demoing
+the progress more itneresting by making it finger themeed and overall closer to the text
+so its more structured and not weirdly formatted". No question was asked back: the three
+things asked for are plain, and how each was drawn is in "Decided here" below.
+
+**What was odd, measured** (1440 x 900 window). The dashes and the link were laid out under
+the tallest caption, the first screen's, which is 374 px tall. Since the words became a
+compact column the other three captions are 137 px tall, so through most of the story the
+dashes sat 263 px below the text they belong to, alone in the middle of the column.
+
+**What changed.**
+
+| What | Before | Now |
+|---|---|---|
+| "Skip animation" | An outlined box with the words and an arrow, 142 x 32 px | An arrow alone, 18 px: no words, no box, navy at 60% until the pointer or the keyboard is on it. Its name is still in the markup, for a screen reader and as a tooltip. The place to click is still 32 px square |
+| The progress | Four 32 px dashes, each turned navy when its caption began | One finger of the hand drawn small from its side, 152 x 19 px: the housing and the three segments, with a pin at each joint. A part for each caption, and each takes its own colour on the hand when its caption begins: navy, then the three blues out to the fingertip's sky |
+| Where the two sit | 28 px under the first screen's buttons, 263 px under the other three captions | 20 to 23 px under whichever caption is showing (12 to 15 px on a phone), the arrow beside the fingertip |
+| "Scroll to explore" | 14 px under the dashes | 6 px under the finger |
+
+**How it is built.** The row is still laid out under the tallest caption. The hand script
+measures how tall each caption stands (`TALL`) and sets `--bar-lift`, which lifts the row
+by what a shorter caption leaves under itself. It moves only while no words are in its
+way: up to a shorter caption while that one fades in, after the taller one has gone. A
+caption sinks 24 px as it fades and rises as it comes, and the row sinks and rises with
+it, so the gap holds through a change of caption. The finger is an inline drawing of four
+shapes and three pins; the script gives each shape its colour from the hand's own table
+(`SCHEME`: palm, P, S, T), so the small finger and the hand cannot drift apart. The words,
+the hand and the story's moves were not touched.
+
+**Checked.** No script error at 1440 x 900, 1280 x 720, 1024 x 768, 1920 x 1080, 900 x 760
+and on a phone (390 x 844). The row is 20 to 23 px under the caption at the laptop sizes
+and 12 to 15 px on the phone, at every caption. Through the three changes of caption,
+filmed at 25 steps at three sizes, visible words and the row never come closer than that.
+On a laptop the hand is drawn exactly where and as large as it was (three steps compared).
+On a phone it stands 5 px lower: the words' block under it is 10 px shorter. The
+reduced-motion page, which has no such row, is pixel for pixel what it was.
+
+Pictures are in `screenshots/progress-finger/`: `words-column-before-and-now.png` (the
+words' column on the first screen and at "Build one finger", before above and now below),
+`progress-finger-enlarged.png` (the finger with all four parts lit, four times its size),
+`first-screen-1440.png`, and `story-1440.png`, 21 steps of the story.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The row follows the caption | It is the one way to bring it "closer to the text" that moves only the row: the words stay where they were | The captions set on one line at the foot of the column, or the row put above the heading: both move the words |
+| The finger lies straight and its parts switch on | "More structured": a row whose shape does not change | A finger that curls as the story goes, which is livelier and changes the row's height |
+| The parts take the hand's colours | The small finger then reads as the one beside it, and the last part to light is the fingertip's sky | All four in navy |
+| The arrow is the plain down arrow it was, without its words | "Just an arrow" | A double arrow or an arrow to a line, which say "skip" more plainly and "just an arrow" less |
+| The arrow stands beside the fingertip, on a phone too (there it stood at the right edge) | Finger and arrow read as one small thing under the text | The arrow at the far end of the column |
+| The first screen's gap went from 28 px to 20 | "Closer to the text", and one gap for all four captions | Keeping 28 px |
+
+**Not done.** Seen as frames from headless Chrome only. What the arrow looks like under
+the pointer and with the keyboard on it (full navy, and the page's usual outline) is in
+the stylesheet and was not filmed. If the finger reads too small, its size is one number,
+the width of `.story-steps`.
 
 ### 2026-11-29, later that night: "Test your code" and its Arduino sketch taken off the site
 
@@ -2949,9 +3032,20 @@ it a little as the page scrolls. With less motion asked for they do not move. Th
 the story's own parts: the story ends on the mark.
 
 **Below the story** the page has three sections since 2026-11-25: "The kit" (`id="kit"`,
-where "Skip animation" lands), "Try it now", and the closing lime block. The four dashes
-and "Skip animation" fade out between 95.5% and 98% of the story's scroll, so they no
-longer slide under the nav.
+where "Skip animation" lands), "Try it now", and the closing lime block. The row under the
+story's words, the progress and "Skip animation", fades out between 95.5% and 98% of the
+story's scroll, so it no longer slides under the nav.
+
+**The row under the story's words.** Since the last change of 2026-11-29 the progress is a
+small finger (`.story-steps`, an inline drawing: four `.step` shapes and three `.pin`s) and
+"Skip animation" is an arrow with no words (`.story-skip`; its name is in `aria-label` and
+`title`). A `.step` is pale until the script gives it the class `on`, when its caption
+begins, and its colour comes from `SCHEME` (palm, P, S, T), set once at load. The row is
+laid out under the tallest caption and lifted by `--bar-lift`, which `render()` works out
+from the captions' heights (`TALL`, measured again when the window or the font changes) so
+that the row sits just under whichever caption is showing. To make the finger larger,
+change the width of `.story-steps`; to change the gap to the words, `.story-bar`'s
+`margin-top`.
 
 The coming apart, the fingers loosened into lines and hopped into one, the gathering into
 the mark and the litter are the things in the story that are **not motions of the CAD**. No
