@@ -19,16 +19,23 @@
     - The bought parts are listed once, in the cost table, which has a "What it does" column.
       The two parts with no price of their own are rows of it that say where their cost is.
     - The title band carries the still of the hand that For teachers carries.
-    - The closing band prints the four addresses under its button, as For teachers does. */
+    - The closing band prints the four addresses under its button, as For teachers does.
+    Since 2026-11-30, the design pass (screenshots/design-pass/plan.md):
+    - The printed parts are a full-width list under "The hand", which keeps the id `parts`.
+      "What one hand is made of" was a section of its own that described them twice.
+    - The contingency is explained once, in its own row of the cost table, and only the total
+      is lime. What a classroom needs besides the parts is one sentence under that table.
+    - The closing band is the shared `ClosingBand`, labelled "Talk to us" as on For teachers. */
 import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ModelViewer from '../components/ModelViewer.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import CircuitDiagram from '../components/CircuitDiagram.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import Arrow from '../components/Arrow.astro';
 import { p, asset, KIT_REQUEST } from '../lib/url';
-import { team } from '../lib/team';
 import { cost, costTotals, money, about } from '../data/compare';
-import { printed, bought, PRINTS, CLASS_SIZE, GROUP } from '../data/kit';
+import { printed, bought, PRINTS, CONTINGENCY_NOTE, CLASS_SIZE, GROUP } from '../data/kit';
 
 const specs = [
   { k: 'Controller', v: 'Arduino Mega 2560' },
@@ -53,7 +60,9 @@ const unpriced = bought.filter((b) => b.qty === 0);
 /* "What exists today". Each line is said elsewhere on the site, in these words or nearly:
    the status line under this page's title, the status lines of Lesson 1 ("Draft"), the
    simulator ("First version") and For teachers ("Not yet used in a classroom."), the circuit
-   paragraph below, and this page's closing band. `to` links a line to the thing itself. */
+   paragraph below, and this page's closing band. `to` links a line to the thing itself.
+   Since 2026-11-30 the status line no longer says "The first full hand is not printed yet.":
+   it stood 262 px above the same words here, and this list is now the one place for them. */
 const built: { text: string; to?: string; link?: string }[] = [
   { text: 'The design of the whole hand: the 3D models on this page.' },
   { link: 'Lesson 1, Build a Finger', text: ', as a draft.', to: p('/lessons/beginner/01-finger-module/') },
@@ -70,12 +79,14 @@ const notYet = [
 <Base title="The Kit" description="The HelpingHand kit: a modular robotic hand that students design, wire, and program themselves.">
   <PageHeader
     title="A robotic hand students build themselves."
-    lede="HelpingHand is a modular robotic hand that students design, wire, and program themselves. They learn mechanics, circuits, and coding one lesson at a time, not by following a manual."
+    lede={'Students design, wire, and program it themselves. They learn mechanics, circuits, and coding one lesson at a time, not by following\u00a0a\u00a0manual.'}
   >
+    {/* The two no-break spaces keep "following a manual." together: the lede is three lines at
+        1440 and its last line was "a manual." alone. */}
     {/* The page's one status line. The captions and the tables below say nothing more about it. */}
-    <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <p class="status-line meta">
       <span class="badge">Prototype</span>
-      <span>This is the team's current design. The first full hand is not printed yet.</span>
+      <span>This is the team's current design.</span>
     </p>
     {/* The same still, at the same size, as the band of For teachers (wide screens only).
         `still` draws a hairline round the picture's own shape (global.css), so the navy palm
@@ -87,23 +98,23 @@ const notYet = [
       The status line above stays as it is, and this says the rest. */}
   <section class="section" id="today">
     <SectionLabel>What exists today</SectionLabel>
-    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-2">
+    <div class="columns">
       <div>
         <h3 class="text-lead">Built</h3>
-        <ul class="mt-4 border-t border-navy">
+        <ul class="ruled mt-4">
           {built.map((b) => (
-            <li class="border-b border-edge py-3">{b.to ? <a class="link" href={b.to}>{b.link}</a> : null}{b.text}</li>
+            <li>{b.to ? <a class="link" href={b.to}>{b.link}</a> : null}{b.text}</li>
           ))}
         </ul>
       </div>
       <div>
         <h3 class="text-lead">Not yet</h3>
-        <ul class="mt-4 border-t border-navy">
-          {notYet.map((n) => <li class="border-b border-edge py-3">{n}</li>)}
+        <ul class="ruled mt-4">
+          {notYet.map((n) => <li>{n}</li>)}
         </ul>
       </div>
     </div>
-    <p class="measure mt-6"><a class="link" href={p('/team/#next')}>What the team does next</a> is on Team.</p>
+    <p class="measure mt-8"><a class="link" href={p('/team/#next')}>What the team does next</a> is on Team.</p>
   </section>
 
   <section class="section">
@@ -111,11 +122,11 @@ const notYet = [
     <div class="split">
       <div>
         <p class="statement">Four fingers, a thumb, and everything that drives them.</p>
-        <p class="measure mt-5">Each finger is its own module with its own motor. The modules sit side by side in the palm, the thumb slides on beside them, and the electronics sit under one curved shell that is the back of the hand.</p>
+        <p class="measure mt-5">Each finger is its own module with its own motor.</p>
         {/* The size, where a reader meets the hand (2026-11-25): it was only in the row that
             opens, and the hand is larger than the word suggests. The numbers are the Size row's. */}
         <p class="measure mt-4">Lying flat with the thumb out it is about 32 × 26 cm (12.6 × 10.2 in), a little larger than a sheet of printer paper, and 11 cm (4.3 in) thick. <a class="link" href={p('/team/#next')}>Making it about half that size</a> is on the team's list.</p>
-        <p class="measure mt-4 text-rule">The grey parts are the screws and nuts. The motors and the boards are inside, out of sight.</p>
+        <p class="meta measure mt-4">The grey parts are the screws and nuts. The motors and the boards are inside, out of sight.</p>
       </div>
       {/* It opens on the palm side with the fingers up, turned a little so the hand's depth
           shows, and it holds still: left to turn by itself it showed its plain back half the
@@ -129,6 +140,16 @@ const notYet = [
         orbit="18deg 75deg 94%"
       />
     </div>
+    {/* The printed parts, under the hand they make (2026-11-30). Until then they were a
+        section of their own, "What one hand is made of", five screens down, which described
+        these four parts a second time. The bought parts are the rows of the cost table.
+        For teachers links to #parts, so the heading keeps the id. */}
+    <h3 class="text-lead mt-12" id="parts">Printed</h3>
+    <ul class="rows mt-4">
+      {printed.map((b) => (
+        <li><p>{b.item}</p><p>{b.note}</p></li>
+      ))}
+    </ul>
   </section>
 
   <section class="section">
@@ -138,7 +159,7 @@ const notYet = [
         <p class="statement">One motor curls three segments.</p>
         <p class="measure mt-5">The motor turns a threaded rod. A block rides along the rod and pulls a link, and the links carry that one motion through all three segments of the finger, from straight to a 72° curl.</p>
         <p class="measure mt-4">It is the unit of the whole curriculum: small enough to understand completely, real enough to be worth programming.</p>
-        <a class="btn btn-secondary mt-7" href={p('/lessons/beginner/01-finger-module/')}>Open Lesson 1</a>
+        <a class="btn btn-primary mt-8" href={p('/lessons/beginner/01-finger-module/')}>Open Lesson 1 <Arrow /></a>
       </div>
       {/* A long, low frame for a long, low part: 12 wide to 5 tall at every width, and the
           finger about four fifths of the way across it. It still turns by itself, so the view
@@ -158,10 +179,12 @@ const notYet = [
   <section class="section" id="cost">
     <SectionLabel>What it costs</SectionLabel>
     <div class="split">
-      <div>
+      {/* `split-lead` keeps these words in view while the table, which is taller than a
+          laptop screen, scrolls past them (wide screens only). */}
+      <div class="split-lead">
         <p class="statement">{about(bill.total, true)} in parts for one hand.</p>
-        <p class="measure mt-5">The team's table comes to {money(bill.total)}: every part the team has priced, the plastic for the printed parts, and a fifth on top for what is not listed yet. One hand is shared by a group of {GROUP} students, so a class of {CLASS_SIZE} needs {classHands} hands: <strong>{about(bill.total * classHands)}</strong>.</p>
-        <p class="measure mt-4 text-rule">It is the cost of the parts of the current prototype, not a selling price.</p>
+        <p class="measure mt-5">The team's table comes to {money(bill.total)}. One hand is shared by a group of {GROUP} students, so a class of {CLASS_SIZE} needs {classHands} hands: <strong>{about(bill.total * classHands)}</strong>.</p>
+        <p class="measure mt-4">It is the cost of the parts of the current prototype, not a selling price.</p>
         <p class="mt-4"><a class="link" href={p('/problem/#compare')}>See it beside five other kits</a></p>
       </div>
       <div class="cost-box">
@@ -191,44 +214,22 @@ const notYet = [
               ))}
               <tr role="row">
                 <th scope="row" role="rowheader">Contingency ({cost.contingency * 100}%)</th>
-                <td role="cell" class="what"></td><td role="cell"></td><td role="cell"></td>
+                <td role="cell" class="what text-rule">{CONTINGENCY_NOTE}</td><td role="cell"></td><td role="cell"></td>
                 <td role="cell" class="text-right!">{money(bill.extra)}</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader" class="font-bold!">Total</th>
-                <td role="cell" class="what result"></td><td role="cell" class="result"></td><td role="cell" class="result"></td>
+                <td role="cell" class="what"></td><td role="cell"></td><td role="cell"></td>
                 <td role="cell" class="result text-right! font-bold">{money(bill.total)}</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="meta measure mt-3">The team's cost table of {cost.date}. Unit prices are from the <a class="link" href={cost.src.url} target="_blank" rel="noopener">{cost.src.label}</a>. Screws, wiring and the two push buttons fall under the contingency.</p>
+        <p class="meta measure mt-3">The team's cost table of {cost.date}. Unit prices are from the <a class="link" href={cost.src.url} target="_blank" rel="noopener">{cost.src.label}</a>.</p>
+        {/* Under the table since 2026-11-30: it stood under "What one hand is made of". */}
+        <p class="measure mt-8">Besides the parts, a classroom needs a 3D printer, a computer and small hex keys. <a class="link" href={p('/lessons/teachers/#need')}>What you need</a> is on For teachers.</p>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="parts">
-    {/* Not "What is in the box": nothing is sold yet, and who prints the printed parts is not
-        decided (src/data/kit.ts). */}
-    <SectionLabel>What one hand is made of</SectionLabel>
-    {/* Until 2026-11-29 a "Bought" list stood beside "Printed": the same seven parts as the
-        cost table, a second time, and three rows longer than "Printed". Its notes are now the
-        cost table's "What it does" column, and this is the page's usual split. */}
-    <div class="split">
-      <div>
-        <p class="statement">The body is printed. The rest is bought.</p>
-        <p class="measure mt-5">What is bought is in <a class="link" href="#cost">the cost table</a>, with what each part does.</p>
-      </div>
-      <div>
-        <h3 class="text-lead">Printed</h3>
-        <ul class="rows mt-4">
-          {printed.map((b) => (
-            <li><p>{b.item}</p><p>{b.note}</p></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-    <p class="measure mt-8">Besides the parts, a classroom needs a 3D printer, a computer and small hex keys. <a class="link" href={p('/lessons/teachers/#need')}>What you need</a> is on For teachers.</p>
   </section>
 
   {/* The circuit is the one on the team's final prototype poster (24 Nov 2026), redrawn in
@@ -242,7 +243,7 @@ const notYet = [
         <p class="measure">One Arduino Mega 2560 controls two motor shields, and each shield drives three DC motors. A tilt sensor shares the same connection, and two push buttons give control by hand. The motors run from their own 7.2 V battery. A Wi-Fi module is proposed and not built yet.</p>
       </div>
       <CircuitDiagram class="mt-8" />
-      <div class="split mt-14">
+      <div class="split mt-12">
         <div>
           <p class="statement">Printed parts, an Arduino, and ordinary screws.</p>
           <p class="measure mt-5">When a part breaks, print another. When a student wants a different finger, design one.</p>
@@ -276,22 +277,10 @@ const notYet = [
     addEventListener('hashchange', openTarget);
   </script>
 
-  <section class="band band-close">
-    <div class="wrap">
-      <SectionLabel>Request a kit</SectionLabel>
-      <div class="split">
-        <p class="statement text-white">Kits are not for sale yet.</p>
-        <div>
-          <p class="measure text-(--on-navy-soft)">Tell us your school, the grade and the class size.</p>
-          <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
-          {/* The same four addresses as text, for a reader whose browser has no mail program
-              to open: one click selects the whole list. One line at 1440, which is why it has
-              no words in front. For teachers' closing band has the same line. */}
-          <p class="meta mt-4 select-all">{team.map((m) => m.email).join(', ')}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ClosingBand statement="Kits are not for sale yet." addresses>
+    <p class="measure">Tell us your school, the grade and the class size.</p>
+    <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
+  </ClosingBand>
 
   <style>
     /* The cost table is laid out by the width of its own column (`cost-box`), not of the

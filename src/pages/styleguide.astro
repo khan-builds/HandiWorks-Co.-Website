@@ -9,6 +9,7 @@ import ProcessRail from '../components/ProcessRail.astro';
 import FigurePlaceholder from '../components/FigurePlaceholder.astro';
 import Arrow from '../components/Arrow.astro';
 import Logo from '../components/Logo.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import { headline, gap } from '../data/evidence';
 
 const colors = [
@@ -20,6 +21,25 @@ const colors = [
   { name: 'sky', hex: '#70D0F0', use: 'The accent, on navy only: big numbers, small strokes. Never text on white' },
   { name: 'ink', hex: '#000000', use: 'Body text', dark: true },
   { name: 'rule', hex: '#595959', use: 'The rule beside a section label, secondary text', dark: true },
+];
+
+/* Named once in global.css since 2026-11-30: two mixes of the palette, and the two wire
+   colours the circuit drawings share. */
+const mixes = [
+  { name: '--navy-raise', value: 'var(--navy-raise)', use: 'White, 14% in navy. A raised surface or a hover on navy' },
+  { name: '--navy-fill', value: 'var(--navy-fill)', use: 'Navy, 22% in white. A data fill on white' },
+  { name: '--wire-power', value: 'var(--wire-power)', use: '#9D2F16, the red of the code. The power wire in both circuit drawings' },
+  { name: '--wire-signal', value: 'var(--wire-signal)', use: '#1B86D1. The signal wire in both circuit drawings' },
+];
+
+/* The button rule, each line beside a button that follows it. The labels are ones the site
+   uses. */
+const buttonRules: { label: string; cls: string; arrow?: 'right' | 'left' | 'out'; rule: string }[] = [
+  { label: 'Open Lesson 1', cls: 'btn-primary', arrow: 'right', rule: 'Filled: the one way onward from a block (a section, a band, a row of cards). At most one in a block. A right arrow when it opens another page of the site.' },
+  { label: 'Try the simulator', cls: 'btn-secondary', rule: 'Outlined: the second choice beside a filled button, and anything that acts on this page. Never a right arrow.' },
+  { label: 'All lessons', cls: 'btn-secondary', arrow: 'left', rule: 'A way back: outlined, with a left arrow.' },
+  { label: 'Lesson doc', cls: 'btn-secondary', arrow: 'out', rule: 'A button that leaves the site takes the out-arrow.' },
+  { label: 'Request a kit', cls: 'btn-primary', rule: 'No arrow for mail, for an action in place, or for a download.' },
 ];
 
 /* The whole scale: five sizes, plus 13px for boxed labels and code. Nothing else is used. */
@@ -46,10 +66,14 @@ const steps = [
 ---
 <Base title="Styleguide" description="Colours, type and building blocks of the HelpingHand site." noindex>
   <PageHeader title="Styleguide" lede="The poster theme as the site uses it. Every page is assembled from the blocks below.">
+    {/* `status-line`: the one status line of a page, under its title. */}
+    <p class="status-line meta">
+      <span class="badge">Prototype</span>
+      <span>The status line: one to a page, under its title. A status label, then one small sentence.</span>
+    </p>
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a class="btn btn-primary" href="#buttons">Primary on navy</a>
       <a class="btn btn-secondary" href="#buttons">Secondary on navy</a>
-      <span class="badge">Prototype</span>
     </div>
   </PageHeader>
 
@@ -59,6 +83,15 @@ const steps = [
       {colors.map((c) => (
         <li>
           <div class:list={['flex h-24 items-end border border-edge p-3 text-small font-semibold', c.dark ? 'text-white' : 'text-navy']} style={`background:${c.hex}`}>{c.hex}</div>
+          <p class="mt-3 font-semibold text-navy">{c.name}</p>
+          <p class="meta mt-1">{c.use}</p>
+        </li>
+      ))}
+    </ul>
+    <ul class="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {mixes.map((c) => (
+        <li>
+          <div class="h-12 border border-edge" style={`background:${c.value}`}></div>
           <p class="mt-3 font-semibold text-navy">{c.name}</p>
           <p class="meta mt-1">{c.use}</p>
         </li>
@@ -110,6 +143,18 @@ const steps = [
         <li><p>Split</p><p>A table, a list, a model or a drawing beside the words about it.</p></li>
         <li><p>Full width</p><p>A row of columns, a wide drawing, a list of questions.</p></li>
         <li><p>Main and sidebar</p><p>Lessons and dashboards only: pages that are worked in.</p></li>
+        <li><p>Tall split</p><p>With <code class="font-mono text-label">split-lead</code> on the left column, the words stay in view while a table taller than the screen scrolls beside them.</p></li>
+        <li><p>Tight section</p><p>With <code class="font-mono text-label">section-tight</code>, the first section of a page that is worked in sits 40px under its title band.</p></li>
+      </ul>
+    </div>
+    <div class="split mt-12">
+      <div>
+        <h3 class="text-lead">Two ruled lists</h3>
+        <p class="measure mt-3">The list above is <code class="font-mono text-label">rows</code>: a name and its note. A list of anything else is <code class="font-mono text-label">ruled</code>: the same rules and the same row height, and the page lays out what is inside a row.</p>
+      </div>
+      <ul class="ruled">
+        <li class="flex items-center justify-between gap-6"><span class="font-semibold">A person, a lesson, a file</span><span class="meta">with its own layout</span></li>
+        <li class="flex items-center justify-between gap-6"><span class="font-semibold">Navy rule on top</span><span class="meta">a grey rule under each row</span></li>
       </ul>
     </div>
     <details class="more mt-10">
@@ -133,12 +178,31 @@ const steps = [
 
   <section class="section" id="buttons">
     <SectionLabel>Buttons</SectionLabel>
-    <div class="flex flex-wrap items-center gap-3">
-      <a class="btn btn-primary" href="#buttons">Primary</a>
-      <a class="btn btn-secondary" href="#buttons">Secondary</a>
-      <a class="btn btn-primary" href="#buttons">With an arrow <Arrow /></a>
-      <a class="btn btn-ghost" href="#buttons">Text link</a>
+    <div class="split">
+      <div>
+        <p class="statement">One filled button to a block: the way onward.</p>
+        <p class="measure mt-5">Everything else is outlined. On navy the same two classes flip by themselves: the filled button turns white, the outlined one takes a white line and no fill.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a class="btn btn-ghost" href="#buttons">Text link</a>
+          <span class="btn btn-primary" aria-disabled="true">Not live</span>
+          <button class="btn btn-secondary" type="button" disabled>Back</button>
+        </div>
+        <p class="meta mt-3 max-w-sm">A button that cannot be pressed has one look, whether it is a link or a real button.</p>
+      </div>
+      <ul class="rows" style="--rows-name: 12.5rem">
+        {buttonRules.map((b) => (
+          <li>
+            <p><a class:list={['btn', b.cls]} href="#buttons">{b.arrow === 'left' && <Arrow dir="left" />}{b.label}{b.arrow && b.arrow !== 'left' && <Arrow dir={b.arrow} />}</a></p>
+            <p>{b.rule}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="band mt-10 flex flex-wrap items-center gap-3 p-8">
+      <a class="btn btn-primary" href="#buttons">Open Lesson 1 <Arrow /></a>
+      <a class="btn btn-secondary" href="#buttons">Try the simulator</a>
       <span class="btn btn-primary" aria-disabled="true">Not live</span>
+      <a class="btn btn-ghost" href="#buttons">Text link</a>
     </div>
   </section>
 
@@ -158,40 +222,42 @@ const steps = [
 
   <section class="section">
     <SectionLabel>Panel and note</SectionLabel>
-    <div class="grid gap-5 md:grid-cols-3">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
       <div class="panel">
         <h3 class="text-lead">Panel</h3>
-        <p class="mt-2 text-smallall text-rule">A grey block for supporting text.</p>
+        <p class="mt-2">A grey block for supporting text.</p>
       </div>
       <a class="panel" href="#buttons">
         <h3 class="text-lead">Panel as a link</h3>
-        <p class="mt-2 text-smallall text-rule">Tints and gains a navy outline on hover.</p>
+        <p class="mt-2">Tints and gains a navy outline on hover.</p>
       </a>
-      <aside class="lesson-aside my-0! self-start"><p class="lesson-aside-title">Tip</p><p>A note or a tip in a lesson is an outlined box.</p></aside>
+      <p class="note self-start"><strong>Note.</strong> The one thing on a page that needs saying. An outlined box: lime is for a result.</p>
+      <aside class="lesson-aside my-0! self-start"><p class="lesson-aside-title">Tip</p><p>A note or a tip in a lesson is the same outlined box.</p></aside>
     </div>
   </section>
 
   <section class="section">
     <SectionLabel>Stat panel</SectionLabel>
-    <p class="lede ">Top to bottom, as on the poster: caption, number, what it counts, a bar as long as the number, source. A bar is drawn only for a percentage.</p>
+    <p class="lede ">Top to bottom, as on the poster: caption, number, what it counts, a bar as long as the number, source. A bar is drawn only for a percentage, on a track that is the whole.</p>
     <div class="mt-8 grid gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
       <div class="stat-panel" data-reveal>
         <p class="stat-caption">{gap.caption}</p>
         <div class="mt-5 grid grid-cols-2 gap-x-8">
-          {[gap.first, gap.second].map((g, i) => (
+          {[gap.first, gap.second].map((g) => (
             <div class="grid grid-rows-subgrid row-span-3">
-              <p class:list={['stat-number', i === 1 && 'stat-number-plain']}>{g.value}</p>
+              <p class="stat-number">{g.value}</p>
               <p class="stat-label-caps mt-3">{g.short}</p>
-              <div class="stat-bar" aria-hidden="true"><span style={`--stat-fill:${(g.fill / Math.max(gap.first.fill, gap.second.fill)) * 100}%`}></span></div>
+              <div class="stat-bar" aria-hidden="true"><span style={`--stat-fill:${g.fill}%`}></span></div>
             </div>
           ))}
         </div>
         <p class="stat-source pt-6!"><a href={gap.url} target="_blank" rel="noopener">{gap.source}</a>, {gap.year}</p>
       </div>
-      <p class="meta max-w-sm">Two numbers side by side: the one the page argues against is sky and lighter, the one it argues for is white and bold. The longer bar is full width and the shorter is in proportion.</p>
+      <p class="meta max-w-sm">Two numbers side by side. A number the page argues against is sky and lighter; a number that is ours is white and bold, as on the homepage. Each bar is as long as its share of the track.</p>
     </div>
     <div class="stat-group mt-5">
-      {headline.map((f) => <Stat figure={f} variant="panel" />)}
+      {/* As The Problem draws them: a panel shows a figure's `panel` line, where it has one. */}
+      {headline.map((f) => <Stat figure={{ ...f, detail: f.panel }} variant="panel" />)}
     </div>
     <div class="figure-list mt-10">
       {headline.slice(0, 2).map((f) => <Stat figure={f} />)}
@@ -241,15 +307,21 @@ const steps = [
     </div>
   </section>
 
-  <section class="band band-close">
-    <div class="wrap">
-      <SectionLabel>Band</SectionLabel>
-      <p class="statement text-white">A full-width navy block. The page header, the footer, and at most one more per page.</p>
-      <div class="columns mt-10">
-        <div><h3 class="text-lead">Columns</h3><p class="mt-2 text-(--on-navy-soft)">Split by hairlines, as on the poster.</p></div>
-        <div><h3 class="text-lead">Text</h3><p class="mt-2 text-(--on-navy-soft)">White, with secondary text mixed from white and navy.</p></div>
-        <div><h3 class="text-lead">Buttons</h3><p class="mt-2 text-(--on-navy-soft)">Flip to white on their own.</p></div>
+  <section class="section">
+    <SectionLabel>Band</SectionLabel>
+    <p class="statement">A full-width navy block. The page header, the footer, and at most one more per page.</p>
+    <div class="band mt-8 p-8">
+      <div class="columns">
+        <div><h3 class="text-lead">Columns</h3><p class="mt-2">Split by hairlines, as on the poster.</p></div>
+        <div><h3 class="text-lead">Text</h3><p class="mt-2">White. <span class="meta">Captions and sources are mixed from white and navy.</span></p></div>
+        <div><h3 class="text-lead">Buttons</h3><p class="mt-2">Flip to white on their own.</p></div>
       </div>
     </div>
   </section>
+
+  {/* ClosingBand.astro: the band that ends The Kit, For teachers and Team. */}
+  <ClosingBand label="Closing band" statement="The band that ends a selling page: its statement at the left.">
+    <p class="measure">At the right, one sentence and the page's one action. The Kit and For teachers add the four addresses as a line of text under the button.</p>
+    <a class="btn btn-primary mt-6" href="#buttons">Request a kit</a>
+  </ClosingBand>
 </Base>

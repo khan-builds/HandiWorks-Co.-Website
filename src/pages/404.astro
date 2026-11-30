@@ -2,6 +2,7 @@
 import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionLabel from '../components/SectionLabel.astro';
+import Arrow from '../components/Arrow.astro';
 import { p } from '../lib/url';
 import { LESSONS_HOME } from '../lib/lessons';
 
@@ -19,7 +20,7 @@ const pages = [
 ---
 <Base title="Page not found" description="That page is not here. Links to the main pages of the HelpingHand site." noindex>
   <PageHeader title="That page is not here." lede="It may have moved.">
-    <a class="btn btn-primary mt-8" href={p(LESSONS_HOME)}>Go to the lessons</a>
+    <a class="btn btn-primary mt-8" href={p(LESSONS_HOME)}>Go to the lessons <Arrow /></a>
   </PageHeader>
   <section class="section">
     <SectionLabel>Where to go</SectionLabel>

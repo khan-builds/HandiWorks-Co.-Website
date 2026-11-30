@@ -51,6 +51,10 @@
   --navy-tint: color-mix(in oklab, var(--color-navy) 7%, white);
   --navy-line: color-mix(in oklab, white 24%, var(--color-navy));
   --on-navy-soft: color-mix(in oklab, white 82%, var(--color-navy));
+  /* A raised surface or a hover on navy (one mix: it was 10%, 14% and 16% in three places),
+     and a data fill on white. */
+  --navy-raise: color-mix(in oklab, white 14%, var(--color-navy));
+  --navy-fill: color-mix(in oklab, var(--color-navy) 22%, white);
   --lime-edge: color-mix(in oklab, var(--color-lime) 68%, var(--color-navy));
   /* The poster's table lines: thin and dark enough to read as a grid. */
   --table-line: color-mix(in oklab, var(--color-rule) 48%, white);
@@ -78,6 +82,11 @@
   --astro-code-token-parameter: var(--color-ink);
   --astro-code-token-punctuation: var(--color-ink);
   --astro-code-token-link: var(--color-navy);
+
+  /* The two wire colours of the circuit and wiring drawings, named once: power is the code
+     red above, signal the drawings' own blue. */
+  --wire-power: var(--astro-code-token-constant);
+  --wire-signal: #1B86D1;
 
   /* The three parts of a lesson each take one colour of the hand (SCHEME in index.html and
      src/scripts/hand/view.ts): the fingertip's sky, the link's orange, the bar's gold. The
@@ -129,6 +138,13 @@
 
   /* A section only pushes down from what is above it; main closes the page. */
   .section { padding-top: clamp(3.25rem, 2.25rem + 4vw, 5.25rem); }
+  /* The section that opens a worked-in page (the simulator, a dashboard) sits closer under
+     the title band. */
+  .section-tight { padding-top: 2.5rem; }
+  /* A link to a section lands on its label, 48px under the nav, and not on the padding above
+     it with the end of the section before showing. */
+  .section[id] { scroll-margin-top: calc(1.5rem - clamp(3.25rem, 2.25rem + 4vw, 5.25rem)); }
+  .section-tight[id] { scroll-margin-top: -1rem; }
   /* A section is often a grid: let its columns shrink, so a wide table or code block scrolls
      inside its own box instead of pushing the page sideways. */
   .section > * { min-width: 0; }
@@ -168,6 +184,10 @@
   .crumbs { margin-bottom: 1.125rem; font-size: var(--t-small); font-weight: 400; color: var(--on-navy-soft); }
   .crumbs a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 160ms, color 160ms; }
   .crumbs a:hover { color: var(--color-white); text-decoration-color: currentColor; }
+  /* The one status line under a page's title: a badge, then one `meta` sentence.
+     <p class="status-line meta"><span class="badge">Prototype</span><span>…</span></p> */
+  .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1.25rem; }
+  .page-title-compact + .status-line { margin-top: 0.75rem; }
 
   /* ---------- Section label: names a section, on the rule that opens it ----------
      <h2 class="section-label"><span>Background</span></h2>
@@ -196,6 +216,9 @@
   .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; align-items: start; }
   .split > * { min-width: 0; }
   @media (min-width: 64rem) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  /* The left column of a split whose right column is taller than a screen: the words stay in
+     view while the table beside them scrolls. */
+  @media (min-width: 64rem) { .split-lead { position: sticky; top: calc(var(--nav-height) + 1.5rem); } }
   /* Lessons and dashboards are worked in, not read once: a main column and a sidebar. */
   .with-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 2.5rem; }
   .with-aside > * { min-width: 0; }
@@ -204,11 +227,15 @@
   .rows { border-top: 1px solid var(--color-navy); }
   .rows > * { display: grid; gap: 0.25rem 2rem; padding: 0.875rem 0; border-bottom: 1px solid var(--color-edge); }
   .rows > * > :first-child { font-weight: 600; }
-  .rows > * > :last-child { max-width: 34.5rem; color: var(--color-rule); }
-  @media (min-width: 48rem) { .rows > * { grid-template-columns: var(--rows-name, 12rem) minmax(0, 1fr); } }
+  .rows > * > :last-child { max-width: 34.5rem; }
+  @media (min-width: 48rem) { .rows > * { grid-template-columns: var(--rows-name, 11rem) minmax(0, 1fr); } }
   /* A list that runs the full width of the page starts its notes on the line the right column
      of a split starts on, whatever `--rows-name` says. */
   @media (min-width: 64rem) { .section > .rows > * { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; } }
+  /* A plain ruled list, for rows that are not a name and a note: the same rules and the same
+     row padding as `rows`, and what is inside a row is laid out by the page. */
+  .ruled { border-top: 1px solid var(--color-navy); }
+  .ruled > * { padding: 0.875rem 0; border-bottom: 1px solid var(--color-edge); }
 
   /* ---------- The front page of a section (Lessons) ----------
      `jump` is the page's contents, under its title: a link down to each section and one fact
@@ -245,18 +272,23 @@
   .btn:active { transform: translateY(1px); }
   .btn-primary { background: var(--color-navy); color: var(--color-white); }
   .btn-primary:hover { background: var(--navy-deep); }
-  .btn-secondary { border-color: var(--color-navy); color: var(--color-navy); }
+  /* Outlined, with a white fill since 2026-11-30, so it looks the same on white, on a grey
+     panel and on a tint. On a `band` the fill goes (below). An outlined button on navy that is
+     not inside a `band` (a pop-up, a navy panel) must clear the fill itself. */
+  .btn-secondary { border-color: var(--color-navy); background: var(--color-white); color: var(--color-navy); }
   .btn-secondary:hover { background: var(--navy-tint); }
   .btn-ghost { min-height: 0; padding: 0; color: var(--color-navy); text-decoration: underline; text-underline-offset: 0.2em; }
   .btn-ghost:hover { text-decoration-thickness: 2px; }
   /* On a navy band the fill flips, so the same markup works in both places. */
   .btn-on-navy, .band .btn-primary { background: var(--color-white); color: var(--color-navy); }
   .btn-on-navy:hover, .band .btn-primary:hover { background: color-mix(in oklab, white 88%, var(--color-sky)); }
-  .band .btn-secondary { border-color: var(--color-white); color: var(--color-white); }
-  .band .btn-secondary:hover { background: color-mix(in oklab, white 14%, var(--color-navy)); }
+  .band .btn-secondary { border-color: var(--color-white); background: transparent; color: var(--color-white); }
+  .band .btn-secondary:hover { background: var(--navy-raise); }
   .band .btn-ghost { color: var(--color-white); }
-  .btn[aria-disabled="true"] { cursor: not-allowed; border: 1px dashed var(--color-rule); background: var(--color-panel); color: var(--color-rule); transform: none; }
-  .band .btn[aria-disabled="true"] { border-color: var(--on-navy-soft); background: transparent; color: var(--on-navy-soft); }
+  /* A button that cannot be pressed has one look, whether it is a link (`aria-disabled`) or a
+     real button (`disabled`). */
+  .btn:is([aria-disabled="true"], :disabled) { cursor: not-allowed; border: 1px dashed var(--color-rule); background: var(--color-panel); color: var(--color-rule); transform: none; }
+  .band .btn:is([aria-disabled="true"], :disabled) { border-color: var(--on-navy-soft); background: transparent; color: var(--on-navy-soft); }
 
   /* ---------- Panel: grey block for supporting content ---------- */
   .panel { background: var(--color-panel); padding: 1.5rem; }
@@ -285,7 +317,7 @@
   .more > summary::-webkit-details-marker { display: none; }
   .more > summary::before { content: '+'; flex: none; width: 1.5rem; font-size: var(--t-lead); font-weight: 600; line-height: 1; color: var(--color-navy); }
   .more[open] > summary::before { content: '\2212'; }
-  .more-title { font-size: var(--t-lead); font-weight: 700; color: var(--color-navy); }
+  .more-title { font-size: var(--t-lead); font-weight: 600; line-height: 1.25; color: var(--color-navy); }
   .more > summary:hover .more-title { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   .more[open] { padding-bottom: 2.5rem; }
   .more[open] > summary { margin-bottom: 1rem; }
@@ -299,7 +331,7 @@
   /* On a phone the note goes under the title, in line with it, and a long title wraps beside
      its "+" and not under it. */
   @media (max-width: 47.99rem) {
-    .more-title { flex: 1 1 0; min-width: 0; line-height: 1.25; }
+    .more-title { flex: 1 1 0; min-width: 0; }
     .more > summary > .meta { flex: 0 0 100%; padding-left: 2.75rem; }
   }
 
@@ -310,14 +342,16 @@
   main:has(> .band-close:last-child) { padding-bottom: clamp(3.25rem, 2.25rem + 4vw, 5.25rem); }
   .band-close > .wrap { padding-block: clamp(3rem, 2.4rem + 2.6vw, 4.5rem); }
 
-  /* A lime block for the one thing on a page that needs saying. */
-  .note { background: var(--color-lime); color: var(--color-ink); padding: 1rem 1.25rem; }
+  /* The one thing on a page that needs saying: an outlined box, the same one a lesson's note
+     is (`lesson-aside` below). It was a lime block until 2026-11-30; lime is for a result. */
+  .note { padding: 1rem 1.25rem; border: 1px solid var(--color-navy); color: var(--color-ink); }
   .note strong { color: var(--color-navy); }
 
   /* ---------- Stat panel: navy block, as on the poster ----------
      Top to bottom: small caption, big number, what it counts, a bar as long as the number,
      source. The number the page is arguing against is sky and lighter; the one it is arguing
-     for is white and bold (`stat-number-plain`). A bar is drawn only for a percentage. */
+     for is white and bold (`stat-number-plain`). A bar is drawn only for a percentage, on a
+     track that is the whole, so its length reads as a share. */
   .stat-panel { display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-navy); color: var(--color-white); }
   .stat-caption { font-size: var(--t-label); font-weight: 700; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; }
   .stat-number { font-size: var(--t-display); font-weight: 600; line-height: 1; letter-spacing: -0.025em; color: var(--color-sky); font-variant-numeric: tabular-nums; }
@@ -326,7 +360,7 @@
   /* The poster's short label: capitals, in the colour of its number. */
   .stat-label-caps { font-size: var(--t-label); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-sky); }
   .stat-number-plain ~ .stat-label-caps { color: var(--color-white); }
-  .stat-bar { margin-top: 1rem; height: 6px; }
+  .stat-bar { margin-top: 1rem; height: 6px; border-radius: 9999px; background: var(--navy-line); }
   .stat-bar > span { display: block; height: 100%; width: var(--stat-fill, 3rem); border-radius: 9999px; background: var(--color-sky); transform-origin: left center; }
   .stat-number-plain ~ .stat-bar > span { background: var(--color-white); }
   .stat-detail { margin-top: 0.875rem; font-size: var(--t-small); line-height: 1.5; color: var(--on-navy-soft); }
@@ -427,18 +461,19 @@
   /* Square for an objective the reader has not ticked off yet. */
   .tick { display: inline-block; flex: none; margin-top: 0.42em; width: 0.8125rem; height: 0.8125rem; border: 1.5px solid var(--color-navy); }
 
-  /* ---------- Process rail: numbered steps on one navy line ---------- */
+  /* ---------- Process rail: numbered steps on one navy line ----------
+     Numbered circles come in two sizes: 2.75rem here and on a numbered point, 1.75rem in a
+     contents list and in a lesson's steps. */
   .process-rail { position: relative; display: grid; gap: 2rem; }
-  .process-rail > li { position: relative; padding-left: 3.5rem; }
-  .process-num { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: var(--part, var(--color-navy)); color: var(--part-ink, var(--color-white)); font-size: var(--t-body); font-weight: 600; line-height: 1; z-index: 1; }
-  .process-rail::before { content: ''; position: absolute; left: calc(1.25rem - 0.5px); top: 1.25rem; bottom: 1.25rem; width: 1px; background: var(--color-navy); }
-  .process-rail > li.is-todo .process-num { background: var(--color-white); border: 1.5px solid var(--color-navy); color: var(--color-navy); }
-  .process-rail h3 { padding-top: 0.4rem; font-size: var(--t-lead); }
-  .process-rail p { margin-top: 0.375rem; color: var(--color-rule); }
+  .process-rail > li { position: relative; padding-left: 3.75rem; }
+  .process-num { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: var(--part, var(--color-navy)); color: var(--part-ink, var(--color-white)); font-size: var(--t-body); font-weight: 600; line-height: 1; z-index: 1; }
+  .process-rail::before { content: ''; position: absolute; left: calc(1.375rem - 0.5px); top: 1.375rem; bottom: 1.375rem; width: 1px; background: var(--color-navy); }
+  .process-rail h3 { padding-top: 0.525rem; font-size: var(--t-lead); }
+  .process-rail p { margin-top: 0.375rem; }
   @media (min-width: 48rem) {
     .process-rail { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.5rem; }
-    .process-rail > li { padding-left: 0; padding-top: 3.5rem; }
-    .process-rail::before { left: 1.25rem; right: 0; top: calc(1.25rem - 0.5px); bottom: auto; width: auto; height: 1px; }
+    .process-rail > li { padding-left: 0; padding-top: 3.75rem; }
+    .process-rail::before { left: 1.375rem; right: 0; top: calc(1.375rem - 0.5px); bottom: auto; width: auto; height: 1px; }
     .process-rail h3 { padding-top: 0; }
   }
 
@@ -449,7 +484,7 @@
   .segmented a[aria-current="page"] { background: var(--color-navy); color: var(--color-white); }
   .band .segmented { border-color: var(--color-white); }
   .band .segmented a { color: var(--color-white); }
-  .band .segmented a:hover { background: color-mix(in oklab, white 14%, var(--color-navy)); }
+  .band .segmented a:hover { background: var(--navy-raise); }
   .band .segmented a[aria-current="page"] { background: var(--color-white); color: var(--color-navy); }
 
   /* ---------- Model and image frames ---------- */
@@ -526,7 +561,10 @@
   .footer-links ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; padding-left: 1rem; border-left: 1px solid var(--navy-line); }
   .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.125rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-soft); }
   @media (min-width: 48rem) {
-    .footer-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
+    /* The first column ends where the left column of a `split` ends, so "Pages" starts on the
+       page's column line: 5/12 of the width less the split's 4rem gap, then that gap less this
+       column's own 2.5rem of padding and 1px of rule. */
+    .footer-cols { grid-template-columns: calc((100% - 4rem) * 5 / 12 + 1.5rem - 1px) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
     .footer-cols > * + * { padding-left: 2.5rem; border-left: 1px solid var(--navy-line); }
     .footer-cols > :first-child { padding-right: 2.5rem; }
   }
@@ -548,7 +586,7 @@
      not for the steps of a lesson. */
   .prose-hh { font-size: var(--t-body); line-height: 1.6; }
   .prose-hh > * { max-width: 34.5rem; }
-  .prose-hh > :is(pre, table, figure, .table-scroll, .teacher-notes) { max-width: none; }
+  .prose-hh > :is(pre, table, figure, .table-scroll, .teacher-notes, .teacher-notes-hint) { max-width: none; }
   .prose-hh > :first-child { margin-top: 0; }
   .prose-hh :is(h2, h3, h4) { scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
   .prose-hh h2:not(.section-label) { margin: 3rem 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-edge); max-width: none; font-size: var(--t-statement); letter-spacing: -0.02em; }
@@ -560,12 +598,12 @@
   .prose-hh ul > li::marker { color: var(--color-navy); }
   .prose-hh ol { margin: 1.25rem 0; padding-left: 0; list-style: none; counter-reset: step; }
   .prose-hh ol > li { position: relative; margin: 0.75rem 0; padding-left: 2.5rem; counter-increment: step; }
-  .prose-hh ol > li::before { content: counter(step); position: absolute; left: 0; top: 0.05em; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 9999px; background: var(--color-navy); color: var(--color-white); font-size: var(--t-small); font-weight: 600; line-height: 1; }
+  .prose-hh ol > li::before { content: counter(step); position: absolute; left: 0; top: calc((1.6 * var(--t-body) - 1.75rem) / 2); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: var(--color-navy); color: var(--color-white); font-size: var(--t-small); font-weight: 600; line-height: 1; }
   .prose-hh li { margin: 0.375rem 0; }
   .prose-hh a:not(.btn) { color: var(--color-navy); text-decoration: underline; }
   .prose-hh a:not(.btn):hover { text-decoration-thickness: 2px; }
   .prose-hh strong { font-weight: 600; }
-  .prose-hh blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--color-lime); }
+  .prose-hh blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid var(--color-navy); }
   .prose-hh blockquote p { margin: 0.25rem 0; }
   .prose-hh code { padding: 0.1em 0.3em; background: var(--color-panel); font-family: var(--font-mono); font-size: var(--t-small); }
   .prose-hh pre { margin: 1.25rem 0; padding: 1rem; overflow-x: auto; background: var(--color-panel) !important; border: 1px solid var(--color-edge); font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.7; tab-size: 2; }
@@ -588,7 +626,7 @@
   .lesson-aside-title { margin: 0 0 0.25rem; font-weight: 700; color: var(--color-navy); }
   .prose-hh .lesson-aside p { margin: 0.25rem 0; }
   .lesson-aside-safety { background: var(--color-navy); color: var(--color-white); }
-  .lesson-aside-safety code { background: color-mix(in oklab, white 16%, var(--color-navy)); }
+  .lesson-aside-safety code { background: var(--navy-raise); }
   .lesson-aside-safety .lesson-aside-title { color: var(--color-white); }
   .lesson-download { margin: 1.5rem 0; }
   .teacher-notes { margin-top: 3rem; }

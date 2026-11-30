@@ -122,7 +122,7 @@ const contents = [
             </div>
             <div>
               <p class="measure">{l.data.summary}</p>
-              <ol class="contents-list mt-6">
+              <ol class="contents-list mt-8">
                 {partsOf(l.id).map(({ pt, part }) => (
                   <li data-part={pt.key}>
                     {part ? <a class="link" href={p(`${href(l.id)}/${pt.key}/`)}>{pt.label}: {part.data.title}</a> : <span>{pt.label}</span>}
@@ -135,7 +135,7 @@ const contents = [
         );
       })}
     </ol>
-    {track === 'beginner' && <p class="meta mt-5">After these, an intermediate track keeps the same three parts, with harder mechanisms.</p>}
+    {track === 'beginner' && <p class="meta measure mt-5">After these, an intermediate track keeps the same three parts, with harder mechanisms.</p>}
   </section>
 
   <section class="section" id="simulator">
@@ -168,7 +168,7 @@ const contents = [
           <a class="btn btn-secondary" href={demo('teacher')}>See the teacher view</a>
         </div>
       </div>
-      <ul class="rows" style="--rows-name: 11rem">
+      <ul class="rows">
         {forTeachers.map((t) => (
           <li>
             <p><a class="link" href={p(`${TEACHERS}#${t.id}`)}>{t.name}</a></p>

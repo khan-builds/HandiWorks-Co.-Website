@@ -2,6 +2,7 @@
 import Base from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
+import Arrow from '../../components/Arrow.astro';
 import RoleGate from '../../components/RoleGate.astro';
 import DemoBanner from '../../components/DemoBanner.astro';
 import { p } from '../../lib/url';
@@ -32,7 +33,7 @@ const late = (s: (typeof students)[number], k: PortionKey) => k === first.portio
   </PageHeader>
   <DemoBanner role="teacher" />
 
-  <section class="section with-aside pt-12!" style="--aside: 22rem">
+  <section class="section section-tight with-aside" style="--aside: 22rem">
     <div>
       <SectionLabel>Roster</SectionLabel>
       <p class="meta">{LESSON_1.title}. Each student’s progress through its three parts.</p>
@@ -42,7 +43,9 @@ const late = (s: (typeof students)[number], k: PortionKey) => k === first.portio
           {idle.length > 0 && <> {idle.length === 1 ? `${idle[0].name} has` : `${idle.length} have`} not started it.</>}
         </p>
       )}
-      <p class="meta mt-3 flex flex-wrap gap-x-5 gap-y-1" aria-hidden="true">
+      {/* The key to the dots. Only where the cells drop their words, under 640 px: from there
+          up every cell spells its state out. */}
+      <p class="meta mt-3 flex flex-wrap gap-x-5 gap-y-1 sm:hidden" aria-hidden="true">
         {(['done', 'in-progress', 'not-started'] as const).map((k) => (
           <span class="inline-flex items-center gap-2"><span class:list={['dot', DOT_CLASS[k]]}></span>{STATUS_LABEL[k]}</span>
         ))}
@@ -74,11 +77,11 @@ const late = (s: (typeof students)[number], k: PortionKey) => k === first.portio
     <aside class="grid gap-10">
       <div>
         <SectionLabel>Assigned</SectionLabel>
-        <ul class="mt-1!">
+        <ul class="ruled mt-4!">
           {assignments.map((a) => (
-            <li class="border-b border-edge py-4">
+            <li>
               <div class="flex items-baseline justify-between gap-4">
-                <a class="font-semibold text-navy hover:underline" href={p(`${LESSON_1.path}${a.portion}/`)}>{a.title}</a>
+                <a class="link font-semibold" href={p(`${LESSON_1.path}${a.portion}/`)}>{a.title}</a>
                 <span class="meta whitespace-nowrap">Due {a.due}</span>
               </div>
               <div class="mt-3 flex items-center gap-3">
@@ -90,9 +93,9 @@ const late = (s: (typeof students)[number], k: PortionKey) => k === first.portio
         </ul>
       </div>
       <div class="panel">
-        <h2 class="text-lead">Teacher notes</h2>
+        <h2 class="text-lead font-semibold">Teacher notes</h2>
         <p class="mt-2 text-small text-rule">Each part of a lesson shows its teacher notes while you are here as a teacher.</p>
-        <a class="btn btn-secondary mt-5" href={p(LESSON_1.path)}>Open Lesson 1</a>
+        <a class="btn btn-primary mt-5" href={p(LESSON_1.path)}>Open Lesson 1 <Arrow /></a>
       </div>
     </aside>
   </section>

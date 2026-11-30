@@ -34,15 +34,17 @@ const placeholder = entry.data.status === 'placeholder';
 const slides = entry.data.slidesUrl ?? lesson.data.slidesUrl;
 const docs = entry.data.docsUrl ?? lesson.data.docsUrl;
 const concepts = lesson.data.concepts;
-const materials = lesson.data.materials;
+// Materials are listed where they are picked up: on the lesson's overview and on the Hardware
+// part. The CAD part uses the computer alone and the Software part what is already wired.
+const materials = entry.data.portion === 'hardware' ? lesson.data.materials : [];
 ---
 <Base title={`${entry.data.title} · ${lesson.data.title}`} description={entry.data.objectives[0]}>
   <PageHeader title={entry.data.title} part={entry.data.portion}>
     <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
-      <a href={p(`/lessons/${track}/`)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span>
+      <a href={p(`/lessons/${track}/`)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span>{' '}
       <a href={p(`${base}/`)}>Lesson {lesson.data.number}</a> <span class="mx-1" aria-hidden="true">/</span> {meta.label}
     </nav>
-    <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <p class="status-line meta">
       {!entry.data.reviewed && <span class="badge">{DEMO_LABEL}</span>}
       <span>Lesson {lesson.data.number} · Part {meta.step} of 3 · About {entry.data.durationMinutes} minutes</span>
     </p>
@@ -72,15 +74,18 @@ const materials = lesson.data.materials;
           <p class="mt-1">The objectives above are set. The steps are being written{docs ? ' and live in the lesson doc for now' : ''}.</p>
         </div>
       )}
-      <article class="prose-hh mt-10 max-lg:order-4 max-lg:min-w-0"><Content /></article>
+      <article class="prose-hh mt-12 max-lg:order-4 max-lg:min-w-0"><Content /></article>
 
-      <nav class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-navy pt-6 max-lg:order-5" aria-label="Parts of this lesson">
+      <nav class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-navy pt-6 max-lg:order-5" aria-label="Parts of this lesson">
         {prev ? <a class="btn btn-secondary" href={p(`${base}/${prev}/`)}><Arrow dir="left" /> {label(prev)}</a> : <a class="btn btn-secondary" href={p(`${base}/`)}><Arrow dir="left" /> Lesson overview</a>}
-        {next ? <a class="btn btn-primary" href={p(`${base}/${next}/`)}>Next: {label(next)} <Arrow /></a> : <a class="btn btn-primary" href={p(`/lessons/${track}/`)}>All lessons</a>}
+        {next ? <a class="btn btn-primary" href={p(`${base}/${next}/`)}>Next: {label(next)} <Arrow /></a> : <a class="btn btn-primary" href={p(`/lessons/${track}/`)}>All lessons <Arrow /></a>}
       </nav>
     </div>
 
-    <aside class="grid gap-10 max-lg:contents lg:sticky lg:top-24">
+    {/* `lg:pt-6`: the first heading here is level with "Objectives", which sits 24 px inside
+        its panel. `lg:top-18` takes those 24 px back off, so once the sidebar sticks its
+        words are 96 px from the top, as before. */}
+    <aside class="grid gap-10 max-lg:contents lg:sticky lg:top-18 lg:pt-6">
       {entry.data.modelSrc && <ModelViewer src={entry.data.modelSrc} alt={`3D model for ${entry.data.title}`} label={entry.data.modelCaption} height="h-72" class="max-lg:order-6 max-lg:mt-12" />}
       <div class="max-lg:order-1">
         <SectionLabel>In this lesson</SectionLabel>
@@ -89,9 +94,13 @@ const materials = lesson.data.materials;
             const has = existing.includes(pt.key);
             const current = pt.key === entry.data.portion;
             return (
-              <li data-part={pt.key} class:list={['flex items-center gap-3', current ? 'font-semibold text-navy' : 'text-rule']} aria-current={current ? 'step' : undefined}>
-                <span class:list={['grid h-7 w-7 shrink-0 place-items-center rounded-full text-label font-semibold', current ? 'bg-(--part) text-(--part-ink)' : 'border border-navy text-navy']}>{pt.step}</span>
-                {has ? <a class="hover:underline" href={p(`${base}/${pt.key}/`)}>{pt.label}</a> : <span>{pt.label} · coming soon</span>}
+              <li data-part={pt.key} class="flex items-center gap-3" aria-current={current ? 'step' : undefined}>
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-(--part) text-label font-semibold text-(--part-ink)">{pt.step}</span>
+                {current
+                  ? <span class="font-semibold text-navy">{pt.label}</span>
+                  : has
+                    ? <a class="link" href={p(`${base}/${pt.key}/`)}>{pt.label}</a>
+                    : <span class="text-rule">{pt.label} · coming soon</span>}
               </li>
             );
           })}

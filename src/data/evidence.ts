@@ -59,13 +59,18 @@ export const gap = {
  *  the ages HelpingHand starts at. Until 2026-11-25 the three were competition teams,
  *  engineering courses and the budget of a FIRST Robotics Competition team ($24,250): the
  *  first two are under "Access" now, and the third is gone, because that competition is not
- *  one of the options the page compares. */
-export const headline: Figure[] = [
+ *  one of the options the page compares.
+ *
+ *  Since 2026-11-30 a panel is its number, its label and its source. `detail` is no longer in
+ *  the panel: the three are also the first rows of "All the figures", and it is said there.
+ *  `panel` is the one line a panel still carries under its label: HelpingHand's cost beside
+ *  LEGO's, which is the contrast the section is there to make. */
+export const headline: (Figure & { panel?: string })[] = [
   // Table 5.26.
   { value: '51%', label: 'of middle school science classes take up engineering only a few times a year', detail: 'Another 10% never do. 5% do so once or twice a week.', ...NSSME, tag: 'verified' },
   // Table 2.42, "Developing possible solutions".
   { value: '14%', label: 'of middle school science teachers feel very well prepared to teach students to develop possible solutions to an engineering problem', detail: '28% say they are not adequately prepared. Among high school science teachers it is 8% and 34%.', ...NSSME, tag: 'verified' },
-  { value: '$529.95', label: 'for one LEGO Education Computer Science & AI kit, shared by four students', detail: 'A set for 24 students is $3,499. The parts for one HelpingHand, also shared by four, come to about $150.', source: 'LEGO Education, product page (set 45522)', url: 'https://education.lego.com/en-us/products/lego-education-computer-science-and-ai/45522/', year: '2026', tag: 'verified' },
+  { value: '$529.95', label: 'for one LEGO Education Computer Science & AI kit, shared by four students', detail: 'A set for 24 students is $3,499.', panel: 'The parts for one HelpingHand, also shared by four, come to about $150.', source: 'LEGO Education, product page (set 45522)', url: 'https://education.lego.com/en-us/products/lego-education-computer-science-and-ai/45522/', year: '2026', tag: 'verified' },
 ];
 
 /** `label` is the boxed section label, `title` the sentence under it. */

@@ -36,11 +36,11 @@ const roles = [
       {roles.map((r) => (
         <button type="button" class="panel flex h-full cursor-pointer flex-col items-stretch justify-start p-7 md:p-9" data-role={r.key}>
           <span class="flex items-start justify-between gap-6">
-            <span class="text-statement font-bold leading-tight tracking-[-0.02em] text-navy">{r.title}</span>
+            <span class="text-statement font-bold leading-[1.15] tracking-[-0.02em] text-navy">{r.title}</span>
             <Arrow class="mt-1.5 text-statement text-navy" />
           </span>
-          <span class="mt-3 block max-w-[38ch] text-rule">{r.body}</span>
-          <span class="badge badge-live mt-5 self-start" data-current hidden>Your role now</span>
+          <span class="mt-3 block max-w-[38ch]">{r.body}</span>
+          <span class="badge mt-5 self-start" data-current hidden>Your role now</span>
         </button>
       ))}
     </div>

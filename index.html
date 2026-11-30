@@ -65,6 +65,7 @@
   --navy-tint: color-mix(in oklab, var(--color-navy) 7%, white);
   --navy-line: color-mix(in oklab, white 24%, var(--color-navy));
   --on-navy-soft: color-mix(in oklab, white 82%, var(--color-navy));
+  --navy-raise: color-mix(in oklab, white 14%, var(--color-navy));   /* a hover on navy */
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -155,6 +156,9 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .btn-secondary:hover { background: var(--navy-tint); }
 .btn-on-navy { background: var(--color-white); color: var(--color-navy); }
 .btn-on-navy:hover { background: color-mix(in oklab, white 88%, var(--color-sky)); }
+/* On navy the outlined button turns white, and loses the white fill it has on the page. */
+.band .btn-secondary { border-color: var(--color-white); background: transparent; color: var(--color-white); }
+.band .btn-secondary:hover { background: var(--navy-raise); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Columns split by hairlines, as on the poster. One column on a phone. */
@@ -168,8 +172,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 /* Top to bottom, as on the poster: caption, number, what it counts. A bar is drawn only
    for a percentage, so these three have none. The theme prints the number a page argues
    against in sky, and the one it argues for in white and bold (`stat-number-plain`): these
-   three are the kit's own, so they are white. */
-.stat-panel { display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1.5rem 1.375rem; background: var(--color-navy); color: var(--color-white); }
+   three are the kit's own, so they are white.
+   The 20 px under the caption is written here. The inner pages put the same 20 px there in
+   their markup (`mb-5`, `mt-5`), which is why global.css has no margin on `.stat-caption`. */
+.stat-panel { display: flex; flex-direction: column; height: 100%; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-navy); color: var(--color-white); }
 .stat-caption { margin-bottom: 1.25rem; font-size: var(--t-label); font-weight: 700; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; }
 .stat-number { font-size: var(--t-display); font-weight: 600; line-height: 1; letter-spacing: -0.025em; color: var(--color-sky); font-variant-numeric: tabular-nums; }
 .stat-number-plain { font-weight: 700; color: var(--color-white); }
@@ -189,7 +195,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .wordmark-text { display: inline-flex; align-items: baseline; gap: 0.75rem; }
 /* The HandiWorks mark, traced from the poster: white blocks and a sky link. Navy bands only. */
 .logo-mark { flex: none; width: auto; height: 2.375rem; }
-.wordmark-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.wordmark-name { font-size: var(--t-lead); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .wordmark-co { padding-left: 0.75rem; border-left: 1px solid var(--navy-line); font-size: var(--t-small); font-weight: 400; line-height: 1.2; color: var(--on-navy-soft); }
 .nav-links { display: none; align-items: center; gap: 0.125rem; }
 .nav-link { position: relative; display: inline-flex; align-items: center; height: var(--nav-height); padding: 0 0.875rem; font-size: var(--t-small); font-weight: 600; white-space: nowrap; color: var(--on-navy-soft); transition: color 160ms; }
@@ -383,10 +389,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 #kit .stat-group { margin-top: clamp(2rem, 4vw, 3rem); }
 
 /* Try it now: the two things that run in the browser, side by side. */
-.card-grid { margin-top: 1.75rem; }
+.card-grid { margin-top: 2rem; }
 .card-grid h3 { font-size: var(--t-lead); }
-.card-grid p { margin-top: 0.625rem; color: var(--color-rule); }
-.card-grid .card-lead { color: var(--color-ink); font-weight: 600; line-height: 1.35; }
+.card-grid p { margin-top: 0.625rem; }
+.card-grid .card-lead { font-weight: 600; line-height: 1.35; }
 .card-grid .btn { margin-top: 1.25rem; }
 
 /* closing callout: a lime block. On a laptop its right side, which the words leave empty,
@@ -418,7 +424,9 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .footer-links ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; padding-left: 1rem; border-left: 1px solid var(--navy-line); }
 .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.125rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-soft); }
 @media (min-width: 48rem) {
-  .footer-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
+  /* The first column ends where the left column of a split ends, so "Pages" starts on the
+     page's column line. Same as global.css. */
+  .footer-cols { grid-template-columns: calc((100% - 4rem) * 5 / 12 + 1.5rem - 1px) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
   .footer-cols > * + * { padding-left: 2.5rem; border-left: 1px solid var(--navy-line); }
   .footer-cols > :first-child { padding-right: 2.5rem; }
 }
@@ -615,7 +623,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
           <div class="kit-copy">
             <p class="statement">One finger first. Then the whole hand.</p>
             <p class="measure">Each finger is its own module with its own motor. A class starts with one finger in Lesson 1. The whole hand is four fingers and a thumb.</p>
-            <a class="btn btn-primary" href="kit/">See the kit</a>
+            <a class="btn btn-primary" href="kit/">
+              See the kit
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
           </div>
           <figure class="finger-stage" aria-label="Animated finger linkage">
             <canvas role="img" aria-label="One finger module curling and opening: the motor pulls a link, and the three segments follow"></canvas>
@@ -648,7 +659,10 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <h3>The simulator</h3>
             <p class="card-lead">For students.</p>
             <p>Seven short steps, from a see-saw to the finger of the hand. Drag each one, then answer one question.</p>
-            <a class="btn btn-primary" href="lessons/simulator/">Try the simulator</a>
+            <a class="btn btn-primary" href="lessons/simulator/">
+              Try the simulator
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
           </article>
           <article>
             <h3>The teacher view</h3>
@@ -1611,7 +1625,7 @@ window.addEventListener('resize',scheduleFinger);reduced.addEventListener('chang
           <div>
             <p class="lockup"><svg class="logo-mark" viewBox="0 0 72 100" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M1.5 11.5 23 2v24L1.5 35.5Z" /><path fill="#FFFFFF" fill-rule="evenodd" d="M1.5 41.5 38 25.5v23.7L23 55.8V74L1.5 83.5ZM8.2 50.8a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0-7.6 0Z" /><path fill="#70D0F0" fill-rule="evenodd" d="M41 22A10.75 10.75 0 0 1 62.5 22V64.87L69.94 82.9A10.75 10.75 0 0 1 50.06 91.1L41.81 71.1A10.75 10.75 0 0 1 41 67ZM47.75 22a4 4 0 1 0 8 0a4 4 0 1 0-8 0ZM56 87a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z" /></svg><span class="lockup-name">HandiWorks <small>Co.</small></span></p>
             <p class="footer-tagline"><strong>HelpingHand.</strong> Putting robotics within every student's grasp</p>
-            <a class="btn btn-on-navy" href="mailto:billyjin@gmail.com,gkhan@gmail.com,clarenceli@gmail.com,lingbo.zhang@gmail.com?subject=HelpingHand%20kit%20request&amp;body=School%20or%20group%3A%0AGrade%20or%20ages%3A%0ANumber%20of%20students%3A%0A%0AWhat%20we%20would%20like%20to%20do%20with%20HelpingHand%3A%0A">Request a kit</a>
+            <a class="btn btn-secondary" href="mailto:billyjin@gmail.com,gkhan@gmail.com,clarenceli@gmail.com,lingbo.zhang@gmail.com?subject=HelpingHand%20kit%20request&amp;body=School%20or%20group%3A%0AGrade%20or%20ages%3A%0ANumber%20of%20students%3A%0A%0AWhat%20we%20would%20like%20to%20do%20with%20HelpingHand%3A%0A">Request a kit</a>
           </div>
           <nav aria-label="Footer">
             <h2 class="footer-heading">Pages</h2>

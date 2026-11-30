@@ -31,7 +31,7 @@ const base = `/lessons/${track}/${slug}`;
     <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
       <a href={p(`/lessons/${track}/`)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span> Lesson {entry.data.number}
     </nav>
-    <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <p class="status-line meta">
       {!live && <span class="badge">Coming soon</span>}
       {live && !entry.data.reviewed && <span class="badge">{DEMO_LABEL}</span>}
       {live && entry.data.reviewed && <span class="badge badge-live">Live</span>}
@@ -66,14 +66,14 @@ const base = `/lessons/${track}/${slug}`;
               <div class="flex flex-wrap items-center gap-2">
                 <h3>
                   {x
-                    ? <a class="after:absolute after:inset-0" href={p(`${base}/${pt.key}/`)}>{x.data.title}</a>
+                    ? <a class="link after:absolute after:inset-0" href={p(`${base}/${pt.key}/`)}>{x.data.title}</a>
                     : pt.label}
                 </h3>
                 {!x && <span class="badge">Coming soon</span>}
                 {x && x.data.status === 'placeholder' && <span class="badge">Coming soon</span>}
               </div>
               <p class="mt-1 max-w-[28.5rem]">{pt.blurb}</p>
-              {x && <p class="mt-2">{x.data.objectives.length} {x.data.objectives.length === 1 ? 'objective' : 'objectives'} · {x.data.durationMinutes} min</p>}
+              {x && <p class="mt-2">{x.data.durationMinutes} min</p>}
             </li>
           );
         })}
@@ -82,7 +82,7 @@ const base = `/lessons/${track}/${slug}`;
       <article class="prose-hh mt-12"><Content /></article>
 
       {byKey.has('cad') && (
-        <p class="mt-14 flex border-t border-navy pt-6">
+        <p class="mt-12 flex justify-end border-t border-navy pt-6">
           <a class="btn btn-primary" href={p(`${base}/cad/`)}>Start with CAD <Arrow /></a>
         </p>
       )}
@@ -90,14 +90,8 @@ const base = `/lessons/${track}/${slug}`;
 
     <aside class="grid gap-10">
       {entry.data.modelSrc && <ModelViewer src={entry.data.modelSrc} alt={`3D model for ${entry.data.title}`} label={entry.data.modelCaption} height="h-72" />}
-      {entry.data.concepts.length > 0 && (
-        <div>
-          <SectionLabel>Concepts</SectionLabel>
-          {/* Words to read, not buttons: one plain line, as tall as the row of boxes it
-              replaces (`py-1`), so the list under it stays where it was. */}
-          <p class="mt-4 py-1 text-small">{entry.data.concepts.join(', ')}</p>
-        </div>
-      )}
+      {/* No "Concepts" here: the "New words" box in the text says the same (2026-11-30). A
+          part's page keeps it. */}
       {entry.data.materials.length > 0 && (
         <div>
           <SectionLabel>Materials</SectionLabel>

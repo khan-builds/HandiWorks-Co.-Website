@@ -25,6 +25,14 @@ as branch `LZ-C5.2`.
 
 ## Where things stand
 
+**2026-11-30, 04:45: the design pass is committed and pushed to `LZ-C5.2`.** Lingbo said
+"push everything". It is the two commits after `57b7681`: the one-line fix to the
+simulator's Play ("Keep the simulator's Play running…"), and the pass itself ("Give grey,
+lime and buttons one rule each…"), 31 changed files and one new one
+(`src/components/ClosingBand.astro`). What it is, and what waits for Lingbo, is the first
+entry under [Design changes](#design-changes). Nothing was merged: `main` and the live site
+are at `56fc3f7`, four commits behind the branch.
+
 Checked against GitHub on 2026-11-24 at 11:35 Pacific.
 
 **The new site was merged into `main` on 2026-11-21, as pull request 6.** Lingbo asked for
@@ -937,6 +945,159 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-30, small hours: a pass for consistency and clarity, planned by four reviewers and built by six sessions
+
+Lingbo: "you are a professional designer, using multiple specialized agents and skills
+generate a plan to improve the consistency and clarity of the site including information
+density, site layout, and site coloring (keep it to its current color palette) and then
+assign tmux window agents to implement these changes", and then "continue when the agents
+finish without me".
+
+**How it was done.** Four reviews of commit `57b7681`, each a separate agent with design
+skills loaded: information density (`impeccable`, the taste skill), layout (`impeccable`, `emil-design-eng`), colour inside the existing palette
+(`impeccable`, `dataviz`), and a measured audit of every page at 1440 x 900 in Chrome. Their
+51 findings were sorted into one plan: built, held for Lingbo, or not built. Six sessions in
+a tmux session called `hh-design` then built it, each owning a set of files: `hd-system`
+(shared styles, footer, Team, 404, styleguide), `hd-problem` (The Problem), `hd-kit` (The Kit,
+For teachers), `hd-lessons` (the Lessons page, Lesson 1), `hd-app` (Simulator, dashboards,
+Classroom demo) and `hd-home` (the homepage below its story). The plan, the four reports and
+each session's before-and-after sheets are in `screenshots/design-pass/` (`plan.md`,
+`reports/`, and a folder per session).
+
+**Committed and pushed to `LZ-C5.2` at 04:45 on 2026-11-30**, when Lingbo said "push
+everything" to another session; not merged into `main`. Until then it sat in the working
+folder on top of `57b7681`: 32 changed files, this one and `README.md` among them, and one
+new one, `src/components/ClosingBand.astro`. It went in as two commits, the fix to Play
+below by itself and the rest together. The site builds (18 pages), `npm run check`
+shows no errors, and `npm run shots` prints no script error and nothing loaded from another
+site on any page. `screenshots/rehearsal/` is this build, taken at 01:25; the set before it
+is `screenshots/rehearsal-before-design-pass/`. Seen in headless Chrome only. Before the
+commit the working folder was built once more in a private copy: 18 pages, `astro check`
+with no errors, and its 55 files are byte for byte the site in the offline copy below.
+
+The offline copy of this build is
+`~/workspace/HelpingHand-site-offline-2026-11-30-design-pass.zip`, made at 01:31: its site is
+byte for byte the build that was checked (55 files), and served by its own `serve.py` seven
+pages, the hand's model and the font all answer. The three zips of 2026-11-29 were left
+beside it (`fluid-simulator`, `finger-curl`, which is the live site, and `vex-prices`).
+
+**What the reviews found.** The skeleton was sound: one set of column edges, one nav, one
+footer, one section spacing, one boxed label, one table, six type sizes. The drift was in
+five places, and each became a rule, now written into [Theme](#theme):
+
+1. Grey carried answers and not only captions: 53% of For teachers' words were grey, 43% of
+   Classroom demo's, 36% of Lessons'. Now a sentence at body size is black (white on navy),
+   and grey is for captions, sources, small secondary lines and "not yet".
+2. Lime did about ten jobs. Now it marks a result and nothing else.
+3. Buttons followed no rule: "Open Lesson 1" was filled on two pages and outlined on two,
+   and 12 of 19 filled buttons that open a page carried an arrow. One rule now decides fill
+   and arrow.
+4. One fact was said two or three times inside a section. Each is now said once. No fact
+   was dropped: some lines moved into the rows that open.
+5. One-off numbers: the closing band built three ways, the status line written three ways,
+   four sizes of numbered circle, three tints for one job. Each is one shared piece now.
+
+**Measured before and after**, with the reviewers' own script, 1440 x 900:
+
+| | Before | After |
+|---|---|---|
+| Words on the 16 pages (nav and footer apart) | 5,839 | 5,399 |
+| Grey share of the words: For teachers | 53% | 4% |
+| Classroom demo | 43% | 0% |
+| Lessons | 36% | 20% (the three coming-soon summaries, grey on purpose) |
+| The Kit | 28% | 22% |
+| Lesson 1, Software | 25% | 1% |
+| Homepage below the story | 24% | 0% |
+| Team | 15% | 0% |
+| Lime elements at rest, whole site | 18 | 12 |
+| Colours on a page at rest that were neither a token nor a named mix | 4 | 1 (the grid line of the simulator's stage) |
+| The Problem, height | 3,819 px | 3,619 px |
+| The Kit, height | 4,571 px | 4,427 px |
+
+**What changed, page by page.**
+
+| Page | Change |
+|---|---|
+| Every page | The footer's "Request a kit" is outlined, so a page that ends on a closing band shows one filled button, not two. The footer's two lists start on the page's column line (15 and 8 px to the right). A link to a section lands with its label 48 px under the nav; before, the foot of the section above showed. An outlined button has a white fill, so it reads as a button on a grey panel |
+| The Problem | The title band's two bars are drawn at their true share on a track (42% was drawn longer than the 51% below it), and both numbers are sky: white is kept for a number that is HelpingHand's. "In most classrooms": each panel is number, label, bar and source; the lines of small print moved into "All the figures" (21 rows, from 18), and LEGO's price is said once in the section, not three times. The comparison: each row's cost for one student is its own bold line ("About $38 each", "About $132 each"), because the first line compares a hand for four with a robot for one; where a price came from is said once, under the table. HelpingHand's name cell is white and its three value cells lime. The table's heading is its claim: "Three of the five options below hand the student a manual." The "Change one bar" drawing is navy line art like the drawing beside it. In the closing band the two buttons sit under the two points. In "How we compare" the key comes before the table, lime means only "made by the student", and "planned" is a dashed grey outline |
+| The Kit | The four printed parts are a list under "The hand" and the section "What one hand is made of" is gone, since it described the same four parts. "What exists today" is two lists with a hairline between. In the cost table only the total is lime, the contingency row says what it is, and the paragraph beside it is three sentences, from six; that paragraph stays in view while the table scrolls. "Open Lesson 1" is filled with an arrow. The closing band is labelled "Talk to us", as on the other pages. The circuit's motor terminals are white and its power wire is the red the lesson calls red |
+| For teachers | "In class": each part's minutes are their own line, the words are black, and the section has one button. The cost is said once. The answers under "Questions" and the notes under "What you need" are black |
+| Lessons | The other parts in a lesson's sidebar are underlined links with their coloured numbers; before, they were grey and looked switched off |
+| Lesson 1 | Overview: the sentence that repeated the three cards is gone, a card's small line is its minutes, and "Concepts" left the sidebar, where "New words" says the same. CAD: two sentences that described the page's own layout are gone, and "Sizes in millimeters." under five figures. Software: the notes that explain each line of the program are black. Materials show on the overview and the Hardware part only. "Start with CAD" at the overview's foot is on the right, where "Next" is on a part |
+| Simulator | "What to notice" is an outlined box, so lime on the page is the right answer, the done dot, the handle and the load. "Step 1 of 7" is no longer shown (the numbered row says it); a screen reader still hears it. A disabled "Back" has the site's disabled look. The step's title is as bold as every other heading its size |
+| Dashboards | Student: "Bookmarks" is gone (both its links are in the list beside it), "Practice" is one line and a filled button, and a part not started keeps its coloured number. Teacher: the key to the dots is hidden on a laptop, where every cell spells its state out. Links are underlined on both |
+| Classroom demo | The two role descriptions are black |
+| Team | What each person made is at body size in black, on its own line under the name. The closing band is the shared one |
+| Homepage, below the story | "Try it now" is black. "See the kit" (in "The kit") and "Try the simulator" carry the arrow. The story, the hand, the words beside it, the progress finger and the first screen's buttons are untouched: at 13 scroll positions, once the hand has come to rest, no pixel of the story differs at 1440 or at 390 |
+
+**New shared pieces**, all in `src/styles/global.css` unless named: `.status-line`,
+`.section-tight`, `.split-lead`, `.ruled`, the tokens `--navy-raise`, `--navy-fill`,
+`--wire-power` and `--wire-signal`, a disabled look for `.btn:disabled`, and the component
+`ClosingBand.astro`. `ProcessRail` takes an optional `meta` line per step. They are described
+under [Theme](#theme) and shown at `/styleguide/`.
+
+**A bug found on the way, apart from the design work.** The simulator's Play sometimes moved
+nothing: 6 of 60 presses in a headless test of `57b7681`, the button left on "Pause". When
+the first frame's time was not later than the press, the loop stopped with Play still on.
+One line of `src/scripts/sim/sim.ts` changed (the last line of `tick()`: `if (busy)` became
+`if (busy || playing)`), and 0 of 120 presses stalled afterwards; Pause still stops it, and a
+settled step asks for no frames. It is a commit of its own, so it can be taken back without
+the design pass.
+
+**Decided here, not by Lingbo.** The choices a visitor can see.
+
+| Choice | Why | Not taken |
+|---|---|---|
+| The simulator's "What to notice" box is outlined, not lime | The theme has said since 2026-11-25 that a note is an outlined box, and beside a lime right answer the lime note read as a second answer | Leaving the one lime notice on the site |
+| The Problem's 29% is sky, like 42% | Both are shortfalls. On the homepage a white number is HelpingHand's own | The poster's pair, one sky and one white |
+| HelpingHand's name cell in the comparison is white | Lime is for a cell that holds a result; For teachers' table already did this | The whole row lime, name included |
+| The cost for one student is a bold second line, not a fifth column | A fifth column changes the table Lingbo settled as four plain columns | The column (held, below) |
+| The Kit loses the statement "The body is printed. The rest is bought." | It went with its section; the printed list and the cost table say it | Carrying the sentence over as the list's heading |
+| "Besides the parts, a classroom needs…" sits under the cost table, in the right column | It is about what is bought beyond the table | Full width under the section |
+| On For teachers the minutes read "About 55 minutes in Lesson 1" | The statement above speaks of every lesson, and 55 minutes is Lesson 1's | "About 55 minutes" |
+| On Team each "made" line is on its own row under the name | Beside the address, Lingbo's line broke in two and made that row 28 px taller than the others | Leaving it beside the address |
+| The wiring drawing keeps its colour key | Naming every wire on the drawing needs the boards moved | Redrawing it |
+| "Concepts" stays in the sidebar of the three parts | Only the overview repeats it | Hardware only |
+| The student dashboard keeps both ways into the simulator | Lingbo asked for each of them | Cutting "Practice" |
+| The status words under the student's three parts stay grey | They are small secondary lines | Black |
+| The footer's button is outlined on every page | One look for the footer | Removing it on pages with a closing band |
+| Stat captions keep their tracking | At 0.06em two captions on the homepage wrap between 768 and 780 px wide | Matching the other small capitals |
+
+**Held for Lingbo: nothing built.** Each changes something Lingbo chose or is the wording of
+a claim.
+
+1. The homepage's lime closing block, or the navy band every other page ends on. Both are
+   drawn in `screenshots/design-pass/home/ending-lime-now-or-navy-band.png`. The lime block
+   is 60% of all the lime on the site.
+2. A fifth column, "Per student", in The Problem's comparison.
+3. The simulator's "What to notice" out of the resting state: in 4 of 7 steps it answers
+   the question printed under it. It would save about 115 px a step, which is most of what
+   a step lacks to fit a 780 px-high window.
+4. The 81% sentence out of The Problem's title band (already on Lingbo's list).
+5. Home: "$920" as "About $920", and a fact in place of "Designed for guided first builds".
+6. One sky for the CAD part's colour and the site's accent. They are 1.15 to 1 apart and
+   sit on the same screens.
+7. An arrow on the first screen's "See the kit", inside the story.
+8. The dashboards' "Sample class" strip moved into the title band.
+9. For teachers' breadcrumb, now that the page is a nav link.
+10. One "Before class" in Lesson 1, not two (already on Lingbo's list).
+11. On a phone the homepage's wordmark is 18 px, from 20, as on every inner page. It is in
+    the nav above the story; one line of `index.html` puts it back.
+
+**Not built, and why.** A statement for the two sections that have only a label (new
+words); The Problem's title 42 px lower than other titles (it is centred on its stat block
+on purpose).
+
+**Seen and left.** `scripts/screenshots.mjs` takes each frame of the homepage's story 700 ms
+after the scroll, while the hand is still catching up, so those frames differ from run to
+run: `home-1440-02` to `-06` in the two rehearsal folders differ for that reason alone. It
+also fails with "Chrome exited before it was ready" when `TMPDIR` is a long path. The
+simulator opened by a link that names a step draws the focus box round the step's title.
+The "How we compare" window's VEX cell still carries "Prices from search results".
+
+**Not checked.** A real mouse, trackpad, phone or screen reader; hover states beyond the
+few measured.
+
 ### 2026-11-29, midnight: the Simulator's stage is navy, and the page is drawn in the site's own colours
 
 Lingbo: "can you improve the aesthetics of the simulator", then "make the color scheme of it
@@ -1000,8 +1161,9 @@ thirty-ninth commit's beside this), `stages-1-to-6-1440.png`, `page-step-5-1440.
 | The lime "What to notice" box, the title and the text column are as they were | They are the site's shared pieces | Restyling them for this page alone |
 
 **Not done.** Seen as pictures from headless Chrome only. The drawing on The Problem that links
-here ("Change one bar") still wears the hand's colours on a light panel. Not committed when
-this was written, at midnight: it goes in with the review's fixes, in the same files.
+here ("Change one bar") still wore the hand's colours on a light panel then; the design pass
+of 2026-11-30 made it navy line art. It was committed with the review's fixes, in the same
+files, as `57b7681`, and pushed just after midnight.
 
 ### 2026-11-29, overnight: a review of the whole site, and its fixes by seven sessions at once
 
@@ -4130,10 +4292,10 @@ Sampled from the poster.
 | `white` | `#FFFFFF` | page background, text on navy |
 | `panel` | `#F5F5F5` | quiet panels and rows on the white page |
 | `edge` | `#ECEEF2` | hairline borders, dividers |
-| `lime` | `#E5FEC3` | the highlight, for results only: result cells in tables, "done" and "live" states, a total. Since 2026-11-25 a note or a tip in a lesson is an outlined box, not a lime one |
+| `lime` | `#E5FEC3` | the highlight, for results only: a cell that holds a result, a total, a right answer, "done" and "live". Since 2026-11-25 a note or a tip in a lesson is an outlined box, not a lime one, and since 2026-11-30 that holds everywhere: an empty cell, a row's name cell and a notice (`.note`) are never lime. Two things keep lime that are not results: the simulator's handle and load, and the homepage's closing block |
 | `sky` | `#70D0F0` | the accent, on navy only: big numbers, the logo mark, small decorative strokes |
 | `ink` | `#000000` | body text |
-| `rule` | `#595959` | the thin rule beside a section label, secondary text |
+| `rule` | `#595959` | the thin rule beside a section label; captions, sources and small secondary lines at 14px; anything that is "not yet". Never a sentence at body size (since 2026-11-30) |
 
 Contrast, measured:
 
@@ -4146,6 +4308,13 @@ Contrast, measured:
 | sky on white | 1.8:1 | never text; decoration only |
 
 Light only. There is no dark mode. Navy bands are part of the light theme.
+
+Since 2026-11-30 four more names in `:root`, none of them a new colour. `--navy-raise` is
+white 14% in navy: a raised surface or a hover on navy (it replaced mixes of 10%, 14% and
+16%). `--navy-fill` is navy 22% in white: a data fill on white, as in the "How we compare"
+window. `--wire-power` (`#9D2F16`, the code's brick) and `--wire-signal` (`#1B86D1`) are the
+two wire colours the circuit on The Kit and the wiring drawing in Lesson 1 share; the
+battery's wire was orange in one and brick in the other.
 
 Since 2026-11-25 three more colours appear on the inner pages, all taken from the hand's own
 colour table (`SCHEME` in `index.html` and `src/scripts/hand/view.ts`), so the pages and the
@@ -4162,6 +4331,9 @@ for keywords, the theme's grey for comments, the hand's carriage brick `#9D2F16`
 and constants, its first-segment blue `#21459D` for functions, and its link orange darkened
 to `#8F4712` for text in quotes. Each is 6:1 or better on the grey panel. Until 2026-11-25
 the code used a stock editor theme, and two of its colours were under 4.5:1.
+Since 2026-11-30 the notes at the end of each line of Lesson 1's program (the `CodeNotes`
+block) are black, not grey: they are what the lesson asks the student to read. A comment in
+any other code keeps the grey.
 
 ### Type
 
@@ -4187,9 +4359,14 @@ One family: Inter, self-hosted, no other typeface. One copy of the font files li
   The homepage's first screen and its four scene headings keep their own larger sizes.
 - Page titles: 700. White on a navy band; navy on the homepage's light stage.
 - Section labels: 600, uppercase, white on a navy box, 13px.
-- Text on white is black. The sentence that leads a section is black and bold, or regular
-  with its key words in bold, which is how the poster writes. Navy text is for small
-  headings and links. Grey is for captions and sources.
+- Text on white is black, and since 2026-11-30 that is every sentence at body size: an
+  answer, the note beside a name, what a thing is. Until then grey carried 27% of the words
+  on the demo path. Grey is for captions, sources, small secondary lines and what is "not
+  yet". On navy the same split is white and soft white.
+- Headings, the sentence that leads a section and links are navy. A link is always
+  underlined (`.link`), because a heading beside it is navy too.
+- A small heading at 20px is 600: a card's title, a step's name, the title of a row that
+  opens.
 - Numbers that matter (stats, counts): large. Sky at 600, white at 700.
 - No monospace labels. Code blocks in lessons use the system monospace stack.
 
@@ -4224,20 +4401,55 @@ These are the poster's own parts. Every page is assembled from them.
 - **A row that opens** (`more`). For what most readers do not need: The Kit's circuit and
   specifications, The Problem's research and sources. Closed until asked for.
 - **Closing band** (`band-close`). The navy band that ends a selling page with its one
-  action: "Request a kit" on The Kit, For teachers and Team.
+  action: "Request a kit" on The Kit, For teachers and Team. Since 2026-11-30 those three
+  are one component, `ClosingBand.astro`: a label ("Talk to us" unless given), a statement
+  at the left, the words and the button at the right, and the line of four addresses when
+  `addresses` is set. The Problem's band is its own: two numbered points with its two
+  buttons under them. The footer's "Request a kit" is outlined, so the band's is the one
+  filled button at a page's foot.
 - **Panel.** `panel` grey block for supporting text.
 - **Stat panel.** Navy block. Top to bottom: small uppercase caption, big number, what it
   counts, a round-ended bar as long as the number, source. The number the page argues
-  against is `sky`; the one it argues for is white. A bar is drawn only for a percentage.
+  against is `sky`; the one it argues for is white. A bar is drawn only for a percentage,
+  at its true share of a track (since 2026-11-30).
   Several figures share one block, split by hairlines.
 - **Result table.** Navy header row with white text, `lime` cells for the results, thin grey
-  lines between all cells.
+  lines between all cells. Lime only where a cell holds a result: not an empty cell, and not
+  the name that starts the row.
 - **Numbered point.** Navy circle with a white number, sitting on the left edge of a `panel`
-  row.
+  row. Numbered circles come in two sizes: 44px (a numbered point, a step of the rail, the
+  simulator's steps) and 28px (a line of a contents list, a sidebar, a step in a lesson's
+  text).
 - **Timeline.** A navy line with small open circles. On a wide screen the date and the text
   swap sides from one step to the next, as in the poster's "Next steps".
-- **Buttons.** Primary: navy fill, white text. Secondary: 1px navy border, navy text.
-  On a navy band: white fill, navy text. All 14px.
+- **Buttons.** Primary: navy fill, white text. Secondary: 1px navy border, navy text, white
+  fill. On a navy band the same two classes flip: white fill with navy text, and a white
+  outline. All 14px. Which is which, since 2026-11-30:
+  1. Filled is the one way onward from a block (a section, a band, a row of cards): at most
+     one in a block.
+  2. Outlined is the second choice beside a filled button, a way back, and anything that
+     acts on this page.
+  3. A right arrow on every filled button that opens another page of the site, and on no
+     outlined button. A left arrow on a way back. The out-arrow on a button that leaves the
+     site.
+  4. No arrow for mail ("Request a kit"), an action in place, or a download.
+  5. A button that cannot be pressed is dashed grey on the grey panel, whether it carries
+     `disabled` or `aria-disabled`.
+  The first screen of the homepage is the one place the rule is not applied: its "See the
+  kit" is inside the story and has no arrow.
+- **Status line** (`status-line`). The one line under a page's title: the status label,
+  then a short sentence in `meta`. One form on every page since 2026-11-30; the dashboards
+  carry theirs in the grey strip under the band.
+- **A note** (`note`). The one thing on a page that needs saying, in an outlined box, the
+  same box a lesson's aside is. Not lime.
+- **Smaller pieces**, since 2026-11-30. `section-tight` opens a page that is worked in (the
+  simulator, the dashboards) 40px under its band. `split-lead` keeps the left column of a
+  split in view while a tall right column scrolls (The Kit's cost). `ruled` is a plain ruled
+  list, a navy rule on top and a hairline under each row, for a list that is not name and
+  note. A link to a section lands with its label 48px under the nav.
+- **Spacing inside a section.** Label to what follows 28px; statement to its paragraph
+  20px; statement or paragraph to the block they are about 32px; one block to the next
+  48px.
 - **Status labels.** Three words in one look, a navy outline: Prototype, Demo, Coming soon.
   They stay, because the site is a mock and says so, one to a page, under its title. Lime is
   kept for "Live", a lesson the team has signed off. "Demo · subject to change" is Lingbo's
@@ -4248,6 +4460,8 @@ These are the poster's own parts. Every page is assembled from them.
   [Colours](#colours)): on the part's number wherever it is shown (Lessons, a lesson's
   overview and sidebar, For teachers, the student dashboard) and in a strip under the title
   of the part's page. Set `data-part="cad"` (or `hardware`, `software`) on the element.
+  Since 2026-11-30 the number keeps its colour whatever the part's state and whichever page
+  it is on; a part not started is told by its dot and its word.
 - **Stills.** Where a header shows the hand without a viewer it uses a picture rendered from
   the same models: `public/images/hand-final-v3.webp` on For teachers and
   `finger-final-v3.webp` on Lessons, on the navy band, wide screens only.

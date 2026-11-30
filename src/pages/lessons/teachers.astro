@@ -6,16 +6,19 @@
     since 2026-11-29 (/lessons/teachers/): the Lessons page lists its five sections.
     Not here because the team has not decided or sent them: a grade band and standards, how a
     school gets a kit and on what terms, a photo or a video of a printed hand. They are listed
-    in docs/README.md under "Who owes what". */
+    in docs/README.md under "Who owes what".
+    Since 2026-11-30, the design pass (screenshots/design-pass/plan.md): each figure is said
+    once in "What it costs", "In class" has one button, a part's minutes are a line under its
+    name, and the closing band is the shared `ClosingBand`. */
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
 import ProcessRail from '../../components/ProcessRail.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
 import Arrow from '../../components/Arrow.astro';
 import { p, asset, demo, mailto, KIT_REQUEST } from '../../lib/url';
 import { LESSONS_HOME, PORTIONS, type PortionKey } from '../../lib/lessons';
-import { team } from '../../lib/team';
 import { options, costTotals, about } from '../../data/compare';
 import { needs, CLASS_SIZE, GROUP } from '../../data/kit';
 
@@ -26,10 +29,13 @@ const total = parts.reduce((n, x) => n + x.data.durationMinutes, 0);
 /* A term a teacher may not know gets a few plain words where it first appears. The Mega's are
    The Kit's own, from its parts list (`bought` in src/data/kit.ts). */
 const PLAIN: Partial<Record<PortionKey, string>> = { hardware: 'The Mega is the small programmable board that runs the hand.' };
+/* A part's minutes are a line of their own under its name (`meta`), since 2026-11-30: they
+   were the last clause of each paragraph. */
 const steps = PORTIONS.map((pt) => ({
   title: pt.label,
   part: pt.key,
-  body: [pt.blurb, PLAIN[pt.key], minutes(pt.key) ? `About ${minutes(pt.key)} minutes in Lesson 1.` : ''].filter(Boolean).join(' '),
+  meta: minutes(pt.key) ? `About ${minutes(pt.key)} minutes in Lesson 1` : undefined,
+  body: [pt.blurb, PLAIN[pt.key]].filter(Boolean).join(' '),
 }));
 
 const bill = costTotals();
@@ -54,7 +60,7 @@ const questions = [
     <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
       <a href={p(LESSONS_HOME)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span> For teachers
     </nav>
-    <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <p class="status-line meta">
       <span class="badge">Prototype</span>
       <span>Not yet used in a classroom.</span>
     </p>
@@ -71,11 +77,9 @@ const questions = [
   <section class="section" id="class">
     <SectionLabel>In class</SectionLabel>
     <p class="statement">Every lesson has three parts. Each part is one class session.</p>
-    <ProcessRail steps={steps} class="mt-10" />
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href={p('/lessons/beginner/01-finger-module/')}>Open Lesson 1 <Arrow /></a>
-      <a class="btn btn-secondary" href={p('/lessons/simulator/')}>Try the simulator</a>
-    </div>
+    <ProcessRail steps={steps} class="mt-8" />
+    {/* One way onward. "Try the simulator" is under "See it for yourself". */}
+    <a class="btn btn-primary mt-12" href={p('/lessons/beginner/01-finger-module/')}>Open Lesson 1 <Arrow /></a>
   </section>
 
   <section class="section" id="cost">
@@ -83,8 +87,8 @@ const questions = [
     <div class="split">
       <div>
         <p class="statement">{about(bill.total * hands, true)} in parts for a class of {CLASS_SIZE}.</p>
-        <p class="measure mt-5">One hand is {about(bill.total)} in parts and is shared by a group of {GROUP}, so a class of {CLASS_SIZE} needs {hands}.</p>
-        <p class="measure mt-4 text-rule">Ours is the cost of the parts of a prototype, not a selling price. LEGO Education's is its list price.</p>
+        <p class="measure mt-5">One hand is shared by a group of {GROUP}, so a class of {CLASS_SIZE} needs {hands}.</p>
+        <p class="measure mt-4">Ours is the cost of the parts of a prototype, not a selling price. LEGO Education's is its list price.</p>
       </div>
       <div>
         <div class="table-scroll">
@@ -94,7 +98,7 @@ const questions = [
             </thead>
             <tbody>
               <tr>
-                <th scope="row">HelpingHand <span class="block text-small font-normal text-rule">Parts, not a price</span></th>
+                <th scope="row">HelpingHand</th>
                 <td class="result text-right! tabular-nums">{about(bill.total, true)}</td>
                 <td class="result text-right! font-bold tabular-nums">{about(bill.total * hands, true)}</td>
               </tr>
@@ -123,7 +127,7 @@ const questions = [
         <p class="measure mt-5"><a class="link" href={p('/kit/#parts')}>Every part of the hand</a>, printed and bought, is listed on The Kit.</p>
         <p class="measure mt-4">The files to print and an assembly guide are not published yet. To ask for them, <a class="link" href={mailto('HelpingHand print files and assembly guide')}>write to us</a>.</p>
       </div>
-      <ul class="rows" style="--rows-name: 10rem">
+      <ul class="rows">
         {needs.map((n) => (
           <li><p>{n.item}</p><p>{n.note}</p></li>
         ))}
@@ -138,19 +142,19 @@ const questions = [
           whatever the length of the words above them. */}
       <div class="flex flex-col items-start">
         <h3 class="text-lead">The teacher view</h3>
-        <p class="mt-2 mb-5 text-rule">A made-up class of 20: who has finished which part of Lesson 1, and what is assigned.</p>
-        <a class="btn btn-primary mt-auto" href={demo('teacher')}>See the teacher view</a>
+        <p class="mt-2 mb-5">A made-up class of 20: who has finished which part of Lesson 1, and what is assigned.</p>
+        <a class="btn btn-primary mt-auto" href={demo('teacher')}>See the teacher view <Arrow /></a>
       </div>
       <div class="flex flex-col items-start">
         <h3 class="text-lead">Teacher notes</h3>
-        <p class="mt-2 mb-5 text-rule">Lesson 1 has them on every part: timing, common mistakes, and an answer key.</p>
+        <p class="mt-2 mb-5">Lesson 1 has them on every part: timing, common mistakes, and an answer key.</p>
         {/* Lands on the notes themselves (`#teacher-notes`, in TeacherNotes.astro), at the end of
             the Software part: the part whose notes are the three the line above names. */}
         <a class="btn btn-secondary mt-auto" href={demo('teacher', '/lessons/beginner/01-finger-module/software/#teacher-notes')}>Read a lesson with its notes</a>
       </div>
       <div class="flex flex-col items-start">
         <h3 class="text-lead">The simulator</h3>
-        <p class="mt-2 mb-5 text-rule">What a student does before the kit is on the table: seven steps, from a see-saw to the finger.</p>
+        <p class="mt-2 mb-5">What a student does before the kit is on the table: seven steps, from a see-saw to the finger.</p>
         <a class="btn btn-secondary mt-auto" href={p('/lessons/simulator/')}>Try the simulator</a>
       </div>
     </div>
@@ -165,21 +169,9 @@ const questions = [
     </dl>
   </section>
 
-  <section class="band band-close">
-    <div class="wrap">
-      <SectionLabel>Talk to us</SectionLabel>
-      <div class="split">
-        <p class="statement text-white">Kits are not for sale yet.</p>
-        <div>
-          <p class="measure text-(--on-navy-soft)">Tell us your school, the grade and the class size.</p>
-          <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
-          {/* The same four addresses as text, for a reader whose browser has no mail program
-              to open: one click selects the whole list. One line at 1440 (582 px in a 597 px
-              column), which is why it has no words in front. The Kit's closing band has the
-              same line. */}
-          <p class="meta mt-4 select-all">{team.map((m) => m.email).join(', ')}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  {/* The Kit's closing band has the same words. */}
+  <ClosingBand statement="Kits are not for sale yet." addresses>
+    <p class="measure">Tell us your school, the grade and the class size.</p>
+    <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
+  </ClosingBand>
 </Base>

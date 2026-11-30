@@ -7,8 +7,8 @@
  *     the link. A cell nobody could read at its source says "To be confirmed".
  *     One exception, since 2026-11-29 and on Lingbo's word: VEX's store refuses the tools on
  *     the build machine, so VEX's three prices are the ones search results showed for its
- *     store pages that day. Each cell says so, and so does the window. Nobody on the team has
- *     read them on VEX's pages yet.
+ *     store pages that day. The note under the table says so, and so does the window. Nobody
+ *     on the team has read them on VEX's pages yet.
  *   - Mechanics is rated against CONCEPTS, a list merged from the seven public lists in LISTS.
  *     A concept can earn three marks: E, explained (an official lesson or help page teaches it
  *     by name); S, built from steps (the official build instructions for a set model have the
@@ -20,10 +20,16 @@
  *   - Since 2026-11-29 a Cost cell also gives the cost for each student, where the row itself
  *     says how many students the price serves: `each()` below divides the row's own two
  *     numbers. VEX's row says "one team" and no number of students, so it has none.
+ *     Since 2026-11-30 that figure is the cell's second line (`each`), in black semibold: the
+ *     prices above it are for one hand, one robot or a whole team, and this is the one line
+ *     that compares like with like. Where a price was read stays out of the cells: it is in
+ *     the note under the table and in the window.
  * Checked on 2026-11-24. Prices change: read them again before quoting one in print.
  */
 export type Src = { label: string; url: string };
 export type Cell = { text: string; detail?: string; src?: Src; tbc?: boolean };
+/** A Cost cell: `text` is the maker's price, `each` the same price for one student. */
+export type Cost = Cell & { each?: string };
 export type Key = 'lego' | 'vex' | 'mbot' | 'sphero' | 'ftc' | 'hh';
 /** How the robot gets built: from a step-by-step manual, to the student's own design, with
  *  nothing to build at all, or guided with the reason given at each step. */
@@ -35,7 +41,7 @@ export type Option = {
   maker: string;
   ours?: boolean;
   reach: Cell;
-  cost: Cell;
+  cost: Cost;
   ages: Cell;
   more: Cell;
   build: Cell & { kind: Build; tag: string };
@@ -70,12 +76,12 @@ export const manual = {
   advice: VEX_KB_BUILD,
 };
 
-/** A price shared out among the students it serves, for a Cost cell: "about $132 each". Where
+/** A price shared out among the students it serves, for a Cost cell: "About $132 each". Where
  *  the maker gives a range of students the answer is a range, lowest first. `step` is what
  *  it is rounded to: a dollar, or $10 where the price itself is only "about". */
 const each = (price: number, students: number, most = students, step = 1) => {
   const one = (n: number) => '$' + (Math.round(price / n / step) * step).toLocaleString('en-US');
-  return `about ${most === students ? one(students) : `${one(most)} to ${one(students)}`} each`;
+  return `About ${most === students ? one(students) : `${one(most)} to ${one(students)}`} each`;
 };
 
 export const options: Option[] = [
@@ -84,7 +90,7 @@ export const options: Option[] = [
     name: 'Computer Science & AI kit, grades 6–8',
     maker: 'LEGO Education',
     reach: { text: 'No figure published', detail: 'We found no count of schools or students on LEGO Education’s site.' },
-    cost: { text: '$529.95', detail: `For 4 students: ${each(529.95, 4)}. $3,499 for 24.`, src: LEGO },
+    cost: { text: '$529.95', each: each(529.95, 4), detail: 'For 4 students. $3,499 for 24.', src: LEGO },
     ages: { text: 'Grades 6–8', detail: 'Other grades need other kits.', src: LEGO },
     more: { text: 'None found' },
     build: { kind: 'steps', tag: 'Step by step', text: 'Building instructions in the box', src: LEGO },
@@ -98,8 +104,8 @@ export const options: Option[] = [
     name: 'V5 Competition Starter Kit',
     maker: 'VEX Robotics',
     reach: { text: '316,271 students', detail: 'In all VEX competitions, 2024–25.', src: { label: 'REC Foundation, annual report 2024–25', url: 'https://online.flippingbook.com/view/607606491' } },
-    cost: { text: '$1,284.99', detail: 'For one team. Price from search results, 29 Nov 2026.', src: VEX_STORE },
-    ages: { text: 'Middle school and up', detail: 'Through college. VEX gives no age.', src: VEX_KB_KITS },
+    cost: { text: '$1,284.99', detail: 'For one team.', src: VEX_STORE },
+    ages: { text: 'Middle school and up', detail: 'Through college.', src: VEX_KB_KITS },
     more: { text: 'From $18.99', detail: 'A winch and pulley kit. The next whole kit up, the Competition Super Kit, is $2,149.99. Prices from search results, 29 Nov 2026.', src: VEX_STORE_MORE },
     build: { kind: 'steps', tag: 'Step by step first', text: 'A 215-page manual for the first robot. Teams design the next one.', src: VEX_KB_BUILD },
     circuits: { text: 'Motors and sensors plug into ports', src: VEX_KB_KITS },
@@ -111,7 +117,7 @@ export const options: Option[] = [
     name: 'mBot2',
     maker: 'Makeblock',
     reach: { text: '200,000+ schools', detail: 'All Makeblock products. No date given.', src: { label: 'Makeblock, About us', url: 'https://www.makeblock.com/pages/about-us' } },
-    cost: { text: '$149.99', detail: `One robot. 6 for $1,199.99, for 6 to 12 students: ${each(1199.99, 6, 12)}.`, src: MBOT },
+    cost: { text: '$149.99', each: each(1199.99, 6, 12), detail: 'One robot. 6 for $1,199.99, for 6 to 12 students.', src: MBOT },
     ages: { text: 'Ages 8 and up', src: MBOT },
     more: { text: '$79.99', detail: 'An add-on pack: arm, carrier or surveying robot.', src: MBOT_ADDON },
     build: { kind: 'steps', tag: 'Step by step', text: '“A series of concrete steps are provided for beginners.”', src: MBOT },
@@ -124,7 +130,7 @@ export const options: Option[] = [
     name: 'BOLT+',
     maker: 'Sphero',
     reach: { text: '20,000 institutions', detail: '“Over 40,000 educators, 20,000 education institutions”, written in 2021.', src: { label: 'Sphero, What is Sphero?', url: 'https://sphero.com/blogs/news/what-is-sphero' } },
-    cost: { text: '$199', detail: `For 2 students: ${each(199, 2)}. $3,499 for 15 robots, 30 students.`, src: SPHERO },
+    cost: { text: '$199', each: each(199, 2), detail: 'For 2 students. $3,499 for 15 robots, 30 students.', src: SPHERO },
     ages: { text: 'Grades 3–10', src: SPHERO },
     more: { text: '$25', detail: 'A chariot it pulls, for building blocks.', src: { label: 'Sphero, Chariot', url: 'https://sphero.com/products/chariot' } },
     build: { kind: 'none', tag: 'Nothing to build', text: 'A sealed ball in “a durable waterproof shell”', src: SPHERO },
@@ -138,7 +144,7 @@ export const options: Option[] = [
     name: 'FIRST Tech Challenge',
     maker: 'FIRST',
     reach: { text: '109,000+ students', detail: 'In 81 countries, 2024–25 season.', src: { label: 'FIRST, At a glance', url: 'https://www.firstinspires.org/about/at-a-glance' } },
-    cost: { text: 'About $1,850', detail: `$350 a season plus about $1,500 of parts. Teams of 8 to 12: ${each(1850, 8, 12, 10)}.`, src: FIRST_COST },
+    cost: { text: 'About $1,850', each: each(1850, 8, 12, 10), detail: '$350 a season plus about $1,500 of parts. Teams of 8 to 12.', src: FIRST_COST },
     ages: { text: 'Grades 7–12', src: FIRST_COST },
     more: { text: '$350 a season', detail: 'Paid again each year, for a new game.', src: FIRST_COST },
     build: { kind: 'own', tag: 'Own design', text: 'Students “design and build” a robot “from a kit of parts”', src: FTC_START },
@@ -158,7 +164,7 @@ export const options: Option[] = [
        The share for each student is the exact total, $153.41, over the four who share a hand.
        The table has $15.00 of printed parts and no printer, and since 2026-11-29 the cell
        says so. */
-    cost: { text: 'About $150', detail: `Parts for one hand, for 4 students: ${each(153.41, 4)}. Parts, not a price. A 3D printer is not included.`, src: { label: 'Our cost table, on The Kit', url: '/kit/#cost' } },
+    cost: { text: 'About $150', each: each(153.41, 4), detail: 'For 4 students. Parts, not a price. A 3D printer is not included.', src: { label: 'Our cost table, on The Kit', url: '/kit/#cost' } },
     ages: { text: 'Ages 11 and up' },
     more: { text: 'Print more parts', detail: 'Each added finger needs one more motor.' },
     build: { kind: 'guided', tag: 'Guided: the student draws the parts', text: 'Five CAD steps, each saying what the part is for, then one change of the student’s own', src: { label: 'Lesson 1, Draw the finger', url: '/lessons/beginner/01-finger-module/cad/' } },

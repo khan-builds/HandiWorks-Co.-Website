@@ -17,6 +17,7 @@ import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import Stat from '../components/Stat.astro';
+import Arrow from '../components/Arrow.astro';
 import { p } from '../lib/url';
 import { headline, sections, uncounted, notes, gap } from '../data/evidence';
 import { options, manual, research, guidance, market, strip, totals, GROUPS, LISTS, RATINGS, CHECKED, CONCEPT_COUNT, type Option, type Src, type Mark } from '../data/compare';
@@ -47,7 +48,8 @@ const MARKS: Record<Mark, { letter: string; word: string }> = {
   W: { letter: '*', word: 'Planned, not taught yet' },
 };
 
-const figures = [...sections.flatMap((s) => s.figures), ...uncounted];
+/* Every figure in "All the figures": the three the page leads with, then the rest by subject. */
+const figures = [...headline, ...sections.flatMap((s) => s.figures), ...uncounted];
 
 const sources = new Map<string, string>();
 const cite = (s?: Src) => s && outside(s.url) && sources.set(s.label, s.url);
@@ -55,7 +57,6 @@ for (const f of [gap, ...headline, ...figures, notes.retired, notes.nextSurvey])
 for (const o of others) for (const c of [o.reach, o.cost, o.ages, o.more, o.build, o.circuits, o.code]) cite(c.src);
 for (const r of research) cite(r.src);
 [guidance.src, market, manual.about, manual.advice].forEach(cite);
-const widest = Math.max(gap.first.fill, gap.second.fill);
 
 /* The drawing. Its still form is the linkage a third of the way round, with the path its
    fingertip draws; the script moves the same parts. */
@@ -77,15 +78,16 @@ const CALLOUTS = [
     lede="Popular robotics kits are costly enough to shut schools out, and many of them have students follow a manual."
   >
     {/* The poster's stat panel: two numbers side by side, each with its label in capitals and
-        a bar. The longer bar is full width and the shorter one is in proportion to it. */}
+        a bar. Each bar is its true share of the track behind it, on the same scale as the
+        bars in the panels below. Both numbers are sky: white is for a number that is ours. */}
     <div slot="aside" class="w-full max-w-md lg:w-[26rem]" data-reveal data-count>
       <p class="stat-caption">{gap.caption}</p>
       <div class="mt-5 grid grid-cols-2 gap-x-8">
-        {[gap.first, gap.second].map((g, i) => (
+        {[gap.first, gap.second].map((g) => (
           <div class="grid grid-rows-subgrid row-span-3">
-            <p class:list={['stat-number', i === 1 && 'stat-number-plain']}>{g.value}</p>
+            <p class="stat-number">{g.value}</p>
             <p class="stat-label-caps mt-3" title={g.label}>{g.short}</p>
-            <div class="stat-bar" aria-hidden="true"><span style={`--stat-fill:${(g.fill / widest) * 100}%`}></span></div>
+            <div class="stat-bar" aria-hidden="true"><span style={`--stat-fill:${g.fill}%`}></span></div>
           </div>
         ))}
       </div>
@@ -98,10 +100,12 @@ const CALLOUTS = [
     {/* The price is LEGO's, and the heading says so: the table below it lists kits at $149.99
         and $199. Worded to keep its three lines at 1440 px wide. */}
     <p class="statement">Engineering is rare in class, few teachers were taught it, and a LEGO kit for four costs over $500.</p>
+    {/* A panel is its number, its label and its source. The lines that used to sit under the
+        first two, and the note on the survey that sat under all three, are in "All the
+        figures". The third keeps one line: HelpingHand's cost beside LEGO's. */}
     <div class="stat-group mt-8" data-count>
-      {headline.map((f) => <Stat figure={f} variant="panel" />)}
+      {headline.map((f) => <Stat figure={{ ...f, detail: f.panel }} variant="panel" />)}
     </div>
-    <p class="meta measure mt-4">The class and teacher figures are from the 2018 NSSME+, a national survey of 1,273 schools and 7,600 teachers and the most recent of its kind.</p>
   </section>
 
   <section class="section">
@@ -109,7 +113,7 @@ const CALLOUTS = [
     <div class="split">
       <div>
         <p class="statement">Can you rebuild a LEGO set without the booklet?</p>
-        <p class="lede mt-5">A booklet gets you to a finished model but does not say why it works, so the next model needs another booklet. {number[stepped]} of the {number[others.length].toLowerCase()} options below hand the student a manual in the same way. The trouble is not the steps: it is steps with no reasons.</p>
+        <p class="measure mt-5">A booklet gets you to a finished model but does not say why it works, so the next model needs another booklet. The trouble is not the steps: it is steps with no reasons.</p>
       </div>
 
       {/* The drawing: follow the steps on the left, change the linkage on the right. */}
@@ -141,7 +145,10 @@ const CALLOUTS = [
           <svg viewBox="0 0 280 190" role="img" aria-label="A four-bar linkage with a fingertip. When the length of a bar changes, the path of the fingertip changes.">
             <polyline class="duo-trace" data-trace points={trace(SHAPES[0])} />
             <line class="duo-frame" x1={LEFT[0]} y1={LEFT[1]} x2={RIGHT[0]} y2={RIGHT[1]} />
+            {/* The rod is an outline, as the simulator draws a rod: a navy bar with a white
+                core laid over it. The script moves both. */}
             <polyline class="duo-rod" data-rod points={`${pt(still.b)} ${pt(still.c)} ${pt(still.tip)}`} />
+            <polyline class="duo-rod-core" data-rod points={`${pt(still.b)} ${pt(still.c)} ${pt(still.tip)}`} />
             <line class="duo-crank" data-crank x1={LEFT[0]} y1={LEFT[1]} x2={still.b[0].toFixed(1)} y2={still.b[1].toFixed(1)} />
             <line class="duo-rocker" data-rocker x1={RIGHT[0]} y1={RIGHT[1]} x2={still.c[0].toFixed(1)} y2={still.c[1].toFixed(1)} />
             <circle class="duo-fixed" cx={LEFT[0]} cy={LEFT[1]} r="6" /><circle class="duo-fixed" cx={RIGHT[0]} cy={RIGHT[1]} r="6" />
@@ -155,9 +162,11 @@ const CALLOUTS = [
     </div>
 
     {/* The comparison: four plain columns, ours first, one link a row. The ratings that used
-        to sit beside these are in the "How we compare" window. */}
-    <h3 id="compare" class="mt-14 text-lead">HelpingHand and {number[others.length].toLowerCase()} widely used options</h3>
-    <div class="cmp mt-5" data-cmp>
+        to sit beside these are in the "How we compare" window. Its heading is the table's
+        claim, counted from the data: until 2026-11-30 that sentence was the middle of the
+        paragraph above, and the heading only named the table. */}
+    <h3 id="compare" class="mt-12 text-lead">{number[stepped]} of the {number[others.length].toLowerCase()} options below hand the student a manual.</h3>
+    <div class="cmp mt-8" data-cmp>
       <table class="result-table cmp-table">
         <colgroup><col class="cmp-col-option" /><col class="cmp-col-cost" /><col class="cmp-col-ages" /><col /></colgroup>
         <thead>
@@ -186,7 +195,8 @@ const CALLOUTS = [
                 </tr>
               )}
               <tr class:list={['cmp-row', o.ours && 'cmp-ours', i >= SHOWN && 'cmp-extra']}>
-                <th scope="row" class:list={[mine]}>
+                {/* The name cell is white in every row: lime is for a cell that holds a result. */}
+                <th scope="row">
                   <span class="cmp-lead">{called(o)}</span>
                   <span class="cmp-sub">{o.ours
                     ? <>{o.reach.text}. {o.cost.src && <a class="link" {...to(o.cost.src)}>Our cost table</a>}</>
@@ -196,7 +206,12 @@ const CALLOUTS = [
                   <td data-label={label} class:list={[mine]}>
                     {o[k].tbc
                       ? <p class="cmp-tbc">To be confirmed</p>
-                      : <><p class="cmp-lead">{o[k].text}</p>{o[k].detail && <p class="cmp-sub">{o[k].detail}</p>}</>}
+                      : <>
+                          <p class="cmp-lead">{o[k].text}</p>
+                          {/* What it costs for one student, where the row says how many share it. */}
+                          {k === 'cost' && o.cost.each && <p class="cmp-lead cmp-each">{o.cost.each}</p>}
+                          {o[k].detail && <p class="cmp-sub">{o[k].detail}</p>}
+                        </>}
                   </td>
                 ))}
                 <td data-label="How it gets built" class:list={[mine]}>
@@ -224,13 +239,19 @@ const CALLOUTS = [
       #all-figures, #research or #sources opens its row (the script below). */}
   <section class="section more-list">
     <details class="more" id="all-figures">
-      <summary><span class="more-title">All the figures</span><span class="meta">{figures.length} more, each with its source and its year.</span></summary>
-      {sections.map((s, i) => (
-        <div class:list={[i > 0 && 'mt-12']}>
+      <summary><span class="more-title">All the figures</span><span class="meta">{figures.length} of them, each with its source and its year.</span></summary>
+      {/* First the three figures the section "In most classrooms" leads with, under its label,
+          each with the line its panel used to carry. A list under a label needs no sentence. */}
+      <div>
+        <SectionLabel as="h3">In most classrooms</SectionLabel>
+        <div class="figure-list">{headline.map((f) => <Stat figure={f} />)}</div>
+      </div>
+      {sections.map((s) => (
+        <div class="mt-12">
           <SectionLabel as="h3">{s.label}</SectionLabel>
           <p class="statement">{s.title}</p>
-          <p class="lede mt-3">{s.intro}</p>
-          <div class="figure-list mt-6">
+          <p class="lede mt-5">{s.intro}</p>
+          <div class="figure-list mt-8">
             {s.figures.map((f) => <Stat figure={f} />)}
           </div>
         </div>
@@ -238,8 +259,8 @@ const CALLOUTS = [
       <div class="mt-12">
         <SectionLabel as="h3">What nobody counts</SectionLabel>
         <p class="statement">How many schools teach robotics specifically? Nobody knows for sure.</p>
-        <p class="lede mt-3">The last national count of robotics courses is more than a decade old. The school survey this page leans on is from 2018, and <a class="link" href={notes.nextSurvey.url} target="_blank" rel="noopener">the next one was announced for 2027</a>. The national test of technology and engineering skills <a class="link" href={notes.retired.url} target="_blank" rel="noopener">was retired in 2023</a>. We show each figure with its date rather than pretend a newer number exists.</p>
-        <div class="figure-list mt-6">{uncounted.map((f) => <Stat figure={f} />)}</div>
+        <p class="lede mt-5">The last national count of robotics courses is more than a decade old. The school survey this page leans on is the 2018 NSSME+, a national survey of 1,273 schools and 7,600 teachers. It is the most recent of its kind, and <a class="link" href={notes.nextSurvey.url} target="_blank" rel="noopener">the next one was announced for 2027</a>. The national test of technology and engineering skills <a class="link" href={notes.retired.url} target="_blank" rel="noopener">was retired in 2023</a>. We show each figure with its date rather than pretend a newer number exists.</p>
+        <div class="figure-list mt-8">{uncounted.map((f) => <Stat figure={f} />)}</div>
       </div>
     </details>
 
@@ -256,13 +277,13 @@ const CALLOUTS = [
           <div class="manual-frame" data-manual-frame hidden></div>
           <div class="manual-bar">
             <button type="button" class="btn btn-primary manual-open" data-manual-open hidden>Open the manual here</button>
-            <a class="btn btn-secondary" href={manual.pdf} target="_blank" rel="noopener">Open it on VEX’s site</a>
+            <a class="btn btn-secondary" href={manual.pdf} target="_blank" rel="noopener">Open it on VEX’s site <Arrow dir="out" /></a>
           </div>
           <p class="meta measure mt-3">{manual.pages} pages, 18 MB, loaded from VEX’s own server when you ask for it. Build instructions © VEX Robotics, Inc. We show them as VEX publishes them and keep no copy.</p>
         </div>
       </div>
 
-      <div class="split mt-14">
+      <div class="split mt-12">
         <h3 class="statement">What researchers say about building from steps</h3>
         <ul class="quotes">
           {research.map((r) => (
@@ -274,7 +295,7 @@ const CALLOUTS = [
         </ul>
       </div>
 
-      <div class="split mt-14">
+      <div class="split mt-12">
         <h3 class="statement">The other side</h3>
         <div>
           <p class="measure">“{guidance.quote}”</p>
@@ -287,7 +308,7 @@ const CALLOUTS = [
     <details class="more" id="sources">
       <summary><span class="more-title">Sources</span><span class="meta">{sources.size} documents and pages, checked in October and November 2026.</span></summary>
       <p class="measure">Vendor prices change, so each one carries the year it was read.</p>
-      <ol class="sources mt-6">
+      <ol class="sources mt-8">
         {[...sources.entries()].map(([name, url]) => (
           <li><a class="link" href={url} target="_blank" rel="noopener">{name}</a></li>
         ))}
@@ -313,7 +334,15 @@ const CALLOUTS = [
 
       <h3>Mechanics, circuits and code</h3>
       <p>What each option teaches, read from its maker’s own lessons and help pages.</p>
-      <table class="result-table cmp-table cmp-over mt-4">
+      {/* The key to the squares, above the table they are in: a reader meets the rule before
+          the 54 squares it explains. In this window lime means one thing, made by the student,
+          so the name cell of our own row is white here too. */}
+      <div class="cmp-key mt-4">
+        <p class="meta"><span class="strip-cell" style="--share:0.6"><span>3</span></span> <span>One square for each group of mechanics concepts, in this order: {GROUPS.map((g) => g.short.toLowerCase()).join('; ')}. The number is how many of that group’s concepts an official lesson explains.</span></p>
+        <p class="meta"><span class="strip-cell is-made" style="--share:0.6"><span>3</span></span> <span>The student makes at least one of them: draws or designs it, not only assembles it.</span></p>
+        <p class="meta"><span class="strip-cell is-wip" style="--share:0"><span>*</span></span> <span>Planned for HelpingHand, with no lesson on this site yet.</span></p>
+      </div>
+      <table class="result-table cmp-table cmp-over mt-5">
         <colgroup><col style="width:20%" /><col style="width:19.5rem" /><col /><col /></colgroup>
         <thead>
           <tr>
@@ -333,7 +362,7 @@ const CALLOUTS = [
             const cells = strip(o.key), t = totals(o.key);
             return (
               <tr>
-                <th scope="row" class:list={[o.ours && 'result']}>{called(o)}<span class="cmp-sub">{o.ours ? o.maker : o.name}</span></th>
+                <th scope="row">{called(o)}<span class="cmp-sub">{o.ours ? o.maker : o.name}</span></th>
                 <td data-label="Mechanics">
                   <div class="strip" role="img" aria-label={`Mechanics: ${t.explained} of ${CONCEPT_COUNT} concepts explained, ${t.made} made by the student${t.wip ? `, ${t.wip} planned` : ''}`}>
                     {cells.map((c) => (
@@ -352,11 +381,6 @@ const CALLOUTS = [
           })}
         </tbody>
       </table>
-      <div class="cmp-key mt-4">
-        <p class="meta"><span class="strip-cell" style="--share:0.6"><span>3</span></span> <span>One square for each group of mechanics concepts, in this order: {GROUPS.map((g) => g.short.toLowerCase()).join('; ')}. The number is how many of that group’s concepts an official lesson explains.</span></p>
-        <p class="meta"><span class="strip-cell is-made" style="--share:0.6"><span>3</span></span> <span>The student makes at least one of them: draws or designs it, not only assembles it.</span></p>
-        <p class="meta"><span class="strip-cell is-wip" style="--share:0"><span>*</span></span> <span>Planned for HelpingHand, with no lesson on this site yet.</span></p>
-      </div>
 
       <h3>How widely each is used, and the cost to go further</h3>
       <table class="result-table cmp-table mt-4">
@@ -371,7 +395,7 @@ const CALLOUTS = [
         <tbody>
           {rows.map((o) => (
             <tr>
-              <th scope="row" class:list={[o.ours && 'result']}>{called(o)}<span class="cmp-sub">{o.ours ? o.maker : o.name}</span></th>
+              <th scope="row">{called(o)}<span class="cmp-sub">{o.ours ? o.maker : o.name}</span></th>
               {([['reach', 'How widely it is used'], ['more', 'Cost to go further']] as const).map(([k, label]) => (
                 <td data-label={label}>
                   <p class:list={[o[k].tbc && 'cmp-tbc']}>{o[k].src ? <a class="link" {...to(o[k].src!)}>{o[k].text}</a> : o[k].text}</p>
@@ -453,21 +477,25 @@ const CALLOUTS = [
       <div class="split">
         <div>
           <p class="statement text-white">Every student deserves the chance to build a foundation in robotics.</p>
-          <p class="measure mt-5 text-(--on-navy-soft)">We are not trying to replace competition robotics: we are going after what comes before it, the kits and the curriculum students start with.</p>
+          <p class="measure mt-5">We are not trying to replace competition robotics: we are going after what comes before it, the kits and the curriculum students start with.</p>
           {/* The team's goal, in the poster's words (docs/README.md, "Words from the poster"). */}
-          <p class="measure mt-4 text-(--on-navy-soft)">Our goal is to <strong class="text-white">transform</strong> how robotics is taught in the classroom, fostering the highest level of creativity while prioritizing accessibility.</p>
+          <p class="measure mt-4">Our goal is to <strong>transform</strong> how robotics is taught in the classroom, fostering the highest level of creativity while prioritizing accessibility.</p>
         </div>
-        <ol class="numbered on-navy">
-          <li>Provide a <strong>scalable</strong> framework that evolves alongside the learner.</li>
-          {/* The poster's second objective names "(FIRST, VEX, LEGO, etc.)". FIRST is a competition,
-              and the sentence beside this list says we do not replace those: Lingbo took it out
-              of the list here on 2026-11-25. */}
-          <li>Offer an <strong>affordable</strong> and <strong>accessible</strong> alternative to traditional robotics kits (VEX, LEGO, etc.)</li>
-        </ol>
-      </div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href={p('/kit/')}>See the kit</a>
-        <a class="btn btn-secondary" href={p('/lessons/beginner/')}>Browse the lessons</a>
+        {/* The two ways onward sit in the right column, under the two points, as the button of
+            every other closing band does. */}
+        <div>
+          <ol class="numbered on-navy">
+            <li>Provide a <strong>scalable</strong> framework that evolves alongside the learner.</li>
+            {/* The poster's second objective names "(FIRST, VEX, LEGO, etc.)". FIRST is a competition,
+                and the sentence beside this list says we do not replace those: Lingbo took it out
+                of the list here on 2026-11-25. */}
+            <li>Offer an <strong>affordable</strong> and <strong>accessible</strong> alternative to traditional robotics kits (VEX, LEGO, etc.)</li>
+          </ol>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="btn btn-primary" href={p('/kit/')}>See the kit <Arrow /></a>
+            <a class="btn btn-secondary" href={p('/lessons/beginner/')}>Browse the lessons</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -475,7 +503,7 @@ const CALLOUTS = [
 
 <style is:global>
   /* Every size here is one of the theme's tokens (--t-*), and every colour one of its eight
-     or the hand's own four in the drawing. */
+     or a mix of them that global.css names. */
 
   /* ---------- The drawing ---------- */
   .duo { display: grid; gap: 0.5rem; }
@@ -494,18 +522,23 @@ const CALLOUTS = [
   .duo-robot rect, .duo-robot circle { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2.5; stroke-linejoin: round; }
   .duo-robot circle { fill: var(--color-navy); }
   .duo-frame { stroke: var(--color-rule); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
-  .duo-crank, .duo-rocker, .duo-rod { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-  .duo-crank { stroke: #21459d; }
-  .duo-rocker { stroke: #1b86d1; }
-  .duo-rod { stroke: #d38914; }
+  /* The linkage is navy line art, like the robot beside it: until 2026-11-30 its three bars
+     wore the hand's own blue, sky-blue and gold, and the gold was too faint on the panel.
+     The crank and the rocker are solid bars. The rod, which carries the fingertip, is an
+     outline: a navy bar with a white core, its edge as thick as the robot's lines. */
+  .duo-crank, .duo-rocker, .duo-rod, .duo-rod-core { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .duo-crank, .duo-rocker { stroke: var(--color-navy); stroke-width: 8; }
+  .duo-rod { stroke: var(--color-navy); stroke-width: 10; }
+  .duo-rod-core { stroke: var(--color-white); stroke-width: 5; }
   .duo-trace { fill: none; stroke: var(--color-navy); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0.55; }
   .duo-fixed { fill: var(--color-navy); }
   .duo-pin { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2; }
-  .duo-tip { fill: var(--color-sky); stroke: var(--color-navy); stroke-width: 2; }
+  .duo-tip { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2.5; }
 
   /* ---------- The comparison ----------
      The theme's result table, with a first line that leads each cell and a quieter line under
-     it. Ours is the lime row in bold. The two tables in the window use the same rules. */
+     it. Ours is the row in bold, its three values on lime and its name on white, as in every
+     result table of the site. The two tables in the window use the same rules. */
   .cmp-table { table-layout: fixed; }
   .cmp-col-option { width: 27%; }
   .cmp-col-cost { width: 24%; }
@@ -516,6 +549,9 @@ const CALLOUTS = [
   .cmp-lead, .cmp-sub { display: block; }
   .cmp-lead { font-size: var(--t-body); line-height: 1.3; }
   .cmp-sub { margin-top: 0.125rem; font-weight: 400; color: var(--color-rule); }
+  /* The cost for one student, the second line of a Cost cell: black and semibold, at the size
+     of the price above it. It is the one line of the column that compares like with like. */
+  .cmp-each { margin-top: 0.125rem; font-weight: 600; color: var(--color-ink); }
   .cmp-tbc { color: var(--color-rule); }
   [data-cmp] .cmp-tbc { font-size: var(--t-body); line-height: 1.3; }
   .cmp-ours .cmp-lead { font-weight: 700; }
@@ -536,10 +572,9 @@ const CALLOUTS = [
     .cmp-table tr + tr { margin-top: 0.75rem; }
     .cmp-table th, .cmp-table td { padding: 0.625rem 0.875rem; border: 0; border-bottom: 1px solid var(--color-edge); }
     .cmp-table tbody th { background: var(--color-panel); }
-    .cmp-table tbody th.result { background: var(--color-lime); }
     .cmp-table tr > :last-child { border-bottom: 0; }
     .cmp-table td { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; }
-    .cmp-table td::before { content: attr(data-label); grid-row: 1 / span 2; font-weight: 600; color: var(--color-rule); }
+    .cmp-table td::before { content: attr(data-label); grid-row: 1 / span 3; font-weight: 600; color: var(--color-rule); }
     .cmp-table td.result::before { color: var(--color-ink); }
     .cmp-table td > * { grid-column: 2; }
     /* Where a cell holds a drawing, its name goes above it. */
@@ -572,7 +607,7 @@ const CALLOUTS = [
      A title too long for a phone wraps beside its mark, not under it, and the note sits under
      the title. On a wide screen the three notes start on one line, the one the right column
      of a split starts on. */
-  .more-list .more-title { flex: 1 1 0; min-width: 0; line-height: 1.25; }
+  .more-list .more-title { flex: 1 1 0; min-width: 0; }
   .more-list .more > summary > .meta { flex: 0 0 100%; padding-left: 2.75rem; }
   @media (min-width: 64rem) {
     .more-list .more-title { flex: 0 0 calc((100% - 4rem) * 5 / 12); }
@@ -591,7 +626,7 @@ const CALLOUTS = [
   @media (min-width: 48rem) { .sources { columns: 2; column-gap: 4rem; } }
 
   /* ---------- Numbered points on a navy band ---------- */
-  .numbered.on-navy > li { background: color-mix(in oklab, white 10%, var(--color-navy)); color: var(--color-white); }
+  .numbered.on-navy > li { background: var(--navy-raise); color: var(--color-white); }
   .numbered.on-navy > li::before { background: var(--color-white); color: var(--color-navy); }
 
   /* ---------- "How we compare" ----------
@@ -606,8 +641,9 @@ const CALLOUTS = [
   html:has(.method[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .method-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; background: var(--color-navy); }
   .method-head h2 { color: var(--color-white); }
-  .method-close { border-color: var(--color-white); color: var(--color-white); }
-  .method-close:hover { background: color-mix(in oklab, white 14%, var(--color-navy)); }
+  /* An outlined button is white-filled on a page and clear on navy: this one is on navy. */
+  .method-close { border-color: var(--color-white); background: transparent; color: var(--color-white); }
+  .method-close:hover { background: var(--navy-raise); }
   .method-close:focus-visible { outline-color: var(--color-white); }
   /* `relative`, so the words kept for screen readers scroll with the body and do not stretch the window. */
   .method-body { position: relative; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.25rem 2rem; }
@@ -639,10 +675,12 @@ const CALLOUTS = [
   .mark + .mark { margin-left: 0.25rem; }
   a.mark { transition: background-color 120ms, color 120ms; }
   a.mark:hover { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
-  .mark-E { background: color-mix(in oklab, var(--color-navy) 14%, white); }
+  /* In this window a colour means one thing. Lime: made by the student, the result the page
+     argues for. The navy fill: explained. A dashed grey outline: planned, not taught yet. */
+  .mark-E { background: var(--navy-fill); }
   .mark-S { background: var(--color-panel); border-color: var(--table-line); color: var(--color-ink); }
   .mark-M { background: var(--color-lime); border-color: var(--lime-edge); }
-  .mark-W { border-style: dashed; background: var(--color-white); }
+  .mark-W { border-style: dashed; border-color: var(--color-rule); background: var(--color-white); }
 
   /* The strip: nine squares, one for each group of concepts, filled as far as the group is
      explained. */
@@ -653,9 +691,14 @@ const CALLOUTS = [
   .strip-names { display: grid; grid-template-columns: repeat(9, 1.75rem); gap: 2px; margin-top: 0.625rem; font-size: var(--t-label); font-weight: 400; line-height: 1; }
   .strip-names > span { justify-self: center; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
   .cmp-over thead th { vertical-align: bottom; }
-  .strip-cell { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--table-line); background: linear-gradient(to top, color-mix(in oklab, var(--color-navy) 22%, white) calc(var(--share, 0) * 100%), var(--color-white) 0); font-size: var(--t-label); font-weight: 600; line-height: 1; color: var(--color-navy); font-variant-numeric: tabular-nums; }
-  .strip-cell.is-made { background: var(--color-lime); border-color: var(--lime-edge); }
-  .strip-cell.is-wip { border-style: dashed; border-color: var(--color-navy); }
+  .strip-cell { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--table-line); background: linear-gradient(to top, var(--navy-fill) calc(var(--share, 0) * 100%), var(--color-white) 0); font-size: var(--t-label); font-weight: 600; line-height: 1; color: var(--color-navy); font-variant-numeric: tabular-nums; }
+  /* Planned: a dashed grey outline, the site's look for "not yet". */
+  .strip-cell.is-wip { border-style: dashed; border-color: var(--color-rule); }
+  /* Made by the student: the square is lime, and the explained share still fills it from the
+     bottom, set in by 3px so that a square explained in full keeps a lime frame. Lime on
+     white is too faint to carry that alone, so a made square also has a navy edge and a
+     bolder numeral. */
+  .strip-cell.is-made { padding: 3px; background: linear-gradient(to top, var(--navy-fill) calc(var(--share, 0) * 100%), transparent 0) content-box, var(--color-lime); border-color: var(--color-navy); font-weight: 700; }
   .strip + .cmp-sub { margin-top: 0.375rem; }
   .cmp-key { display: grid; gap: 0.5rem; max-width: 40rem; }
   .cmp-key .meta { display: flex; align-items: flex-start; gap: 0.75rem; }

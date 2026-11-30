@@ -11,12 +11,17 @@
 
         </CodeNotes>
 
-    The program's text is not changed, and on a wide screen it is drawn exactly as the bare
-    code block is, pixel for pixel. This only wraps the code of each line in a span of its own
+    The program's text is not changed, and on a wide screen every letter is where the bare
+    code block puts it. This only wraps the code of each line in a span of its own
     and gives the note's span a class; the rules that restack them are all inside the
     narrow-screen query below. The note keeps the spaces in front of it, because taking them
     out of its span moves a few letters by a fraction of a pixel on a wide screen: the narrow
     rules drop them instead. A line with no note, or with nothing but a note, is left as it is.
+
+    The notes here are what the page teaches with ("Read the note at the end of each line"),
+    so they are black, not the grey the theme gives a comment (2026-11-30). Only inside this
+    block: a comment in any other code keeps the theme's grey. The colour is the one thing
+    that differs from the bare code block on a wide screen; no letter moves.
 
     `code-notes-wide` and `code-notes-narrow` are for the one sentence in the text that says
     where the notes are: the first shows from 768 px up, the second below it. */
@@ -36,7 +41,10 @@ const out = html
 <Fragment set:html={out} />
 
 <style is:global>
-  /* Narrow screens only: nothing in this block applies from 768 px up. */
+  /* The notes are read as sentences: black. Each comment takes its colour from this name
+     (`style="color:var(--astro-code-token-comment)"`), so it is set here for this block alone. */
+  pre.code-notes { --astro-code-token-comment: var(--color-ink); }
+  /* Narrow screens only: nothing else in this block applies from 768 px up. */
   @media (max-width: 47.99rem) {
     /* Each line becomes a row of its own, so the line feeds between them stop counting and an
        empty line has to be given its height. */

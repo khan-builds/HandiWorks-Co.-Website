@@ -32,9 +32,11 @@ export const bought = [
   { item: 'Push buttons and wiring', qty: 0, note: 'Two buttons give control by hand. Lesson 1 uses one.' },
   { item: 'Screws and nuts', qty: 0, note: 'Small metric screws (M3) hold nearly everything together.' },
 ];
-/* The cost table's one row that is not a bought part, in the words of The Kit's own paragraph
-   beside the table ("the plastic for the printed parts"). */
+/* The cost table's two rows that are not bought parts. Until 2026-11-30 both notes were
+   clauses of The Kit's paragraph beside the table ("the plastic for the printed parts, and a
+   fifth on top for what is not listed yet"); the table now says each once, in its own row. */
 export const PRINTS = { item: '3D prints', note: 'The plastic for the printed parts.' };
+export const CONTINGENCY_NOTE = 'A fifth on top for what is not listed yet.';
 
 /* What a classroom needs that is not part of the hand. The print sizes are the current
    design's largest parts: the electronics plate, 155 x 176 mm on the bed, and the shell,

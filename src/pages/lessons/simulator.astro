@@ -20,13 +20,13 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
     <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
       <a href={p(LESSONS_HOME)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span> Simulator
     </nav>
-    <p class="meta mt-3 flex max-w-3xl flex-wrap items-baseline gap-x-3 gap-y-2">
+    <p class="status-line meta">
       <span class="badge">First version</span>
       <span>Seven steps for Lesson 1, from a see-saw to the finger of the hand. Nothing here is saved.</span>
     </p>
   </PageHeader>
 
-  <section class="section sim pt-10!" data-sim data-hand-data={asset('/hand-data.js')}>
+  <section class="section section-tight sim" data-sim data-hand-data={asset('/hand-data.js')}>
     <nav class="sim-steps" aria-label="Steps">
       <ol>
         {titles.map((title, i) => (
@@ -57,7 +57,9 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
       </div>
 
       <div class="sim-text">
-        <p class="meta" data-count>Step 1 of {titles.length}</p>
+        {/* Not shown since 2026-11-30: the row of numbers above already says which step is open.
+            It stays for a screen reader, which reads it before the title. */}
+        <p class="sr-only" data-count>Step 1 of {titles.length}</p>
         <h2 class="sim-title" data-title tabindex="-1"></h2>
         <p class="sim-do" data-do></p>
         <p class="mt-4" data-waiting hidden>Loading the finger from the CAD…</p>
@@ -175,11 +177,10 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
   .sim input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 0.75rem; height: 1.5rem; margin-top: -0.625rem; border: 0; border-radius: 0; background: var(--color-navy); }
   .sim input[type="range"]::-moz-range-thumb { width: 0.75rem; height: 1.5rem; border: 0; border-radius: 0; background: var(--color-navy); }
   .sim input[type="range"]:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
-  /* A button that cannot be pressed keeps its own look at reduced strength: "Back" on step 1. */
-  .sim .btn:disabled { cursor: not-allowed; opacity: 0.45; transform: none; }
-  .sim .btn-secondary:disabled:hover { background: transparent; }
+  /* A button that cannot be pressed ("Back" on step 1) takes the site's disabled look, from
+     global.css. */
 
-  .sim-title { margin-top: 0.375rem; font-size: var(--t-statement); font-weight: 600; line-height: 1.15; letter-spacing: -0.016em; color: var(--color-navy); text-wrap: balance; }
+  .sim-title { font-size: var(--t-statement); font-weight: 700; line-height: 1.15; letter-spacing: -0.016em; color: var(--color-navy); text-wrap: balance; }
   /* What to drag, in one line. Only where the drawing comes before the words: see the end. */
   .sim-do { display: none; }
   .sim-body { margin-top: 1rem; max-width: 36rem; }
@@ -191,7 +192,7 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
   .sim-choice[aria-pressed="true"] { background: var(--color-navy); color: var(--color-white); }
   .sim-says { margin-top: 0.875rem; max-width: 36rem; font-size: var(--t-small); line-height: 1.55; }
 
-  .sim-question { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--table-line); }
+  .sim-question { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-edge); }
   .sim-question h3 { max-width: 34rem; font-size: var(--t-body); font-weight: 600; line-height: 1.4; color: var(--color-navy); }
   .sim-answers { display: grid; gap: 0.5rem; margin-top: 0.875rem; max-width: 34rem; }
   .sim-answer { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--color-navy); text-align: left; font-size: var(--t-small); font-weight: 400; line-height: 1.35; color: var(--color-navy); cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; }
@@ -209,14 +210,13 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
     .sim-steps button:active, .sim-choice:active, .sim-answer:active { transform: translateY(1px); }
   }
 
-  /* In one column the drawing comes before the words, so the step's number, its title and one
-     instruction are lifted above the drawing. The words' column gives up its box for that, and
-     the grid's gap, which would open between each of them, becomes margins. */
+  /* In one column the drawing comes before the words, so the step's title and one instruction
+     are lifted above the drawing. The words' column gives up its box for that, and the grid's
+     gap, which would open between each of them, becomes margins. */
   @media (max-width: 63.99rem) {
     .sim-grid { gap: 0; }
     .sim-text { display: contents; }
     .sim-text > * { min-width: 0; }
-    .sim-text > [data-count] { order: -4; }
     .sim-text > .sim-title { order: -3; }
     .sim-text > .sim-do { display: block; order: -2; margin-top: 0.625rem; }
     .sim-text > [data-waiting] { order: -1; }

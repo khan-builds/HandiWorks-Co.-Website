@@ -7,10 +7,14 @@
     thing added is what the backend is for, real accounts, which the dashboards already say
     are missing. A fuller roadmap is still Lingbo's to write.
     Each person's address is on their row and in the footer of every page. "Talk to us" is
-    the one button that writes to all four. */
+    the one button that writes to all four.
+    Since 2026-11-30 the list of people is the shared `ruled` list, the line on what a person
+    made is body text in black (it says what the person did: it is not a caption), and the
+    page ends on the shared ClosingBand. */
 import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionLabel from '../components/SectionLabel.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import { asset, KIT_REQUEST } from '../lib/url';
 import { team } from '../lib/team';
 
@@ -33,24 +37,28 @@ const nextSteps = [
         <p class="statement">Founded at NYU Tandon, 2026, as a <span class="whitespace-nowrap">semester-long</span> design project.</p>
         <p class="measure mt-5">HelpingHand started as the answer to a simple question: why does learning robotics cost so much, and why is it taught as three separate subjects?</p>
       </div>
-      <ul class="border-t border-navy">
+      <ul class="ruled">
         {team.map((m) => (
-          <li class="flex items-center gap-5 border-b border-edge py-4">
+          <li class="flex items-center gap-5">
             {m.photo
               ? <img class="h-16 w-16 shrink-0 object-cover" src={asset(m.photo)} alt={`Portrait of ${m.name}`} />
               : <div class="grid h-16 w-16 shrink-0 place-items-center bg-navy text-lead font-bold tracking-tight text-white" aria-hidden="true">{initials(m.name)}</div>}
-            <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-6">
+            {/* Beside the picture: the name and role with the address at their right, and under
+                both, the whole width of the row, the line on what the person made. That line is
+                body text, and on its own row it stays one line for all four at 1440 px (beside
+                the address the longest, Lingbo's, had 322 px and broke in two). On a phone the
+                four stack in the order they are written: name, role, the line, the address. */}
+            <div class="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6">
               <div>
                 <h3 class="text-lead">{m.name}</h3>
                 <p class="font-semibold">{m.role}</p>
-                {/* What the person made, in one line (src/lib/team.ts says where each comes from). */}
-                {m.made && <p class="mt-1 text-small text-rule">{m.made}</p>}
-                {m.bio && <p class="measure mt-1 text-small text-rule">{m.bio}</p>}
               </div>
+              {/* What the person made, in one line (src/lib/team.ts says where each comes from). */}
+              {m.made && <p class="mt-1 sm:col-span-2 sm:row-start-2">{m.made}</p>}
+              {m.bio && <p class="measure mt-1 text-small text-rule sm:col-span-2">{m.bio}</p>}
               {/* A narrow column breaks the address at the @ before it breaks anywhere else.
-                  Beside the name it keeps its one line (`sm:shrink-0`), and the line about what
-                  the person made wraps instead. */}
-              <p class="text-small sm:shrink-0"><a class="link [overflow-wrap:anywhere]" href={`mailto:${m.email}`}>{m.email.split('@')[0]}<wbr />@{m.email.split('@')[1]}</a></p>
+                  Beside the name it keeps its one line. */}
+              <p class="text-small sm:col-start-2 sm:row-start-1"><a class="link [overflow-wrap:anywhere]" href={`mailto:${m.email}`}>{m.email.split('@')[0]}<wbr />@{m.email.split('@')[1]}</a></p>
             </div>
           </li>
         ))}
@@ -68,16 +76,8 @@ const nextSteps = [
     </div>
   </section>
 
-  <section class="band band-close">
-    <div class="wrap">
-      <SectionLabel>Talk to us</SectionLabel>
-      <div class="split">
-        <p class="statement text-white">Teachers, schools, and makers: we want to hear what you would do with a hand like this.</p>
-        <div>
-          <p class="measure text-(--on-navy-soft)">Kits are not for sale yet. Tell us your school, the grade and the class size.</p>
-          <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ClosingBand statement="Teachers, schools, and makers: we want to hear what you would do with a hand like this.">
+    <p class="measure">Kits are not for sale yet. Tell us your school, the grade and the class size.</p>
+    <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
+  </ClosingBand>
 </Base>

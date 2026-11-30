@@ -1,0 +1,30 @@
+---
+/** The navy band that ends a selling page with its one action (The Kit, For teachers, Team).
+    One frame for all three: the boxed label, the statement in the left column of a `split`,
+    and in the right column whatever the page puts in the slot, which is a sentence and a
+    button. `addresses` prints the four addresses as text under the slot, for a reader whose
+    browser has no mail program to open: one click selects the whole list. The line is one
+    line at 1440 (582 px in a 597 px column), which is why it has no words in front. Team
+    leaves it off, because each address is already on its person's row.
+
+    <ClosingBand statement="Kits are not for sale yet." addresses>
+      <p class="measure">Tell us your school, the grade and the class size.</p>
+      <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
+    </ClosingBand> */
+import SectionLabel from './SectionLabel.astro';
+import { team } from '../lib/team';
+interface Props { label?: string; statement: string; addresses?: boolean }
+const { label = 'Talk to us', statement, addresses = false } = Astro.props;
+---
+<section class="band band-close">
+  <div class="wrap">
+    <SectionLabel>{label}</SectionLabel>
+    <div class="split">
+      <p class="statement">{statement}</p>
+      <div>
+        <slot />
+        {addresses && <p class="meta mt-4 select-all">{team.map((m) => m.email).join(', ')}</p>}
+      </div>
+    </div>
+  </div>
+</section>

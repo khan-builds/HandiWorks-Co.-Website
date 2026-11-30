@@ -12,8 +12,9 @@
     Simulator on this site: the team built that one afterwards), and Lingbo's CAD of the hand
     and this branch, "the whole new site". Nobody on the team has confirmed the four lines
     yet: they are Lingbo's to check with the others. A bio is still each person's own to send.
-    Each line is short enough to stay on one line beside the address at 1440 px wide: the
-    longest, Lingbo's, has about 322 px there. */
+    Since 2026-11-30 the line is body text (17 px, black) on its own row under the name and the
+    address, where it has the whole 513 px of the row at 1440 px wide: the longest, Lingbo's,
+    is about 390 px. Keep a new line under that, or it breaks in two. */
 export type Member = { name: string; role: string; email: string; made?: string; bio?: string; photo?: string };
 
 export const team: Member[] = [
