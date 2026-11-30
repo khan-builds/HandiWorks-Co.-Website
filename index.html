@@ -1005,8 +1005,10 @@ const AWAY=46;
 // ---- the hand's room beside the words ----
 // On a laptop the words stand in a column on the left and the canvas fills the whole stage
 // behind them (--hand-over in the stylesheet). The hand's room is the stage to the right of
-// the words, STAGE_EDGE px clear of the words, the window's right edge, the nav and the
-// stage's foot. The views below say where to look and how the zoom moves; here the story is
+// the words. It starts STAGE_EDGE.words px after them and ends where the page's column ends,
+// as far from the window's right edge as the words start from its left, so the white space
+// on the two sides of the stage is the same; and it keeps STAGE_EDGE.nav and .foot px from
+// the nav and the stage's foot. The views below say where to look and how the zoom moves; here the story is
 // framed so that the hand is as large as that room allows and stands in the middle of it.
 // Each row of STAGE_BOX is a step of the story and the box round what is drawn then: how far
 // it reaches left, right, up and down from the view's own middle (left and up are below 0),
@@ -1015,10 +1017,10 @@ const AWAY=46;
 // rows the size and the place follow a smooth line that never goes past a row's values. The
 // boxes were measured, not guessed: docs/README.md, "The hand's size and place", says how.
 // A phone's stacked stage does not use any of this.
-const STAGE_BOX=[[0,-.368,.241,-.231,.173],[300,-.368,.241,-.231,.173],[450,-.359,.308,-.241,.162],[600,-.347,.44,-.249,.197],[760,-.329,.434,-.258,.301],[900,-.332,.438,-.263,.344],[1050,-.373,.438,-.27,.349],[1700,-.373,.444,-.27,.349],[2000,-.351,.393,-.28,.315],[2150,-.325,.326,-.291,.33],[2300,-.301,.292,-.277,.335],[2700,-.301,.292,-.277,.335],[2850,-.297,.219,-.242,.369],[3000,-.32,.169,-.204,.477],[3150,-.311,.128,-.168,.455],[3300,-.3,.045,-.194,.415],[3450,-.291,.045,-.214,.381],[3600,-.291,.045,-.214,.381],[3700,-.271,.05,-.224,.398],[3850,-.263,.053,-.337,.447],[4000,-.157,-.019,-.316,.492],[4450,-.157,.013,-.277,.492],[5000,-.378,.46,-.131,.234],[5300,-.4,.41,-.356,.376],[9700,-.413,.392,-.356,.378],[9850,-.359,.374,-.273,.35],[10150,-.237,.189,-.402,.548],[10300,-.208,.179,-.364,.469],[10450,-.222,.206,-.422,.379],[10700,-.222,.206,-.422,.379],[10800,-.222,.206,-.386,.355],[11050,-.26,.244,-.31,.301],[11300,-.26,.244,-.31,.301]];
+const STAGE_BOX=[[0,-.368,.236,-.228,.173],[150,-.366,.238,-.229,.172],[300,-.364,.249,-.234,.168],[400,-.361,.278,-.238,.164],[450,-.359,.307,-.241,.162],[600,-.347,.432,-.249,.197],[760,-.329,.434,-.258,.301],[900,-.332,.438,-.263,.344],[1050,-.373,.438,-.27,.349],[1700,-.373,.44,-.27,.349],[2000,-.35,.389,-.28,.315],[2150,-.325,.326,-.291,.33],[2300,-.301,.292,-.277,.335],[2700,-.301,.292,-.277,.335],[2850,-.298,.219,-.242,.368],[3000,-.321,.169,-.204,.476],[3150,-.311,.151,-.168,.455],[3300,-.3,.068,-.194,.415],[3450,-.291,.045,-.214,.381],[3600,-.291,.045,-.214,.381],[3700,-.271,.05,-.224,.398],[3850,-.263,.053,-.337,.447],[4000,-.157,-.019,-.316,.492],[4450,-.157,.027,-.277,.492],[5000,-.379,.479,-.131,.234],[5300,-.402,.415,-.356,.376],[9700,-.413,.392,-.356,.376],[9850,-.359,.374,-.252,.349],[10150,-.237,.189,-.384,.541],[10300,-.208,.179,-.368,.462],[10450,-.222,.206,-.422,.379],[10700,-.222,.206,-.422,.379],[10800,-.222,.206,-.386,.355],[11050,-.26,.244,-.31,.301],[11300,-.26,.244,-.31,.301]];
 // The same box for the hand in parts, which plays on its own clock and not by the step.
 const STAGE_BURST=[-.425,.297,-.42,.435];
-const STAGE_EDGE={words:48,right:28,nav:18,foot:22};
+const STAGE_EDGE={words:48,nav:18,foot:22};
 // Column k of `keys` (rows of numbers, the step first) at step x: a smooth line through the
 // rows that is level at a turn, so it never overshoots one.
 function ride(keys,k,x){
@@ -1137,7 +1139,7 @@ function drawHand(view,poses,thumb,burst,tints,fades,w,h,over){
  // thirds of the stage high.
  let nudges=null;
  if(view.logo&&MARK){
-   const unit=markUnit(over?view.room:w,h), grain=fit/50.8;   // screen pixels to one unit of the mark, and to one mm of the hand
+   const unit=markUnit(over?view.room*1.4:w,h), grain=fit/50.8;   // screen pixels to one unit of the mark, and to one mm of the hand
    nudges=bodies.map((placed,i)=>{
      const c=CENTRES[i], at=[placed[0]*c[0]+placed[4]*c[1]+placed[8]*c[2]+placed[12],placed[1]*c[0]+placed[5]*c[1]+placed[9]*c[2]+placed[13],placed[2]*c[0]+placed[6]*c[1]+placed[10]*c[2]+placed[14]];
      const now=onStage(at,view,fit/wide,fit/tall), cell=MARK[i], go=gathered(i,view.logo);
@@ -1168,11 +1170,13 @@ const steps=[...hero.querySelectorAll('.story-steps i')], hint=hero.querySelecto
 const BAR_LEAVES=[.955,.98];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const starts=SCENES.map(step=>step/LENGTH);
-// Where the words stand over the canvas: how far across the stage they reach, in px. Measured
-// again whenever the window changes size or the font arrives.
-let CLEAR=null;
+// Where the words stand over the canvas: how far across the stage they reach (CLEAR) and
+// where they start (INSET, the page column's edge), in px. Measured again whenever the window
+// changes size or the font arrives.
+let CLEAR=null, INSET=0;
 function measureWords(){
  const left=el=>{let x=0;for(;el&&el!==hero;el=el.offsetParent)x+=el.offsetLeft;return x;};
+ INSET=Math.min(...scenes.map(left));
  CLEAR=Math.max(...scenes.map(scene=>left(scene)+scene.offsetWidth));
 }
 // The hand's room for the stage as it is now, and for each row of STAGE_BOX the size that
@@ -1181,7 +1185,7 @@ function measureWords(){
 // words change size. It also tells the stylesheet where the room's middle is.
 let ROOM=null;
 function frameStage(width,height){
- const x0=CLEAR+STAGE_EDGE.words, x1=width-STAGE_EDGE.right, y0=STAGE_EDGE.nav, y1=height-STAGE_EDGE.foot;
+ const x0=CLEAR+STAGE_EDGE.words, x1=width-INSET, y0=STAGE_EDGE.nav, y1=height-STAGE_EDGE.foot;
  const wide=Math.max(120,x1-x0), tall=Math.max(120,y1-y0), middle=[(x0+x1)/2,(y0+y1)/2];
  const fitted=([left,right,up,down])=>{const base=Math.min(wide/(right-left),tall/(down-up));return [base,middle[0]-(left+right)/2*base,middle[1]-(up+down)/2*base];};
  ROOM={width,height,wide,middle,rows:STAGE_BOX.map(row=>[row[0],...fitted(row.slice(1))]),parts:fitted(STAGE_BURST)};
@@ -1300,7 +1304,7 @@ function render(now=performance.now()){
  drum.style.transform='translateZ(220px) rotateX(-8deg) rotateY('+(view.roll-PALM)*180/Math.PI+'deg)';
  hero.style.setProperty('--paper',show);
  hero.style.setProperty('--apart',smooth(apart*2.5));
- markShape.style.height=markUnit(over?view.room:width,height)*100+'px';
+ markShape.style.height=markUnit(over?view.room*1.4:width,height)*100+'px';   // beside the words the mark may be nearly as wide as the room
  hero.style.setProperty('--mark',smooth((logo-.55)/.45)*.9);
  hero.style.setProperty('--bank',(story.bank-view.bank)*9+'deg');
  scenes.forEach((scene,i)=>{
