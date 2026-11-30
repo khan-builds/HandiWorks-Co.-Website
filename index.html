@@ -21,7 +21,8 @@
    700 for titles and the words that matter.
    Five sizes only, the --t- tokens below, plus 13px for the boxed labels. A rule that needs a
    size takes one of those tokens. The one exception is the scroll story's own headings (the
-   hero title and the four scene headings), which are sized to the stage.
+   hero title and the four scene headings) on a phone and where motion is reduced, which are
+   sized to the stage. On a laptop the story's words take the tokens like the rest.
 
    Below the story the page is three sections: The kit, Try it now, and the closing lime block.
 
@@ -213,25 +214,28 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 /* ---------- scroll story ----------
    .motion-track is tall; .home sticks under the nav while the page scrolls through it.
    The hand script reads that scroll progress, moves the hand, and fades the four captions.
-   The canvas fills the whole stage. --hand-shift moves the hand to the right, so the
-   captions always sit on clear space to its left. */
+   The stage is the hand's. Written here is the stacked stage, which a phone shows: the hand
+   has the top of the stage and the words stand under it. On a laptop (the block after the
+   phone's, below) the canvas fills the whole stage, the hand stands in the middle of it, and
+   the words lie across the stage's foot as its caption. */
 .motion-track { height: 780svh; }
 .motion-track .home {
   position: sticky; top: var(--nav-height);
   height: calc(100svh - var(--nav-height));
-  display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
   overflow: hidden; isolation: isolate;
-  background: radial-gradient(ellipse 56% 68% at 67% 50%, var(--color-panel) 0, var(--color-white) 72%);
+  background: radial-gradient(ellipse 90% 55% at 50% 36%, var(--color-panel) 0, var(--color-white) 75%);
 }
 
-.home-visual { --hand-shift: .17; position: absolute; inset: 0; z-index: 0; }
+.home-visual { position: relative; z-index: 0; grid-row: 1; height: 100%; }
 .home-visual canvas { position: relative; width: 100%; height: 100%; }
 /* The HandiWorks mark the parts gather into at the end of the story: it comes up behind them as
-   they arrive. The hand script sets its height and --mark, how far the gathering has gone. */
-.story-mark { position: absolute; left: calc(50% + var(--hand-shift) * 100%); top: 50%; translate: -50% -50%; opacity: var(--mark, 0); pointer-events: none; }
+   they arrive. The hand script sets its height and --mark, how far the gathering has gone, and
+   --hand-clear, how much of the stage's foot the words take where they lie over the canvas. */
+.story-mark { position: absolute; left: 50%; top: calc(50% - var(--hand-clear, 0px) / 2); translate: -50% -50%; opacity: var(--mark, 0); pointer-events: none; }
 .home-visual::after {
   /* soft shadow on the ground under the hand */
-  content: ""; position: absolute; left: 67%; bottom: 5%; width: 34%; height: 5%;
+  content: ""; position: absolute; left: 50%; bottom: 5%; width: 60%; height: 5%;
   transform: translateX(-50%);
   background: radial-gradient(ellipse at center, color-mix(in oklab, var(--color-navy) 16%, transparent), transparent 70%);
   pointer-events: none;
@@ -250,7 +254,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   border-left: 1px solid rgb(19 52 118 / .09);
 }
 
-.storyboard { position: relative; z-index: 1; grid-column: 1; display: grid; align-content: center; padding-left: var(--page-inset); }
+.storyboard { position: relative; z-index: 1; grid-column: 1; grid-row: 2; display: grid; align-content: center; padding: 0 var(--page-inset) 1.375rem; }
 .story-scenes { display: grid; }
 /* All four captions share one cell and start at the same line, so the headline never jumps. */
 .story-scene { grid-area: 1 / 1; align-self: start; visibility: hidden; }
@@ -268,22 +272,21 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
    stage scrolls away under the nav. */
 .story-bar { display: flex; align-items: center; gap: 1.25rem; margin-top: 2rem; }
 .story-steps { display: flex; gap: 6px; }
-/* "Skip animation": small and quiet beside the dashes. It goes straight to "The kit", the first
+/* "Skip animation": small and quiet, beside the dashes on a phone and in the stage's top corner
+   on a laptop. It goes straight to "The kit", the first
    section after the story (the script at the foot of main does the jump). */
 .story-skip { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; padding: 0.25rem 0.625rem; border: 1px solid color-mix(in oklab, var(--color-navy) 38%, white); background: var(--color-white); color: var(--color-navy); font-size: var(--t-small); font-weight: 600; line-height: 1.2; white-space: nowrap; transition: background-color 160ms, border-color 160ms; }
 .story-skip::after { content: ""; position: absolute; inset: -0.375rem; }   /* a finger-sized target round a small label */
 .story-skip:hover { border-color: var(--color-navy); background: var(--navy-tint); }
 .story-skip svg { width: 0.875rem; height: 0.875rem; flex: none; }
-.story-steps i { width: 2rem; height: 5px; background: color-mix(in oklab, var(--color-navy) 16%, white); transition: background-color 320ms var(--ease-out-expo); }
-.story-steps i.on { background: var(--color-navy); }
+/* One dash for each caption. The hand script fills a dash from the left as the scroll goes
+   through that caption's part of the story (--fill, 0 to 1). */
+.story-steps i { position: relative; width: 2rem; height: 5px; overflow: hidden; background: color-mix(in oklab, var(--color-navy) 16%, white); }
+.story-steps i::after { content: ""; position: absolute; inset: 0; background: var(--color-navy); transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
 .story-hint { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.875rem; color: var(--color-rule); font-size: var(--t-small); font-weight: 400; transition: opacity 200ms linear; }
 .story-hint svg { width: 0.875rem; height: 0.875rem; flex: none; }
 
 @media (max-width: 55.99rem) {
-  .motion-track .home { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(ellipse 90% 55% at 50% 36%, var(--color-panel) 0, var(--color-white) 75%); }
-  .home-visual { --hand-shift: 0; position: relative; inset: auto; grid-row: 1; height: 100%; }
-  .home-visual::after { left: 50%; width: 60%; }
-  .storyboard { grid-row: 2; padding: 0 var(--page-inset) 1.375rem; }
   .story-scene h1, .story-scene h2 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); }
   /* Under the hand the words are its caption, a step down the scale, so the hand keeps its room. */
   .scene-tagline { margin-top: 0.5rem; font-size: var(--t-body); letter-spacing: -0.006em; }
@@ -293,6 +296,41 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   .story-bar { margin-top: 1rem; }
   .story-skip { margin-left: auto; }
   .story-hint { margin-top: 0.5rem; }
+}
+
+/* On a laptop the hand has the whole stage. The canvas fills it and the hand stands in the
+   middle. The words lie across the stage's foot on the page's 5:7 split, heading on the left
+   and text on the right, in the sizes every section below uses. The story's progress is a
+   thin rule along the very foot of the stage, edge to edge, and "Skip animation" stands in
+   the stage's top corner. --hand-over tells the hand script that the words lie over the
+   canvas: it draws the hand in the room above them and sets --hand-clear, how much of the
+   stage's foot they take. The four captions stand on one line at the foot, so the three
+   short ones leave the hand more room than the first screen's does. */
+@media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+  .motion-track .home { background: radial-gradient(ellipse 58% 70% at 50% 44%, var(--color-panel) 0, var(--color-white) 72%); }
+  .home-visual { --hand-over: 1; position: absolute; inset: 0; grid-row: auto; height: auto; }
+  .home-visual::after { bottom: calc(var(--hand-clear, 0px) + 1.75rem); width: 30%; height: 4%; }
+  /* Not positioned here, so that the link and the hint below are placed against the stage. */
+  .storyboard { position: static; align-content: end; padding-bottom: 0; }
+  .story-scene { align-self: end; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start; }
+  .story-scene:first-child { align-items: end; }
+  .story-scene h1 { font-size: var(--t-display); }
+  .story-scene h2 { font-size: var(--t-statement); line-height: 1.2; letter-spacing: -0.014em; }
+  .scene-tagline { margin-top: 0.5rem; }
+  .scene-body { max-width: none; margin-top: 0; font-size: var(--t-body); }
+  .story-scene:not(:first-child) .scene-body { min-height: 2lh; }
+  .scene-actions { margin-top: 1rem; }
+  .story-bar { display: contents; }
+  .story-steps { display: grid; gap: 4px; margin: 1.125rem calc(var(--page-inset) * -1) 0; }
+  .story-steps i { width: auto; height: 4px; }
+  .story-skip { position: absolute; top: 1rem; right: var(--page-inset); }
+  /* "Scroll to explore" stands under the hand, in the middle, until the first scroll. */
+  .story-hint { position: absolute; left: 50%; bottom: calc(var(--hand-clear, 0px) + 0.5rem); translate: -50% 0; margin: 0; white-space: nowrap; }
+}
+/* On a narrow laptop the longest caption runs to three lines; all three keep that room, so
+   their headings stay on one line with each other. */
+@media (min-width: 56rem) and (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+  .story-scene:not(:first-child) .scene-body { min-height: 3lh; }
 }
 
 /* ---------- page sections ---------- */
@@ -359,8 +397,8 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
   html { scroll-behavior: auto; }
   /* No scroll story: the hand stands still and the four captions are simply listed. */
   .motion-track, .motion-track .home { height: auto; }
-  .motion-track .home { position: static; grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
-  .home-visual { --hand-shift: 0; position: relative; inset: auto; height: 56svh; }
+  .motion-track .home { position: static; grid-template-rows: auto; padding-block: 2rem; }
+  .home-visual { height: 56svh; }
   .storyboard { padding: 0 var(--page-inset); }
   .story-scenes { gap: 1.75rem; }
   .story-scene { grid-area: auto; visibility: visible; }
@@ -368,7 +406,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 }
 /* On a laptop the still hand stands beside the four captions, not under them. */
 @media (prefers-reduced-motion: reduce) and (min-width: 56rem) {
-  .motion-track .home { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: center; padding-block: 3.5rem; }
+  .motion-track .home { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: center; padding-block: 3.5rem; background: radial-gradient(ellipse 56% 68% at 67% 50%, var(--color-panel) 0, var(--color-white) 72%); }
   .home-visual { grid-column: 2; grid-row: 1; height: min(74svh, 42rem); }
   .home-visual::after { left: 50%; width: 52%; }
   .storyboard { grid-column: 1; grid-row: 1; }
@@ -431,13 +469,18 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
           <div class="home-copy storyboard">
             <div class="story-scenes">
               <article class="story-scene">
-                <h1>HelpingHand</h1>
-                <p class="scene-tagline">Putting Robotics Within Every Student's Grasp</p>
-                <p class="scene-body">A robotic hand kit with lessons. Students ages 11 and up design it, wire it, and program it themselves. About $150 in parts for one hand.</p>
-                <div class="scene-actions">
-                  <a class="btn btn-primary" href="kit/">See the kit</a>
-                  <a class="btn btn-secondary" href="lessons/teachers/">For teachers</a>
-                  <a class="scene-link" href="lessons/simulator/">Try the simulator</a>
+                <!-- Two blocks, so that on a laptop the name stands on the left of the caption and the rest on the right. -->
+                <div class="scene-head">
+                  <h1>HelpingHand</h1>
+                  <p class="scene-tagline">Putting Robotics Within Every Student's Grasp</p>
+                </div>
+                <div class="scene-text">
+                  <p class="scene-body">A robotic hand kit with lessons. Students ages 11 and up design it, wire it, and program it themselves. About $150 in parts for one hand.</p>
+                  <div class="scene-actions">
+                    <a class="btn btn-primary" href="kit/">See the kit</a>
+                    <a class="btn btn-secondary" href="lessons/teachers/">For teachers</a>
+                    <a class="scene-link" href="lessons/simulator/">Try the simulator</a>
+                  </div>
                 </div>
               </article>
               <article class="story-scene">
@@ -453,7 +496,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
                 <p class="scene-body">Change a link, predict how the grip will move, then test it. Your next design starts with what you learn.</p>
               </article>
             </div>
-            <!-- The four dashes say where the story is; the link beside them leaves it, for "The kit". -->
+            <!-- The four dashes say where the story is, and fill as it goes; the link leaves it, for "The kit". -->
             <div class="story-bar">
               <div class="story-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
               <a class="story-skip" href="#kit" data-skip>Skip animation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
@@ -999,8 +1042,45 @@ const MODULE_VIEW={look:[FINGERS.x[SHOWN]+PULL+140,FINGERS.y[SHOWN],8],roll:.52,
 const OFFER_VIEW={lean:.92,bank:-Math.PI/2,depth:.04,zoom:1,far:.8,from:.5,out:.72,follow:95,apart:.7,further:95,one:.92};
 // How far back the rest of the hand goes while one module is out, in inches.
 const AWAY=46;
-// How much larger the whole hand is drawn than the views below were first framed for.
-const HAND_SIZE=1.1;
+// ---- the whole stage ----
+// On a laptop the hand has the whole stage (--hand-over in the stylesheet) and the words lie
+// across its foot. The room the hand is drawn in is the stage above the words. The hand is
+// sized by that room's height, or on a stage squarer than about 3:2 by HAND_WIDE of the
+// stage's width, so that the widest view, the one module lying across the stage, stays inside
+// it. `span` is that measure in px, and HAND_SIZE of it is the size the views' zooms multiply.
+// It is never less than 60 px, for a window so low that the words leave the hand no room.
+const HAND_SIZE=1.24, HAND_WIDE=.57;
+const span=(w,room)=>Math.max(60,Math.min(room,w*HAND_WIDE));
+// The views below were framed for a hand standing beside its caption. In the room it has on the
+// whole stage, wider and not as tall, the story is framed again and nothing else about it
+// changes. Each row is a step of the story and three numbers for it: how many times larger the
+// hand is drawn than the view's own zoom makes it; how far down its room the picture is set;
+// and how far to the right. The last two are shares of the room's height, or of `span` on a
+// squarer stage (below 0 is up, or left), and they keep whatever is on the stage in the
+// middle of it. Between the steps all
+// three change smoothly and never go past a step's values. A phone's stacked stage does not
+// use them.
+const STAGE_KEYS=[[0,1.7,.035,.14],[450,1.62,.035,.085],[760,1.33,-.045,-.05],[900,1.24,-.07,-.05],[1300,1.2,-.07,-.045],[1700,1.2,-.07,-.045],[2000,1.21,-.03,-.03],[2600,1.25,-.055,.01],[2760,1.22,-.05,.03],[3000,1.15,-.17,.1],[3150,1.15,-.2,.13],[3450,1.15,-.125,.175],[3600,1.15,-.125,.175],[3900,1,-.095,.125],[4150,1,-.145,.1],[4450,1,-.145,.085],[4950,1.4,.06,-.02],[9700,1.4,.06,-.02],[10150,.93,-.075,0],[10450,.95,.015,0],[10750,.95,.015,0],[11100,1.25,.01,0],[11300,1.25,.01,0]];
+// The same three for the hand in parts, which plays on its own clock and not by the step.
+const STAGE_BURST=[.88,0,.06];
+// On the whole stage the one module is laid flatter across it, by this many radians: the room
+// is wide, and lying flatter the finger can be drawn larger and still curl inside it.
+const STAGE_LAY=.4;
+// The mark the parts gather into at the very end: its height on the whole stage, as a share of
+// the hand's room there. (MARK_HIGH, below, is its share of a stacked stage's canvas.)
+const STAGE_MARK=.82;
+// Column k of `keys` (rows of numbers, the step first) at step x: a smooth line through the
+// rows that is level at a turn, so it never overshoots one.
+function ride(keys,k,x){
+ const last=keys.length-1;
+ if(x<=keys[0][0])return keys[0][k];
+ if(x>=keys[last][0])return keys[last][k];
+ let i=0;while(keys[i+1][0]<x)i++;
+ const rise=j=>(keys[j+1][k]-keys[j][k])/(keys[j+1][0]-keys[j][0]);
+ const slope=j=>{if(!j||j===last)return 0;const a=rise(j-1),b=rise(j);return a*b<=0?0:2*a*b/(a+b);};
+ const span=keys[i+1][0]-keys[i][0], t=(x-keys[i][0])/span, t2=t*t, t3=t2*t;
+ return (2*t3-3*t2+1)*keys[i][k]+(t3-2*t2+t)*slope(i)*span+(3*t2-2*t3)*keys[i+1][k]+(t3-t2)*slope(i+1)*span;
+}
 // The one finger while it is still a line of parts: drawn this much smaller, and looked at this
 // many mm further along, because the line is longer than the finger.
 const LOOSE_VIEW={smaller:.34,along:62};
@@ -1088,30 +1168,33 @@ stage.prepend(markShape);
 // How far part i has gone to its cell when the gathering is `logo` of the way: they do not all leave at once.
 const gathered=(i,logo)=>smooth(clamp(logo*1.4-.4*chance(i,21)));
 const OFFER_TURN=turnOf(PALM,OFFER_VIEW.lean,OFFER_VIEW.bank), MODULE_TURN=turnOf(MODULE_VIEW.roll,0,MODULE_VIEW.bank);
-function drawHand(view,poses,thumb,burst,tints,fades,w,h,shift){
+function drawHand(view,poses,thumb,burst,tints,fades,w,h,over,clear){
  if(!handView||!w||!h)return;
- // Beside the caption the hand has about two thirds of the width, so a stage squarer than about
- // 3:2 sizes it by its width. Stacked above the caption it is sized by the shorter side.
- // Beside the caption a wide stage sizes the hand by its height, HAND_SIZE larger than it was
- // first framed for; a squarer one sizes it by its width, where it already fills its place.
- const fit=(shift?Math.min(h*HAND_SIZE,w*.7):Math.min(w,h))*.138*view.zoom, mm=fit/50.8*canvas.width/w;   // canvas pixels to a mm of the hand
- handView.gl.viewport(Math.round(canvas.width*shift),Math.round(-view.drop*mm),canvas.width,canvas.height);
+ // Where the hand has the whole stage, the words lie over the foot of the canvas, `clear` px of
+ // it. The hand is sized by the room above them and stood in the middle of that room: the
+ // picture is made `clear` taller than the canvas and hung from the canvas's foot, so its middle
+ // is the room's middle and nothing is cut off at the words. `view.set` and `view.side` then
+ // move it down and to the right by that many px, the picture made wider the same way.
+ // Stacked above the caption the canvas is the hand's own, and it is sized by the shorter side.
+ const room=h-clear, tall=h+clear, side=view.side||0, wide=w+2*Math.abs(side), dots=canvas.width/w;   // dots: canvas pixels to a px of the page
+ const fit=(over?span(w,room)*HAND_SIZE:Math.min(w,h))*.138*view.zoom, mm=fit/50.8*dots;   // canvas pixels to a mm of the hand
+ handView.gl.viewport(Math.round((side-Math.abs(side))*dots),Math.round(-view.drop*mm-(view.set||0)*dots),Math.round(wide*dots),Math.round(tall*dots));
  const bodies=placeBodies(poses,thumb,burst,view.merge);
  // Gathering into the mark: each part is moved on the screen from where it hangs to its cell,
  // and made the size of the cell. The mark stands in the middle of the hand's place, about two
  // thirds of the stage high.
  let nudges=null;
  if(view.logo&&MARK){
-   const unit=markUnit(w,h), grain=fit/50.8;   // screen pixels to one unit of the mark, and to one mm of the hand
+   const unit=markUnit(w,over?room*STAGE_MARK/MARK_HIGH:room), grain=fit/50.8;   // screen pixels to one unit of the mark, and to one mm of the hand
    nudges=bodies.map((placed,i)=>{
      const c=CENTRES[i], at=[placed[0]*c[0]+placed[4]*c[1]+placed[8]*c[2]+placed[12],placed[1]*c[0]+placed[5]*c[1]+placed[9]*c[2]+placed[13],placed[2]*c[0]+placed[6]*c[1]+placed[10]*c[2]+placed[14]];
-     const now=onStage(at,view,fit/w,fit/h), cell=MARK[i], go=gathered(i,view.logo);
+     const now=onStage(at,view,fit/wide,fit/tall), cell=MARK[i], go=gathered(i,view.logo);
      const size=mix(1,MARK_FILL*MARK_CELL*unit/(2*RADII[i]*grain),go);
      bodies[i]=mul(mul(mul(slide(at[0],at[1],at[2]),[size,0,0,0, 0,size,0,0, 0,0,size,0, 0,0,0,1]),slide(-at[0],-at[1],-at[2])),placed);
-     return [((cell.at[0]-36)*unit/(w/2)-now[0])*go,(-(cell.at[1]-50)*unit/(h/2)-now[1])*go];
+     return [((cell.at[0]-36)*unit/(wide/2)-now[0])*go,(-(cell.at[1]-50)*unit/(tall/2)-now[1])*go];
    });
  }
- paint(handView,HAND_INFO.chunks,bodies,view.look,tints,fades,view.roll,view.lean,view.bank,fit/w,fit/h,{turn:view.spin,depth:view.depth,backs:view.backs,nudges});
+ paint(handView,HAND_INFO.chunks,bodies,view.look,tints,fades,view.roll,view.lean,view.bank,fit/wide,fit/tall,{turn:view.spin,depth:view.depth,backs:view.backs,nudges});
 }
 loadHand().catch(()=>{for(const place of [stage,fingerCanvas&&fingerStage])if(place)place.textContent='The 3D preview needs WebGL and a current browser.'});
 
@@ -1133,6 +1216,18 @@ const steps=[...hero.querySelectorAll('.story-steps i')], hint=hero.querySelecto
 const BAR_LEAVES=[.955,.98];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const starts=SCENES.map(step=>step/LENGTH);
+// Where the dashes run the width of the stage, each is as long as its part of the story.
+if(steps.length)steps[0].parentElement.style.gridTemplateColumns=starts.map((start,i)=>((starts[i+1]??1)-start).toFixed(4)+'fr').join(' ');
+// Where the words lie over the canvas: how much of the stage's foot they take, in px, for the
+// first screen's words and for the tallest of the other three captions. Measured again
+// whenever the window changes. The room the hand has grows from the one to the other over
+// the first ROOM_GROWS steps of the second caption, once the first screen's words have gone.
+let CLEAR=null;
+const ROOM_GROWS=450;
+function measureCaptions(){
+ const top=el=>{let y=0;for(;el&&el!==hero;el=el.offsetParent)y+=el.offsetTop;return y;};
+ CLEAR=[hero.offsetHeight-top(scenes[0]),hero.offsetHeight-Math.min(...scenes.slice(1).map(top))];
+}
 const mix=(a,b,t)=>a+(b-a)*t, smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
 // Which parts belong to the module the story takes out, and where each sits in its chain.
 const OF_SHOWN=HAND_INFO.bodies.map(name=>name.startsWith('finger'+SHOWN+':'));
@@ -1227,17 +1322,28 @@ function render(now=performance.now()){
    }
    return to?[mix(own[0],to[0],share),mix(own[1],to[1],share),mix(own[2],to[2],share),1]:[own[0],own[1],own[2],1];
  });
- const shift=parseFloat(getComputedStyle(stage).getPropertyValue('--hand-shift'))||0;
- // In parts the hand is wider. Beside the caption, a stage squarer than about 3:2 has less width
- // to give, so there the parts are drawn smaller and stay clear of the words.
- if(shift)view.zoom*=mix(1,Math.min(1,width/(1.45*Math.min(height,width*.68))),smooth(apart*1.6));
- if(apart&&shift)view.zoom/=mix(1,Math.min(height*HAND_SIZE,width*.7)/Math.min(height,width*.68),smooth(apart*1.6));   // in parts the hand fills the stage already, so it is not drawn larger
- drawHand(view,poses,thumb,apart,tints,fades,width,height,shift);
+ // Where the hand has the whole stage, the words lie over the foot of the canvas and the hand
+ // is drawn in the room above them. The first screen's words stand taller than the other
+ // captions, so the room grows once they have gone. The story is framed for that room by
+ // STAGE_KEYS, and the hand in parts by STAGE_BURST.
+ const over=parseFloat(getComputedStyle(stage).getPropertyValue('--hand-over'))||0;
+ if(over&&!CLEAR)measureCaptions();
+ const clear=over?mix(CLEAR[1],CLEAR[0],1-smooth((p*LENGTH-SCENES[1])/ROOM_GROWS)):0;
+ if(over){
+   // The mark at the very end stands in the middle of the room, so the picture is back there by then.
+   const step=p*LENGTH, inParts=smooth(apart*1.6), reach=span(width,height-clear)*(1-smooth(logo));
+   view.zoom*=mix(ride(STAGE_KEYS,1,step),STAGE_BURST[0],inParts);
+   view.set=mix(ride(STAGE_KEYS,2,step),STAGE_BURST[1],inParts)*reach;
+   view.side=mix(ride(STAGE_KEYS,3,step),STAGE_BURST[2],inParts)*reach;
+   view.bank-=STAGE_LAY*smooth(show);
+ }
+ hero.style.setProperty('--hand-clear',clear+'px');
+ drawHand(view,poses,thumb,apart,tints,fades,width,height,over,clear);
  // The room behind turns with the view. --paper tells the stylesheet how far the view has gone to the module.
  drum.style.transform='translateZ(220px) rotateX(-8deg) rotateY('+(view.roll-PALM)*180/Math.PI+'deg)';
  hero.style.setProperty('--paper',show);
  hero.style.setProperty('--apart',smooth(apart*2.5));
- markShape.style.height=markUnit(width,height)*100+'px';
+ markShape.style.height=markUnit(width,over?(height-clear)*STAGE_MARK/MARK_HIGH:height-clear)*100+'px';
  hero.style.setProperty('--mark',smooth((logo-.55)/.45)*.9);
  hero.style.setProperty('--bank',(story.bank-view.bank)*9+'deg');
  scenes.forEach((scene,i)=>{
@@ -1246,13 +1352,12 @@ function render(now=performance.now()){
    scene.style.opacity=opacity;
    scene.style.transform='translateY('+((1-opacity)*24)+'px)';
  });
- const current=starts.filter(start=>p>=start).length-1;
- steps.forEach((step,i)=>step.classList.toggle('on',i<=current));
+ steps.forEach((step,i)=>step.style.setProperty('--fill',Math.max(i?0:.04,clamp((p-starts[i])/((starts[i+1]??1)-starts[i]))).toFixed(4)));
  if(hint)hint.style.opacity=clamp(1-p/.02);
  if(bar){
    const there=clamp((BAR_LEAVES[1]-target)/(BAR_LEAVES[1]-BAR_LEAVES[0]));
-   bar.style.opacity=there;
-   bar.style.visibility=there?'visible':'hidden';   // gone from the keyboard's path too, once it cannot be seen
+   // Set on the dashes and the link themselves: on a laptop their row is not a box of its own.
+   for(const part of bar.children){part.style.opacity=there;part.style.visibility=there?'visible':'hidden';}   // gone from the keyboard's path too, once it cannot be seen
  }
 }
 // ---- a few of the parts, in the open space of the rest of the page ----
@@ -1376,7 +1481,8 @@ let frame=0;
 function schedule(){if(!frame)frame=requestAnimationFrame(now=>{frame=0;render(now);driftLitter()});}
 prepareStory();render();
 let relay=0;   // the litter is laid again once the window has stopped changing size
-window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{clearTimeout(relay);relay=setTimeout(placeLitter,180);schedule();});reduced.addEventListener('change',schedule);
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{clearTimeout(relay);relay=setTimeout(placeLitter,180);CLEAR=null;schedule();});
+if(document.fonts)document.fonts.ready.then(()=>{CLEAR=null;schedule();});reduced.addEventListener('change',schedule);
 
 // One finger module on its own, beside "The kit": the same parts and the same tables as the hand
 // above. It runs its carriage to the end of the lead screw and back, and the links follow.
