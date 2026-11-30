@@ -8,28 +8,38 @@ Run it from the repo root, after scripts/hand_motion.py has written a new hand i
 It needs Pillow (PIL) and nothing else: not the CAD, and not a browser.
 
 What it draws. Under the story's words the homepage shows where the story is with one finger of
-the hand, seen from its side, in four parts: a part for each caption. That drawing is not made by
-hand. This script reads the hand that scripts/hand_motion.py put in index.html (HAND_INFO and
-HAND_MESH, between the HAND-DATA markers), takes the middle finger with the finger straight,
-looks at it from the little finger's side (X toward the fingertip to the right, Z out of the
-palm upward), and traces the outline of each part group:
+the hand, seen from its side, in four groups of parts: a group for each caption. That drawing is
+not made by hand. This script reads the hand that scripts/hand_motion.py put in index.html
+(HAND_INFO and HAND_MESH, between the HAND-DATA markers), takes the middle finger with the finger
+straight, looks at it from its side with the palm side down (X toward the fingertip to the
+right, Z out of the palm downward, so the finger curls down the page), and traces the outline
+of each of its eight parts:
 
     housing   the module, with the carriage and the link that stand on it
     first     the first segment and its bar          (P and Q)
     middle    the middle segment and its bar         (S and R)
     tip       the fingertip                          (T)
 
-It writes the four outlines as one small drawing between the two FINGER-OUTLINE markers in
-index.html. One unit of the drawing is one millimetre of the finger.
+It writes the eight outlines, in those four groups, as one small drawing between the two
+FINGER-OUTLINE markers in index.html. One unit of the drawing is one millimetre of the finger,
+and a part's outline is written in the finger's own millimetres (X along the finger, Z out of
+the palm): the group round them all moves that origin into the drawing.
 
-How an outline is traced. Every triangle of the group is filled into a picture at PX pixels to
+Why a part at a time. At the end of the story the page curls this finger, and it does so with
+the same table that curls the hand beside it (the page's link(), which reads HAND_INFO's rows
+and pivots). Every part turns about its own pin, so every part needs its own outline, and each
+one that moves carries the name of its rows as data-link. Because the outlines are in the
+finger's own millimetres, the page gives a part the turn and the shift from that table as they
+are. The drawing's box is the straight finger's; the curled finger hangs below it.
+
+How an outline is traced. Every triangle of the part is filled into a picture at PX pixels to
 the millimetre; the edges between filled and empty pixels are followed into closed loops; each
 loop is thinned until no point of it is more than TOLERANCE mm from the line through its
 neighbours. Holes smaller than MIN_HOLE mm2 are filled (they vanish at the size it is shown),
-which keeps the pin holes and the slot in the housing and drops slivers between parts.
+which keeps the pin holes and the slot in the housing.
 
-The page gives each part its colour and lights it when its caption begins: docs/README.md, "The
-row under the story's words".
+The page gives each group its colour, shows it when its caption begins and curls the finger at
+the end: docs/README.md, "The row under the story's words".
 """
 
 from __future__ import annotations
@@ -164,20 +174,22 @@ def thinned(points, tolerance):
     return run(points[:far + 1])[:-1] + run(points[far:] + [points[0]])[:-1]
 
 
-def outlines(view):
-    """The drawing's size in mm and one path for each group of parts."""
+def outlines(view, seat):
+    """The drawing's size in mm, where the finger's own origin stands in it, and one path for each part.
+
+    The picture is drawn palm side down: Z runs down it. A path is in the finger's own
+    millimetres, X from the finger's seat and Z as it is.
+    """
     xs = [x for flat in view.values() for x in flat[0::2]]
     zs = [z for flat in view.values() for z in flat[1::2]]
     left, right, low, high = min(xs) - PAD, max(xs) + PAD, min(zs) - PAD, max(zs) + PAD
     w, h = round((right - left) * PX), round((high - low) * PX)
-    paths = []
-    for _, parts in GROUPS:
+    paths = {}
+    for part, flat in view.items():
         mask = Image.new('1', (w, h), 0)
         pen = ImageDraw.Draw(mask)
-        for part in parts:
-            flat = view[part]
-            for i in range(0, len(flat), 6):
-                pen.polygon([((flat[i + k] - left) * PX, (high - flat[i + k + 1]) * PX) for k in (0, 2, 4)], fill=1, outline=1)
+        for i in range(0, len(flat), 6):
+            pen.polygon([((flat[i + k] - left) * PX, (flat[i + k + 1] - low) * PX) for k in (0, 2, 4)], fill=1, outline=1)
         path = ''
         for loop in loops_of(mask):
             size = area(loop) / PX / PX
@@ -185,15 +197,20 @@ def outlines(view):
                 continue
             points = thinned([(x / PX, y / PX) for x, y in loop], TOLERANCE)
             if len(points) >= 3:
-                path += 'M' + 'L'.join(f'{round(x, 1):g} {round(y, 1):g}' for x, y in points) + 'Z'
-        paths.append(path)
-    return round(right - left, 1), round(high - low, 1), paths
+                path += 'M' + 'L'.join(f'{round(x + left - seat, 1):g} {round(y + low, 1):g}' for x, y in points) + 'Z'
+        paths[part] = path
+    return round(right - left, 1), round(high - low, 1), (round(seat - left, 2), round(-low, 2)), paths
 
 
-def drawing(width, height, paths, indent):
-    lines = [START, f'<svg class="story-steps" viewBox="0 0 {width:g} {height:g}" aria-hidden="true" focusable="false">']
-    lines += [f'  <path class="step" fill-rule="evenodd" d="{path}" />' for path in paths]
-    lines += ['</svg>', END]
+def drawing(width, height, origin, paths, indent):
+    """The drawing as the page holds it. The first group is shown from the start: the first caption is."""
+    lines = [START, f'<svg class="story-steps" viewBox="0 0 {width:g} {height:g}" aria-hidden="true" focusable="false">',
+             f'  <g fill-rule="evenodd" transform="translate({origin[0]:g} {origin[1]:g})">']
+    for n, (_, parts) in enumerate(GROUPS):
+        lines.append('    <g class="step on">' if n == 0 else '    <g class="step">')
+        lines += [f'      <path d="{paths[part]}" />' if part == 'module' else f'      <path data-link="{part}" d="{paths[part]}" />' for part in parts]
+        lines.append('    </g>')
+    lines += ['  </g>', '</svg>', END]
     return ('\n' + indent).join(lines)
 
 
@@ -201,12 +218,13 @@ def main():
     page = PAGE.read_text()
     if START not in page or END not in page:
         sys.exit(f'index.html has no FINGER-OUTLINE markers. They stand round the <svg class="story-steps"> inside <div class="story-bar">:\n  {START}\n  {END}')
-    width, height, paths = outlines(side_view(*read_hand(page)))
+    info, places, triangles = read_hand(page)
+    width, height, origin, paths = outlines(side_view(info, places, triangles), info['fingers']['x'][SHOWN])
     a, b = page.index(START), page.index(END) + len(END)
     indent = page[page.rfind('\n', 0, a) + 1:a]
-    new = page[:a] + drawing(width, height, paths, indent) + page[b:]
+    new = page[:a] + drawing(width, height, origin, paths, indent) + page[b:]
     print(f'The finger is {width - 2 * PAD:g} mm long and {height - 2 * PAD:g} mm tall from the side; '
-          f'outlines of {", ".join(f"{len(p)} characters" for p in paths)}.')
+          f'outlines of {", ".join(f"{part} {len(path)}" for part, path in paths.items())} characters.')
     if new == page:
         print('index.html already holds this drawing.')
     elif '--check' in sys.argv:

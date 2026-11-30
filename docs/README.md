@@ -46,8 +46,17 @@ true of their own day only.
 "push and merge it all with main" and, asked whether that took in another session's new
 simulator step, which they had not yet seen, chose to leave it out. Pull request 8 carries
 two commits, the thirty-fifth and the thirty-sixth: the small finger under the homepage's
-words traced from the CAD, and the "Student dashboard" renamed "Dashboard". Work done after
-the thirty-sixth commit is not in `main`.
+words traced from the CAD, and the "Student dashboard" renamed "Dashboard".
+
+**And a fourth time, late that night, as pull request 9.** Lingbo said "push and merge with
+main" after the report on the small finger under the homepage's words. Pull request 9
+carries two commits, the thirty-seventh and the thirty-eighth: the simulator's seventh step,
+"A parallelogram lift", which pull request 8 had left out and which Lingbo had since been
+shown and had pushed to the branch, and that small finger, now built as the story goes and
+curled at the end. What the "Deploy site" run and the live site showed is in that pull
+request's conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/9>.
+Work done after the thirty-eighth commit is not in `main`: another session's change to how
+the Simulator moves was in the working folder that night, not committed, and was left out.
 
 ### On GitHub
 
@@ -287,10 +296,25 @@ is the entry "the same evening: the simulator's new step 5" under
 paragraph of the step after it), `src/scripts/sim/sim.ts`, `src/pages/lessons/simulator.astro`,
 the word "six" in `src/pages/lessons/[track]/index.astro`, `src/pages/lessons/teachers.astro`,
 `src/pages/dashboard/student.astro` and `index.html`, and this file and the root `README.md`.
-GitHub's `LZ-C5.2` ends at it, and it is not in `main`: the live site's simulator has six
-steps until Lingbo asks for another merge. `dist/` as built at 21:15, the pictures in
+GitHub's `LZ-C5.2` ended at it until the thirty-eighth, and it went into `main` with pull
+request 9. `dist/` as built at 21:15, the pictures in
 `screenshots/rehearsal/` and `screenshots/sim-lift/`, and the offline copy `lift-step.zip`
 were made from it before the commit, and are that commit's site.
+
+**The thirty-eighth commit, made, pushed and merged late that night, is the small finger
+under the homepage's words**: "Build the small finger under the homepage's words as the
+story goes, and curl it at the end". Lingbo asked for the finger's unlit parts not to be
+drawn and for the finger to curl down at the end, and, given the report and the pictures,
+said "push and merge with main". The name is Claude's, offered in that report. It is the
+entry "late that night" under [Design changes](#design-changes). It changes `index.html`
+(the drawing, two style rules, two comments and a short block of the hand script),
+`scripts/finger_outline.py`, which makes the drawing, and this file. GitHub's `LZ-C5.2`
+ends at it, and it is the last commit in `main` after pull request 9. Another session's
+change to the Simulator (five files under `src/`) was in the working folder at the time and
+was left out. The 23 `home-*` pictures in `screenshots/rehearsal/` (21:39), the pictures in
+`screenshots/progress-finger/` and the offline copy `finger-curl.zip` were made from it
+before the commit; a build of the commit itself, in a clean copy, matched that zip's 41
+site files byte for byte.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -380,10 +404,10 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. |
 | `sim-lift/` | The simulator's new step 5, "A parallelogram lift", 2026-11-29, from the same build. `lift-six-positions-1440.png`: the stage with the four-bar above and the six-bar below, each at the bottom, part way and the top of its travel. `step-5-four-bar-1440.png` and `step-5-six-bar-1440.png`: the whole page. `step-5-four-bar-390.png` and `step-5-six-bar-390.png`: on a phone. `step-4-before-it-1440.png` and `step-6-new-words-1440.png`: the steps on either side. `lessons-page-simulator-section-1440.png`: the Lessons page's list of the seven steps. |
 | `vex-prices/` | The Problem with VEX's row filled in, 2026-11-29. `crop-table-1440.png` and `crop-table-390.png`: the comparison at both widths. `crop-window-costs-1440.png`: "How we compare" open, at the cost to go further and the rules. `window-1440.png` and `window-390.png`: the whole window. `problem-1440.png`, `problem-390-a.png`, `-b.png`: the whole page. |
-| `progress-finger/` | The row under the homepage story's words, taken again at 20:42 on 2026-11-29 with the finger traced from the CAD. `progress-finger-enlarged.png`: the finger drawn by hand (the thirty-third commit) above and the CAD's outline below, each four times its size with all four parts lit. `words-column-before-and-now.png`: the words' column on the first screen and at "Build one finger", with the four dashes above and as it is now below. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. |
+| `progress-finger/` | The row under the homepage story's words, taken again at 21:43 on 2026-11-29, with the finger built as the story goes and curled at the end (not committed then). `finger-builds-and-curls-1440.png`: the words and the row at eight steps, twice their size: the four captions, then four frames of the curl. `before-and-now-1440.png`: the page as committed (the thirty-seventh commit) above and the change below, at five steps. `progress-finger-enlarged.png`: the finger four times its size, before and now, on the first screen, at the last caption and at the end of the story. `phone-390.png`: five steps on a phone. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. `words-column-before-and-now.png` is older, from 20:42: the four dashes above and the finger as it was then below. |
 | `compact-words/` | The homepage story as it stood on the night of 2026-11-29 (the thirtieth commit), before the row under the words changed, against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
 | `hand-beside/` | The homepage story as it stood from the late evening of 2026-11-29 until that night (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
 | `hand-stage/` | The caption version of 2026-11-29 that `hand-beside/` replaced: the homepage story before and after the hand was given the whole stage. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
@@ -400,7 +424,23 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**Two offline copies are kept.** The newer,
+**The newest offline copy is
+`~/workspace/HelpingHand-site-offline-2026-11-29-finger-curl.zip`** (18 MB), built on
+2026-11-29 at 21:43. It is the copy described in the next paragraph with one file changed,
+`index.html`: Home with the small finger under the story's words built as the story goes
+and curled at the end, a change that was not committed when the copy was made. So it is the
+thirty-seventh commit's site plus that change, which is the thirty-eighth commit's site and
+the site that is live since pull request 9. Its 41 site files are a build made in a
+private copy of the working folder, compared file by file after unzipping. Served by its own
+`serve.py` and opened in headless Chrome, Home loaded with no script error, the finger
+showed one part on the first screen and four at the last caption and was curled at the end,
+and the Simulator, The Kit and The Problem answered. It was not put through the full check
+below. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that file, `serve.py`
+and VEX's manual are the earlier copy's. Open it to see the newest site. It was made beside
+the two below and nothing was deleted, so three zips are in `~/workspace/` until Lingbo says
+which go: Lingbo's word was to keep one.
+
+**Two older offline copies are kept.** The newer of them,
 `~/workspace/HelpingHand-site-offline-2026-11-29-lift-step.zip` (18 MB), was built on
 2026-11-29 at 21:21 from `dist/` as built at 21:15. It is the working folder's site at that
 time: the thirty-sixth commit, which is the site in `main` after pull request 8 (the small
@@ -413,8 +453,8 @@ dragged to the top (277 up), Lessons listed seven step links in the site's own f
 one-click student link landed on a page titled "Dashboard", and Home loaded, with no script
 error. It was not put through the full check below. Line 2 of its `HOW-TO-OPEN.txt` says what
 it holds, and the demo path in that file says "Dashboard"; the rest of the file, `serve.py`
-and VEX's manual are the earlier copy's. Open it to see the newest site, the new simulator
-step included. The site that is live is this copy without that step.
+and VEX's manual are the earlier copy's. It is the thirty-seventh commit's site: the new
+simulator step included, and Home as it was before the change to the small finger.
 
 It took the place of `~/workspace/HelpingHand-site-offline-2026-11-29-cad-finger.zip` (built
 at 20:51, the thirty-fifth commit's site), which was deleted at 21:22: the two sessions at
@@ -743,11 +783,18 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
   Lesson 1's "Before class" note and For teachers both need it: a class of 24 is six hands.
 - [ ] **Billy: the "Change it" step** at the end of Lesson 1's CAD part, added on
   2026-11-25, and whether the part still fits one session at 55 minutes.
+- [ ] **Lingbo: a look at the small finger under the homepage's words**, changed late on
+  2026-11-29: only the parts the story has reached are drawn, and the whole finger curls
+  down at the end. It is the thirty-eighth commit and went into `main` with pull request 9
+  when Lingbo said "push and merge with main", on the report and the pictures. The pictures
+  are in `screenshots/progress-finger/` (`finger-builds-and-curls-1440.png` first), and the
+  offline copy `finger-curl.zip` has it to scroll. Still open: what Lingbo thinks of it once
+  seen moving, and which of the three offline zips to keep.
 - [ ] **Lingbo: a look at the simulator's new step 5, "A parallelogram lift"**, added on
   2026-11-29. It is the thirty-seventh commit, pushed to `LZ-C5.2` when Lingbo said "push to
-  the branch", and not in `main`: the pictures are in `screenshots/sim-lift/`, and the offline
-  copy `lift-step.zip` has it to drag. Still open: what Lingbo thinks of it, and whether it
-  goes into `main`. Its words are Claude's; Billy has not read them either.
+  the branch", and in `main` since pull request 9: the pictures are in `screenshots/sim-lift/`,
+  and the offline copies `lift-step.zip` and `finger-curl.zip` have it to drag. Still open:
+  what Lingbo thinks of it. Its words are Claude's; Billy has not read them either.
 - [ ] **Lingbo:** titles and one-line summaries for Lessons 2 to 4. The site and Billy's
   branch disagree. Goes on Lessons. Lesson 2 still promises a gear train, which the hand
   does not have: its page says where the gears go is not decided.
@@ -851,6 +898,85 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-29, late that night: the small finger under the homepage's words is built as the story goes, and curls at the end
+
+Lingbo: "at the end of the finger animation on the first page make it curl down and instead of
+having the outline of the finger at the beggining make it transparent so as you scroll you
+can see the full finger so if its not highlighted you cant see it at all". Read as the small
+finger that shows the story's progress under the words. No question was asked back.
+
+**What changed.** Two things, both in the row under the story's words on Home.
+
+| | Before | Now |
+|---|---|---|
+| A part the story has not reached | Drawn pale (navy at 20%), so the whole finger showed as an outline from the first screen | Not drawn at all. A part appears, in its colour, when its caption begins (it fades in over 320 ms) |
+| The first screen | The housing navy, the three segments pale | The housing alone |
+| "Build one finger." / "See what moves." / "Try your own design." | One more part coloured at each | One more part appears at each. At the last caption the finger is whole |
+| After the last caption | Nothing more | The finger curls down, between steps 10,350 and 11,300 of the story's 13,000. It is fully curled as the hand beside it comes apart, and stays curled until the row fades out |
+| Which way up it is drawn | Palm side up | Palm side down: the mirror image, top to bottom, of what it was. The same size, 200 x 32 px while straight |
+
+The curl is the CAD's own. The page already holds, for the hand, a table of where each link
+of a finger is at each point of the drive's travel, and a function, `link()`, that reads it.
+The small finger is now moved by the same function from the same table, over the whole
+travel: the carriage slides 17.8 mm, the first segment turns 72.4°, and the two bars, the
+middle segment and the fingertip follow as they do on the hand. It follows the scroll, so
+scrolling back uncurls it and then takes the parts away again.
+
+It is drawn palm side down because the CAD's finger curls toward the palm. In the earlier
+drawing the palm side was up, where the caption is.
+
+**How it is made.** `scripts/finger_outline.py` now traces each of the finger's eight parts
+on its own (it traced four groups), because every part turns about its own pin. The eight
+outlines sit in the same four groups, one for each caption, and each part that moves carries
+the name of its row in the table (`data-link`). The outlines are written in the finger's own
+millimetres, so the page hands a part its turn and its shift as the table gives them. The
+drawing is 3,518 characters of path (it was 3,236). In `index.html`: the drawing, two style
+rules (a part is hidden until lit), and a short block in the hand script's `render()` with
+the two steps the curl runs between (`CURLS`). Nothing else on the page was changed.
+
+**Sizes.** The drawing's box, and so the row, the arrow and everything round them, is the
+straight finger's, as before. The curled finger hangs below the row: 65 px below it at its
+deepest, part way through the curl, and 58 px below it at the end. That space is empty at
+the last caption at every size tried. On a 390 x 844 phone the curled finger ends at least
+119 px above the bottom of the screen.
+
+**Checked.** In headless Chrome, from the working folder and again from the offline copy.
+At 1440 x 900, 1280 x 720, 1024 x 768 and 390 x 844: no script error, the parts appear one
+at a time (1, 2, 3 and 4 of them at the four captions), and the curled finger touches
+neither the caption, the arrow nor the edge of the stage. Against the page as committed, at
+five steps of the story at 1440 x 900, the only pixels that differ are the small finger's
+own: the hand is drawn where and as large as it was. The reduced-motion page, which has no
+such row, is pixel for pixel what it was at 1440 and at 390. `scripts/finger_outline.py`
+run twice gives the same drawing and `--check` passes. The homepage's scripts parse
+(`scripts/check-homepage.mjs`), and a full build in a private copy of the folder gave 18
+pages and 41 files, of which only `index.html` differs from the build before it.
+
+Pictures, in `screenshots/progress-finger/`: `finger-builds-and-curls-1440.png` (the words
+and the row at eight steps, twice their size: the four captions, then the curl),
+`before-and-now-1440.png` (the page as committed above, this change below, at five steps),
+`progress-finger-enlarged.png` (the finger four times its size, before and now, on the first
+screen, at the last caption and at the end), `phone-390.png`, `first-screen-1440.png` and
+`story-1440.png` (21 steps of the story).
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| "The finger animation on the first page" is the small finger under the words | It is the one with an outline at the beginning and parts that light. The large finger in the third scene already curls | Changing the large finger |
+| The drawing is turned palm side down | "Curl down", and the real finger only curls toward its palm. Curling up would also run into the caption | Bending the earlier drawing downward, away from its palm: a motion the hand does not have |
+| The curl is the CAD's, all eight parts | The table is already in the page, so the small finger cannot move differently from the hand beside it | Three hinges turned by hand, with the bars stuck to their segments |
+| It curls all the way | It is the hand's own full curl | A part curl that stays nearer the row |
+| The curl follows the scroll, from step 10,350 to 11,300 | Everything else in the row follows the scroll. It starts once the last caption and the fingertip are fully there, and ends as the hand comes apart | A curl that plays by itself once the fingertip appears |
+| The housing is there from the first screen | The first caption is showing, so its part is lit. Without it the row would be an arrow alone | Nothing drawn until "Build one finger." |
+| The arrow stays where it was | It was not asked for. On the first screen it now stands 95 px to the right of the housing, where the fingertip will end | Keeping the arrow against the end of whatever part of the finger is showing |
+| A part fades in, in place | It is what the change of colour did before, in the same 320 ms | A part that slides or grows in |
+| Four colours, one for each caption, as before | It was not asked for | Each of the eight parts in its own colour on the hand, which would show the bars working as it curls |
+
+**Not done.** Seen as frames from headless Chrome only: nobody has scrolled it by hand in a
+real browser. It is the thirty-eighth commit and went into `main` with pull request 9 the
+same night. Another session was changing the Simulator in the same folder at the time, in
+files of its own: that work is in neither.
+
 ### 2026-11-29, the same evening: the simulator's new step 5, a parallelogram lift
 
 Lingbo: "for the simutor page: the four bar and six bar dont make much sense as you cant
@@ -924,8 +1050,8 @@ four-bar above and the six-bar below, each at the bottom, part way and the top),
 
 **Not done.** Seen as frames from headless Chrome only: nobody has dragged it by hand in a
 real browser. Its words and its question are Claude's, and nobody on the team has read them.
-It is the thirty-seventh commit, on `LZ-C5.2` only: it was left out of pull request 8, and it
-is not in `main`.
+It is the thirty-seventh commit: it was left out of pull request 8 and went into `main`
+with pull request 9.
 
 ### 2026-11-29, after that: the "Student dashboard" is called "Dashboard"
 
@@ -3391,17 +3517,28 @@ story's scroll, so it no longer slides under the nav.
 **The row under the story's words.** Since the last change of 2026-11-29 the progress is a
 small finger (`.story-steps`, an inline drawing of four `.step` shapes) and
 "Skip animation" is an arrow with no words (`.story-skip`; its name is in `aria-label` and
-`title`). A `.step` is pale until the script gives it the class `on`, when its caption
-begins, and its colour comes from `SCHEME` (palm, P, S, T), set once at load. The row is
+`title`). A `.step` cannot be seen until the script gives it the class `on`, when its
+caption begins, and its colour comes from `SCHEME` (palm, P, S, T), set once at load. So
+the finger is built along the row as the story is scrolled: the housing on the first
+screen, and the whole finger at the last caption. Then it curls, between the two steps of
+the story in `CURLS` (10,350 and the step the hand comes apart at), with the hand's own
+motion: `render()` places each moving part with `link()`, from the same table as the
+hand's fingers. The curled finger hangs up to 65 px below the row, in space that is empty
+at the last caption; if a later change puts something there, shorten the curl in
+`render()` or move it. The row is
 laid out under the tallest caption and lifted by `--bar-lift`, which `render()` works out
 from the captions' heights (`TALL`, measured again when the window or the font changes) so
 that the row sits just under whichever caption is showing. To make the finger larger,
 change the width of `.story-steps`; to change the gap to the words, `.story-bar`'s
 `margin-top`.
 
-The finger's four shapes are the side outline of the CAD's own middle finger, and
-`scripts/finger_outline.py` writes them, between the two `FINGER-OUTLINE` markers in
-`index.html`: do not edit them by hand. The script reads `HAND_INFO` and `HAND_MESH` from
+The finger's shapes are the side outline of the CAD's own middle finger, seen with its palm
+side down so that its curl goes down the page, and `scripts/finger_outline.py` writes them,
+between the two `FINGER-OUTLINE` markers in `index.html`: do not edit them by hand. There
+are eight, one for each part of the finger, in four groups, and a `.step` is a group. Each
+part that moves is named for its row of the hand's table (`data-link`), and the outlines
+are in the finger's own millimetres, which is what lets the page curl them. The script
+reads `HAND_INFO` and `HAND_MESH` from
 the same file, so it needs neither the CAD nor a browser, only Pillow. Its settings are at
 its top: which finger (`SHOWN`, the same number as in the page), which parts make each of
 the four groups (`GROUPS`), how closely the outline is kept (`TOLERANCE`, 0.3 mm) and how
