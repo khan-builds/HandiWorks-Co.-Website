@@ -27,13 +27,17 @@ export type Step = {
   notice: string;
   /** What the student moves. `round` means it goes all the way round, so Play keeps turning it. */
   input: { label: string; min: number; max: number; start: number; round?: boolean };
-  /** One thing about the machine the student can change. `choices` makes it a set of buttons. */
+  /** One thing about the machine the student can change. `choices` makes it a set of buttons,
+      and the setting is then 1 for the first choice, 2 for the second, and so on. */
   setting?: { label: string; min: number; max: number; start: number; step: number; choices?: string[] };
   /** A sentence about the choice that is showing, under the buttons. */
   says?(setting: number): string;
   /** The part of the drawing to show: left, bottom, width, height. */
   window: [number, number, number, number];
-  draw(input: number, setting: number): Drawing;
+  /** `shares` is given to a step with choices: how much of each choice is showing, in the
+      order of the buttons. One of them is 1 and the rest 0, except while the page turns one
+      choice into another, when the old one's share falls as the new one's rises. */
+  draw(input: number, setting: number, shares?: number[]): Drawing;
   /** Where a pointer at (x, y) puts the input. */
   follow(x: number, y: number, setting: number): number;
   question: { ask: string; choices: string[]; right: number; why: string };
@@ -249,14 +253,17 @@ const sixBarStep: Step = {
 // third pin, and a top arm from that pin holds a second end bar at the long arm's end. Two
 // parallelograms that share the long arm and the upright, and twice the reach.
 const TOWER: Point = [-240, -126], RUNG = 46, SPAN = 165, DIPPED = -18, LIFTED = 32;   // RUNG: between the two pins of every upright. The arms' angle at the bottom and at the top, in degrees
-function carry(turn: number, six: boolean) {
+/** `six` is how far the six-bar has grown out of the four-bar, 0 to 1. Part way, the upper arm
+    is part way to twice its length, and the end bar rides out on it with the platform. */
+function carry(turn: number, six: number) {
   const a = rad(turn);
   const low = TOWER, high: Point = [TOWER[0], TOWER[1] + RUNG];
-  const near1 = from(low, SPAN, a), near2 = from(high, SPAN, a), near3: Point = [near2[0], near2[1] + RUNG];
-  const far1 = from(high, 2 * SPAN, a), far2 = from(near3, SPAN, a);
+  const near1 = from(low, SPAN, a), near2 = from(high, SPAN, a), near3: Point = [near2[0], near2[1] + six * RUNG];
+  const armEnd = from(high, (1 + six) * SPAN, a);
+  const foot: Point = [near1[0] + (armEnd[0] - near2[0]), near1[1] + (armEnd[1] - near2[1]) + six * RUNG], top: Point = [foot[0], foot[1] + RUNG];
   // The pin the platform sits on goes round this point, at this distance.
-  const centre: Point = six ? [high[0], high[1] + RUNG] : high, reach = six ? 2 * SPAN : SPAN;
-  return { low, high, near1, near2, near3, far1, far2, centre, reach, foot: six ? far1 : near1, top: six ? far2 : near2 };
+  const centre: Point = [high[0], high[1] + six * RUNG], reach = (1 + six) * SPAN;
+  return { low, high, near1, near2, near3, armEnd, foot, top, centre, reach };
 }
 const liftStep: Step = {
   title: 'A parallelogram lift',
@@ -268,8 +275,9 @@ const liftStep: Step = {
     ? 'Six bars: the tower, a short arm, an arm twice as long, an upright between them, a top arm and the end bar. Two parallelograms that share two bars, as the two loops of step 4 share one.'
     : 'Four bars: the tower, two arms the same length, and the end bar. One parallelogram.',
   window: [-300, -200, 600, 400],
-  draw(turn, which) {
-    const six = which >= 2, m = carry(turn, six);
+  draw(turn, which, shares) {
+    // How far the six-bar has grown out of the four-bar: all the way, not at all, or part way while one turns into the other.
+    const six = clamp(shares ? shares[1] : which - 1, 0, 1), m = carry(turn, six);
     const rise = Math.round(m.reach * (Math.sin(rad(turn)) - Math.sin(rad(DIPPED))));
     // The end bar and the platform on it are one piece. The load is a box that sits on the platform.
     const platform: Point[] = [m.foot, m.top, [m.top[0] + 80, m.top[1]]];
@@ -278,13 +286,13 @@ const liftStep: Step = {
       bars: [
         { points: [[TOWER[0], TOWER[1] - 28], [TOWER[0], TOWER[1] + RUNG + 16]], colour: FRAME },
         { points: [m.low, m.near1], colour: SEGMENT_1 },
-        { points: [m.high, six ? m.far1 : m.near2], colour: SEGMENT_1 },
-        ...(six ? [{ points: [m.near1, m.near3], colour: SEGMENT_2 }, { points: [m.near3, m.far2], colour: BAR_2 }] : []),
+        { points: [m.high, m.armEnd], colour: SEGMENT_1 },
+        ...(six > 0 ? [{ points: [m.near1, m.near3], colour: SEGMENT_2 }, { points: [m.near3, m.top], colour: BAR_2 }] : []),
         { points: platform, colour: SEGMENT_3 },
         { points: load, colour: BAR_1, closed: true },
       ],
       fixed: [m.low, m.high],
-      joints: six ? [m.near1, m.near2, m.near3, m.far1, m.far2] : [m.near1, m.near2],
+      joints: six > 0 ? [m.near1, m.near2, m.near3, m.armEnd, m.top] : [m.near1, m.near2],
       handle: m.top,
       traces: [arc(m.centre, m.reach, rad(DIPPED), rad(LIFTED))],
       labels: [
@@ -296,7 +304,7 @@ const liftStep: Step = {
     };
   },
   follow(x, y, which) {
-    const m = carry(0, which >= 2);
+    const m = carry(0, clamp(which - 1, 0, 1));
     return clamp(wrap((angleOf(m.centre, x, y) * 180) / Math.PI), DIPPED, LIFTED);
   },
   question: {

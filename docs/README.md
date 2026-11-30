@@ -57,6 +57,7 @@ curled at the end. What the "Deploy site" run and the live site showed is in tha
 request's conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/9>.
 Work done after the thirty-eighth commit is not in `main`: another session's change to how
 the Simulator moves was in the working folder that night, not committed, and was left out.
+It is the thirty-ninth commit since, on `LZ-C5.2` only.
 
 ### On GitHub
 
@@ -299,7 +300,8 @@ the word "six" in `src/pages/lessons/[track]/index.astro`, `src/pages/lessons/te
 GitHub's `LZ-C5.2` ended at it until the thirty-eighth, and it went into `main` with pull
 request 9. `dist/` as built at 21:15, the pictures in
 `screenshots/rehearsal/` and `screenshots/sim-lift/`, and the offline copy `lift-step.zip`
-were made from it before the commit, and are that commit's site.
+were made from it before the commit, and are that commit's site. That copy was deleted at
+22:13, when `fluid-simulator.zip` was written: `finger-curl.zip` holds all it held.
 
 **The thirty-eighth commit, made, pushed and merged late that night, is the small finger
 under the homepage's words**: "Build the small finger under the homepage's words as the
@@ -309,12 +311,25 @@ said "push and merge with main". The name is Claude's, offered in that report. I
 entry "late that night" under [Design changes](#design-changes). It changes `index.html`
 (the drawing, two style rules, two comments and a short block of the hand script),
 `scripts/finger_outline.py`, which makes the drawing, and this file. GitHub's `LZ-C5.2`
-ends at it, and it is the last commit in `main` after pull request 9. Another session's
+ended at it until the thirty-ninth, and it is the last commit in `main` after pull request 9. Another session's
 change to the Simulator (five files under `src/`) was in the working folder at the time and
 was left out. The 23 `home-*` pictures in `screenshots/rehearsal/` (21:39), the pictures in
 `screenshots/progress-finger/` and the offline copy `finger-curl.zip` were made from it
 before the commit; a build of the commit itself, in a clean copy, matched that zip's 41
 site files byte for byte.
+
+**The thirty-ninth commit, made and pushed after pull request 9, is how the Simulator
+moves**: "Make the simulator move fluidly: glide, coast, eased Play, and choices that turn
+into each other". Lingbo said the simulator was "still overall clunky" and asked for its
+animations and its use to be "more fluid", and, given the report and the two clips, said
+"push to the branch". The name is Claude's, offered in that report. It is the entry "later
+still: the Simulator moves fluidly" under [Design changes](#design-changes). Five files
+changed under `src/`: `src/scripts/sim/sim.ts`, `steps.ts` and `finger.ts`,
+`src/scripts/hand/view.ts` and `src/pages/lessons/simulator.astro`, and this file. GitHub's
+`LZ-C5.2` ends at it, and it is not in `main`: the live site's simulator still moves as it
+did, until Lingbo asks for another merge. `dist/` as built at 22:05, `lessons_simulator-*`
+in `screenshots/rehearsal/`, the clips in `screenshots/sim-fluid/` and the offline copy
+`fluid-simulator.zip` were made from it before the commit, and are that commit's site.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -404,7 +419,8 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. The two `lessons_simulator-*` pictures were taken again at 22:06 from `dist/` as built at 22:05, which has the change to how the Simulator moves (the thirty-ninth commit, not committed then): at rest the page looks as it did. |
+| `sim-fluid/` | How the Simulator moves since the change of 2026-11-29 (the thirty-ninth commit, on `LZ-C5.2` only). `simulator-before.gif` and `simulator-after.gif`: ten seconds each of the same mouse doing the same things on the thirty-seventh commit's simulator and on the new one, the red dot being the pointer. `press-away-before.png` and `press-away-after.png`: five frames round a press away from the handle. `four-bar-into-six-bar.png`: six frames of the lift's four-bar growing into its six-bar. |
 | `sim-lift/` | The simulator's new step 5, "A parallelogram lift", 2026-11-29, from the same build. `lift-six-positions-1440.png`: the stage with the four-bar above and the six-bar below, each at the bottom, part way and the top of its travel. `step-5-four-bar-1440.png` and `step-5-six-bar-1440.png`: the whole page. `step-5-four-bar-390.png` and `step-5-six-bar-390.png`: on a phone. `step-4-before-it-1440.png` and `step-6-new-words-1440.png`: the steps on either side. `lessons-page-simulator-section-1440.png`: the Lessons page's list of the seven steps. |
 | `vex-prices/` | The Problem with VEX's row filled in, 2026-11-29. `crop-table-1440.png` and `crop-table-390.png`: the comparison at both widths. `crop-window-costs-1440.png`: "How we compare" open, at the cost to go further and the rules. `window-1440.png` and `window-390.png`: the whole window. `problem-1440.png`, `problem-390-a.png`, `-b.png`: the whole page. |
 | `progress-finger/` | The row under the homepage story's words, taken again at 21:43 on 2026-11-29, with the finger built as the story goes and curled at the end (not committed then). `finger-builds-and-curls-1440.png`: the words and the row at eight steps, twice their size: the four captions, then four frames of the curl. `before-and-now-1440.png`: the page as committed (the thirty-seventh commit) above and the change below, at five steps. `progress-finger-enlarged.png`: the finger four times its size, before and now, on the first screen, at the last caption and at the end of the story. `phone-390.png`: five steps on a phone. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. `words-column-before-and-now.png` is older, from 20:42: the four dashes above and the finger as it was then below. |
@@ -425,6 +441,21 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 All but the last two were taken again on 2026-11-18.
 
 **The newest offline copy is
+`~/workspace/HelpingHand-site-offline-2026-11-29-fluid-simulator.zip`** (18 MB), built on
+2026-11-29 at 22:12 from `dist/` as built at 22:05. It is the thirty-eighth commit's site,
+which is the site that is live since pull request 9, plus one change that was not committed
+then and is the thirty-ninth commit: the Simulator moves fluidly. So the copy is that
+commit's site. Its 41 site files are that `dist/`, compared file by file after
+unzipping. Served by its own `serve.py` and opened in headless Chrome: on step 5 a press away
+from the handle glided the lift there over a few frames, step 7 loaded with its 3D finger,
+Home loaded and Lessons listed seven step links, with no script error. It was not put through
+the full check below. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that
+file, `serve.py` and VEX's manual are the earlier copy's. Open it to feel the new simulator.
+Three zips are in `~/workspace/` until Lingbo says which go: this one, `finger-curl.zip`
+(what is live) and `vex-prices.zip` (what was live before pull request 8). Lingbo's word was
+to keep one.
+
+**The offline copy of the site that is live is
 `~/workspace/HelpingHand-site-offline-2026-11-29-finger-curl.zip`** (18 MB), built on
 2026-11-29 at 21:43. It is the copy described in the next paragraph with one file changed,
 `index.html`: Home with the small finger under the story's words built as the story goes
@@ -436,12 +467,12 @@ private copy of the working folder, compared file by file after unzipping. Serve
 showed one part on the first screen and four at the last caption and was curled at the end,
 and the Simulator, The Kit and The Problem answered. It was not put through the full check
 below. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that file, `serve.py`
-and VEX's manual are the earlier copy's. Open it to see the newest site. It was made beside
-the two below and nothing was deleted, so three zips are in `~/workspace/` until Lingbo says
-which go: Lingbo's word was to keep one.
+and VEX's manual are the earlier copy's. Open it to see exactly what is live.
 
-**Two older offline copies are kept.** The newer of them,
-`~/workspace/HelpingHand-site-offline-2026-11-29-lift-step.zip` (18 MB), was built on
+**One older offline copy is kept, `vex-prices.zip`, described further down. The copy
+described in this paragraph and the next was deleted on 2026-11-29 at 22:13**, when
+`fluid-simulator.zip` was written: `finger-curl.zip` holds everything it held. What it was:
+`~/workspace/HelpingHand-site-offline-2026-11-29-lift-step.zip` (18 MB), built on
 2026-11-29 at 21:21 from `dist/` as built at 21:15. It is the working folder's site at that
 time: the thirty-sixth commit, which is the site in `main` after pull request 8 (the small
 finger under the homepage's words traced from the CAD, and "Dashboard" for "Student
@@ -789,11 +820,18 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
   when Lingbo said "push and merge with main", on the report and the pictures. The pictures
   are in `screenshots/progress-finger/` (`finger-builds-and-curls-1440.png` first), and the
   offline copy `finger-curl.zip` has it to scroll. Still open: what Lingbo thinks of it once
-  seen moving, and which of the three offline zips to keep.
+  seen moving, and which of the three offline zips to keep (`fluid-simulator.zip`,
+  `finger-curl.zip`, `vex-prices.zip`).
+- [ ] **Lingbo: a try of the Simulator as it moves now**, changed late on 2026-11-29. It is
+  the thirty-ninth commit, pushed to `LZ-C5.2` when Lingbo said "push to the branch" on the
+  report and the clips, and not in `main`: `screenshots/sim-fluid/simulator-before.gif` and
+  `simulator-after.gif` show it, and the offline copy `fluid-simulator.zip` has it to drag.
+  It was judged from frames, not by hand, so say if it is too slow, too quick, or coasts too
+  far. Still open: that, and whether it goes into `main`.
 - [ ] **Lingbo: a look at the simulator's new step 5, "A parallelogram lift"**, added on
   2026-11-29. It is the thirty-seventh commit, pushed to `LZ-C5.2` when Lingbo said "push to
   the branch", and in `main` since pull request 9: the pictures are in `screenshots/sim-lift/`,
-  and the offline copies `lift-step.zip` and `finger-curl.zip` have it to drag. Still open:
+  and the offline copies `finger-curl.zip` and `fluid-simulator.zip` have it to drag. Still open:
   what Lingbo thinks of it. Its words are Claude's; Billy has not read them either.
 - [ ] **Lingbo:** titles and one-line summaries for Lessons 2 to 4. The site and Billy's
   branch disagree. Goes on Lessons. Lesson 2 still promises a gear train, which the hand
@@ -897,6 +935,84 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29, later still: the Simulator moves fluidly
+
+Lingbo: "the simulator is still overall clunky so change it such that all the animations and
+usage of it is more fluid". No question was asked back: what was clunky was looked for in the
+page's own script, where every change happened in one frame. Nine things were found and all
+nine changed. The steps, their words, their drawings and their questions are as they were.
+
+| What was clunky | Now |
+|---|---|
+| A press anywhere on the stage threw the machine to the pointer in one frame | The machine glides to the pointer in about a quarter of a second and then follows it exactly, so the handle stays under the pointer |
+| Letting go stopped it dead | Let go while still moving and it carries on and slows. A crank spins on, for most of a turn after the fastest flick. A part with two ends goes on for up to four tenths of its travel and stops at its end. Let go at rest and it stays |
+| Play started and stopped at full speed, and after a pause it set off again from one side | Play eases in and eases out, and after a pause it goes on the way it was going |
+| The slider under the stage moved in notches, so its thumb ticked under Play | The thumb glides. A click on the slider's track glides the machine there. The slider of "the one thing to change" is the same |
+| "Four-bar" and "Six-bar", and the finger's four views, swapped in one frame, and the text below them jumped by two lines | The six-bar grows out of the four-bar in about half a second. One view of the finger fades into the next, in the drawing and in the 3D finger under it. Room is kept for the longest sentence under the buttons, so nothing below moves |
+| A new step replaced the old one in one frame, and "Next step" left the reader at the foot of the new step | The words and the machine come in with a short fade (0.22 s), a machine seen for the first time glides into place, which shows what moves, and the page scrolls back up to the step buttons |
+| A right or a wrong answer changed colour in one frame | The right answer fills and its tick comes in, a wrong one shakes its head once, the sentence under them fades in, and the lime corner comes in on the step's button |
+| The handle did nothing until it was dragged | It grows a little while the pointer is over the stage, and presses in and fills while it is held |
+| Every pointer event rebuilt the whole drawing, several times a frame | One loop draws once a frame, into elements that are kept and moved. Drawing a frame takes 0.02 to 0.07 ms, 0.4 with the 3D finger |
+
+**From the keyboard nothing is eased.** An arrow key on a slider, or Enter on a step button
+or a choice, changes things at once: a key is pressed many times in a row, and waiting for
+each press is what feels slow. The sliders' keys are the page's own now: an arrow moves a
+fiftieth of the slider, Page Up and Page Down a tenth, Home and End go to the ends.
+
+**With "reduce motion" set** there is no glide, no coasting and no movement on a fade:
+everything is at once, as it was, and the answers still change colour.
+
+**How it is built.** No library. A step has a place it is asked to be and a lag behind that
+place, and a spring with no bounce brings the lag to nothing: a quarter of a second to catch
+up with a jump, half a second for a change worth watching. A drag does not go into the lag,
+which is why the handle does not trail the pointer. It is written up under
+[Simulator](#simulator), "How it moves", and at the top of `src/scripts/sim/sim.ts`. Five
+files changed: `sim.ts` (rewritten), `steps.ts` and `finger.ts` (a step with buttons is told
+how much of each choice is showing), `src/scripts/hand/view.ts` (a part of the 3D finger can
+be coloured part way) and the page's styles in `src/pages/lessons/simulator.astro`.
+
+**Checked.** On the built site in headless Chrome with a real mouse, the page asked frame by
+frame what it was drawing. A press 28° away from the handle: the lift goes there over about
+0.3 s, a few degrees a frame, where it was all 28° in one. In a drag, what is drawn is
+what the pointer asks for. A flick coasts and stops; a slow release does not coast. Play: the
+first frames move 0.04° and the speed builds; a pause slows over 0.3 s. "Six-bar": its share
+goes from 0 to 1 over 0.6 s, and a second click half way turns it round with no jump. The
+finger's "The push" to "Second loop" fades straight from one to the other, without lighting
+the first loop on the way. From the keyboard and with "reduce motion" each of these is one
+frame. Under Play the frames come every 16.7 ms, as they did before the change. The earlier
+walk through all seven steps (links, drags, answers, "All seven answered.", the other pages)
+gives what it gave. 71 results in four runs, no script error; no sideways scroll at 1280,
+1024, 390 and 360 px wide. At rest the seven steps were photographed from this build and from
+the thirty-eighth commit's: the pictures are the same but for a few pixels of the handle's
+dashed ring. `astro check`: no errors.
+
+To see it, in `screenshots/sim-fluid/`: **`simulator-before.gif` and `simulator-after.gif`**,
+ten seconds each of the same mouse doing the same things on the thirty-seventh commit's
+simulator and on this one (a press away from the handle, a drag, a flick, "Six-bar", Play,
+Pause, step 6; the red dot is the pointer). `press-away-before.png` and
+`press-away-after.png`: five frames round that first press. `four-bar-into-six-bar.png`: six
+frames of one growing into the other.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| What "clunky" covers | No list was given, and the script had one cause for all of it: nothing took more than a frame | Asking which part, the evening before the last day |
+| A drag is exact; only a jump is eased | The handle has to stay under the pointer. A spring on the drag itself trails it by about 15 px | Springing everything |
+| No bounce | A machine that swings past where it was put, or a lift that overshoots its top, reads as wrong | A small bounce, which is livelier |
+| It coasts when let go while moving | It is the difference between a release and a stop. The crank is the one that shows it | Stopping dead, which is truer to a stiff linkage |
+| Keys are not eased | See above | Easing them like the pointer |
+| A machine glides into place the first time its step opens | It shows which part moves before anything is read. Once a step, not every visit | Nothing; or a hint that keeps pulsing |
+| A new step scrolls the page back to the step buttons | The reader starts each step at its top | Moving "Back" and "Next step" to a place that does not move, which changes the page's layout |
+| No animation library | The spring is ten lines, and the page loads nothing it did not before | Anime.js, which The Problem uses |
+| The stage still takes every touch on a phone | The phone pass waits until after Dec 1 | Letting a finger scroll the page past the stage |
+
+**Not done.** It was judged from numbers, frames and the two clips, in headless Chrome. Nobody
+has felt it by hand in a real browser, and feel is the whole of this change: the lengths (a
+quarter and a half second) and how far it coasts are the two things to say if they are off.
+Not tried with a trackpad or on a phone. It is the thirty-ninth commit, on `LZ-C5.2` only:
+it is not in `main`.
 
 ### 2026-11-29, late that night: the small finger under the homepage's words is built as the story goes, and curls at the end
 
@@ -1078,7 +1194,7 @@ a student's nav button says "Dashboard", a teacher's still says "Teacher dashboa
 | This file still says "the student dashboard" where it tells the two pages apart | It is a description there, not the page's name | Rewording twenty passages of the record |
 
 Not changed: `HOW-TO-OPEN.txt` in the older offline copy, `vex-prices.zip`, still lists
-"student dashboard" in the demo path; the newer copy's, `lift-step.zip`, says "Dashboard". It is the thirty-sixth commit and went into `main` with pull request 8 the same
+"student dashboard" in the demo path; the copies made since say "Dashboard". It is the thirty-sixth commit and went into `main` with pull request 8 the same
 night.
 
 ### 2026-11-29, after the merge: the small finger under the homepage's words traced from the CAD
@@ -3676,7 +3792,7 @@ until then). It is marked "Demo".
 | `src/pages/lessons/simulator.astro` | The page: its markup and its styles (every class starts with `sim`). |
 | `src/scripts/sim/steps.ts` | Steps 1 to 6. Each is a title, two short paragraphs, what to notice, one question, and a small machine worked out with circles. A step may have buttons for the one thing to change (`choices`) and a sentence about the choice that is showing (`says`): step 5 does. |
 | `src/scripts/sim/finger.ts` | Step 7, always the last: the finger of the hand, with its pins found from the CAD's tables. Its buttons and their sentences name steps 1, 3 and 4 by number. |
-| `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. |
+| `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. "How it moves", below, is here. |
 | `src/scripts/hand/view.ts` | The 3D finger under the last step's drawing. |
 
 **To add a step,** add one more `Step` to the list at the end of `steps.ts`: its words, the
@@ -3692,6 +3808,35 @@ Lessons page, For teachers, the student dashboard twice) and in Home's simulator
 
 **To change a step's wording,** edit its `title`, `body`, `notice` and `question` in the same
 place. Nothing else holds a copy.
+
+**How it moves** (since the thirty-ninth commit, of 2026-11-29; the top of `sim.ts` says the
+same in fewer words). Nothing on the stage changes in one frame, and no
+library does it.
+
+- A step has a place it is asked to be (`inputs`, `settings`) and a lag behind that place.
+  A spring with no bounce brings the lag to nothing (`settle`). What is drawn is the place
+  plus the lag (`shown`).
+- `aim(value, glide)` asks for a place. A drag asks without `glide`, so the handle stays
+  under the pointer. A jump asks with it, and the difference goes into the lag: a press away
+  from the handle, a click on a slider's track.
+- Two lengths, as Apple's springs are given: `FOLLOW`, 0.25 s, to catch up with a jump, and
+  `MORPH`, 0.5 s, for a change worth watching (one choice turning into another, a machine
+  gliding into place the first time its step opens).
+- A step with choice buttons is drawn with `shares`: how much of each choice is showing. The
+  old one's share falls as the new one's rises, so the lift's six-bar grows out of its
+  four-bar and one view of the finger fades into another without passing through the views
+  between. A new step with buttons has to draw itself for shares that are part way.
+- Let go while moving and the part coasts (`coast`), a crank for longer than a part with two
+  ends. Play has a rate that eases between 0 and 1 (`rate`).
+- One loop (`tick`) does all of it once a frame and stops when nothing is moving. The stage's
+  elements are kept and their attributes changed (`keep`); they are not made again.
+- A key is not eased: `e.detail > 0` tells a pointer's click from a key's. With "reduce
+  motion" set nothing is eased either.
+- The fades of the words, the answers and the step buttons are in the page's styles and in
+  `enter`, with the site's own easing, `--ease-out-expo`.
+
+To check it with no display, the page leaves `window.helpingHandSim`: `shown()` is what is
+drawn this frame, `moving()` whether the loop is running, `paint()` draws once.
 
 **If the CAD renames a finger link,** the last step stops with a message that names the pair it could
 not find. The pairs are listed at the top of `finger.ts`.

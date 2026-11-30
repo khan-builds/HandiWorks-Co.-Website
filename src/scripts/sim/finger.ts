@@ -74,7 +74,18 @@ const SAYS = [
 const LIT = [['carriage', 'link', 'P'], ['frame', 'P', 'Q', 'S'], ['P', 'S', 'R', 'T'], ['frame', 'carriage', 'link', 'P', 'Q', 'S', 'R', 'T']];
 const PALE = '#c9cfda';
 export const FINGER_TITLE = 'The finger of the hand';
-export const litLinks = (stage: number) => LIT[Math.min(LIT.length, Math.max(1, Math.round(stage))) - 1];
+/** How lit a link is, 0 to 1. `shares` is how much of each stage is showing: one stage alone,
+    or two while the page fades one into the other. */
+export function litShare(link: string, shares: number[]): number {
+  return Math.min(1, Math.max(0, LIT.reduce((sum, lit, i) => sum + (lit.includes(link) ? shares[i] ?? 0 : 0), 0)));
+}
+/** One colour part way to another: both as #rrggbb. */
+function between(from: string, to: string, share: number): string {
+  if (share <= 0) return from;
+  if (share >= 1) return to;
+  const part = (hex: string, i: number) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16);
+  return '#' + [0, 1, 2].map((i) => Math.round(part(from, i) + (part(to, i) - part(from, i)) * share).toString(16).padStart(2, '0')).join('');
+}
 
 /** Build the step from the CAD's data. `tip` is the fingertip's far end with the finger straight, in mm. */
 export function fingerStep(table: Table, tip: Point): Step & { says(stage: number): string } {
@@ -96,9 +107,9 @@ export function fingerStep(table: Table, tip: Point): Step & { says(stage: numbe
     setting: { label: 'Show', min: 1, max: 4, start: 1, step: 1, choices: STAGES },
     window: [left, bottom, width, height],
     says: (stage) => SAYS[Math.min(4, Math.max(1, Math.round(stage))) - 1],
-    draw(travel, stage) {
-      const u = travel / 100, lit = litLinks(stage);
-      const colour = (link: string, own: string) => (lit.includes(link) ? own : PALE);
+    draw(travel, stage, shares = STAGES.map((_, i) => Number(i + 1 === Math.round(stage)))) {
+      const u = travel / 100;
+      const colour = (link: string, own: string) => between(PALE, own, litShare(link, shares));
       const p = (pin: Pin) => at(pin, u);
       const carriage = p('carriage-link');
       const bars: Bar[] = [

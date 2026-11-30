@@ -3,14 +3,27 @@
     Each step is one small machine the student moves (steps.ts, finger.ts), one thing to change
     about it, a sentence on what to notice and one question. This file draws the machine,
     follows the pointer, plays the motion and marks the answers. Nothing is saved: a reload
-    starts again. */
+    starts again.
+
+    How it moves. Nothing on the stage jumps. A step has a place it is asked to be (`inputs`,
+    `settings`) and a lag behind that place, which a spring brings to nothing. A drag passes
+    straight through, so the handle stays under the pointer. A jump goes into the lag, and the
+    spring carries the drawing there: a press away from the handle, a click on a slider's
+    track, a choice button, a step opening for the first time. Let go while moving and it
+    coasts. Play eases in and out. One loop draws all of it, once a frame at most, into
+    elements that are kept and moved, not made again. The keys are not eased: an arrow key on
+    a slider or Enter on a button changes things at once. With "reduce motion" set, everything
+    is at once, as it was before 2026-11-29. */
 import { STEPS, type Point, type Step } from './steps';
-import { fingerStep, litLinks } from './finger';
+import { fingerStep, litShare } from './finger';
 import { NO_TURN, SIDE_ON, extent, loadHand, startHandView, type Pose, type Shade } from '../hand/view';
 
 const root = document.querySelector<HTMLElement>('[data-sim]')!;
 const one = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
 const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
+const round360 = (degrees: number) => ((degrees % 360) + 360) % 360;
 
 /** The last step is the hand's own finger. It is built when the hand's data arrives. */
 const FINGER = STEPS.length;
@@ -18,111 +31,277 @@ const steps: (Step | null)[] = [...STEPS, null];
 const inputs = STEPS.map((step) => step.input.start).concat(35);
 const settings = STEPS.map((step) => step.setting?.start ?? 0).concat(1);
 const done = steps.map(() => false);
+const seen = steps.map(() => false);
 let at = 0;
 let playing = false;
 
+// ---- the motion: where the step is asked to be, and how far behind the drawing is ----
+type Lag = { x: number; v: number };
+const lagIn: Lag = { x: 0, v: 0 }, lagSet: Lag = { x: 0, v: 0 };
+/** For a step with choices: how far each choice's share is from where it is going. */
+let lagMix: Lag[] = [];
+/** A spring's length in seconds, as Apple gives it, with no bounce: stiffness (2π / length)².
+    FOLLOW catches the drawing up with a jump of the pointer or a slider. MORPH is for a change
+    worth watching: one linkage growing into another, a step gliding into place. */
+const FOLLOW = 0.25, MORPH = 0.5;
+let lagInTime = FOLLOW, lagSetTime = FOLLOW;
+/** One frame of a spring bringing a lag to nothing. True while it still has some way to go. */
+function settle(lag: Lag, dt: number, time: number, tiny: number): boolean {
+  if (!lag.x && !lag.v) return false;
+  const w = (2 * Math.PI) / time, fade = Math.exp(-w * dt), c = lag.v + w * lag.x;
+  const x = (lag.x + c * dt) * fade;
+  lag.v = (lag.v - w * c * dt) * fade;
+  lag.x = x;
+  if (Math.abs(lag.x) < tiny && Math.abs(lag.v) < tiny * w) lag.x = lag.v = 0;
+  return true;
+}
+/** From one place of the moving part to another: the short way, where the part goes round. */
+function gap(to: number, from: number): number {
+  const d = to - from;
+  return steps[at]?.input.round ? round360(d + 180) - 180 : d;
+}
+/** What is drawn this frame: the moving part's place and the setting, each with its lag, and
+    for a step with choices how much of each choice is showing. */
+function shown(step: Step): [number, number, number[]?] {
+  const { min, max, round } = step.input, place = inputs[at] + lagIn.x;
+  const shares = step.setting?.choices?.map((_, i) => clamp(Number(i + 1 === settings[at]) + (lagMix[i]?.x ?? 0), 0, 1));
+  return [round ? round360(place) : clamp(place, min, max), settings[at] + lagSet.x, shares];
+}
+
+let rate = 0;        // how fast Play runs, 0 to 1: it eases in and out
+let phase = 0;       // where an out-and-back Play is in its swing
+let steady = false;  // true while `phase` still says where the part is
+let coast = 0;       // the part's speed after a flick, in its own units a second
+let frame = 0, before = 0;
+function wake() {
+  if (frame) return;
+  before = performance.now();
+  frame = requestAnimationFrame(tick);
+}
+function tick(now: number) {
+  frame = 0;
+  const step = steps[at];
+  if (!step) return;
+  const dt = clamp((now - before) / 1000, 0, 0.05);
+  before = now;
+  const { min, max, round } = step.input, span = max - min;
+  let busy = false;
+  rate = calm.matches ? Number(playing) : rate + (Number(playing) - rate) * (1 - Math.exp(-dt / 0.08));
+  if (!playing && rate < 0.01) rate = 0;
+  if (rate > 0) {
+    if (round) inputs[at] = (inputs[at] + 75 * rate * dt) % 360;   // round and round, a turn in about five seconds
+    else {
+      phase += (rate * dt * 2 * Math.PI) / 3.6;   // out and back in 3.6 seconds
+      inputs[at] = (min + max) / 2 + (span / 2) * Math.sin(phase);
+    }
+    busy = true;
+  }
+  if (coast) {
+    let to = inputs[at] + coast * dt;
+    if (round) to = round360(to);
+    else if (to <= min || to >= max) { to = clamp(to, min, max); coast = 0; }   // it stops at its end
+    inputs[at] = to;
+    steady = false;
+    coast *= Math.exp(-dt / (round ? 0.35 : 0.2));   // a crank spins on for a while; a part with two ends settles sooner
+    if (Math.abs(coast) < 0.05 * span) coast = 0;
+    busy = true;
+  }
+  if (busy) range.value = String(inputs[at]);
+  busy = settle(lagIn, dt, lagInTime, span * 1e-4) || busy;
+  busy = settle(lagSet, dt, lagSetTime, step.setting ? (step.setting.max - step.setting.min) * 1e-4 : 1e-4) || busy;
+  for (const lag of lagMix) busy = settle(lag, dt, lagSetTime, 1e-3) || busy;
+  paint();
+  if (busy) frame = requestAnimationFrame(tick);
+}
+
+/** Ask the moving part to be somewhere. With `glide` the drawing stays where it is and the
+    spring takes it there; without, it is there on the next frame. */
+function aim(value: number, glide: boolean) {
+  const step = steps[at];
+  if (!step) return;
+  const { min, max, round } = step.input;
+  const to = round && value !== max ? round360(value) : clamp(value, min, max);
+  if (glide && !calm.matches) { lagIn.x += gap(inputs[at], to); lagInTime = FOLLOW; }
+  inputs[at] = to;
+  range.value = String(to);
+  steady = false;
+  wake();
+}
+
 // ---- the drawing ----
+// The stage's elements are kept from frame to frame and only their numbers change, so the
+// handle can answer the pointer with a transition and a frame costs a few attributes.
 const svg = one<SVGSVGElement>('[data-stage]');
-const point = ([x, y]: Point) => `${x.toFixed(2)},${(-y).toFixed(2)}`;
+const SVG = 'http://www.w3.org/2000/svg';
+type Mark = [tag: string, attributes: Record<string, string>, text?: string];
+type Kept = Element & { was?: Record<string, string> };
+const marks = svg.appendChild(document.createElementNS(SVG, 'g'));
+const handle = svg.appendChild(document.createElementNS(SVG, 'circle'));
+const labels = svg.appendChild(document.createElementNS(SVG, 'g'));
+handle.setAttribute('class', 'sim-handle');
+function keep(group: Element, list: Mark[]) {
+  for (let i = 0; i < list.length; i++) {
+    const [tag, attributes, text] = list[i];
+    let el = group.children[i] as Kept | undefined;
+    if (!el || el.localName !== tag) {
+      const made: Kept = document.createElementNS(SVG, tag);
+      if (el) group.replaceChild(made, el); else group.appendChild(made);
+      el = made;
+    }
+    const was = (el.was ??= {});
+    for (const name in attributes) if (was[name] !== attributes[name]) el.setAttribute(name, (was[name] = attributes[name]));
+    for (const name in was) if (!(name in attributes)) { el.removeAttribute(name); delete was[name]; }
+    if (text !== undefined && el.textContent !== text) el.textContent = text;
+  }
+  while (group.children.length > list.length) group.lastElementChild!.remove();
+}
+const n = (value: number) => String(Math.round(value * 100) / 100);
+const point = ([x, y]: Point) => `${n(x)},${n(-y)}`;
+let stageWidth = svg.clientWidth || 600;
 function paint() {
   const step = steps[at];
   if (!step) return;
-  const d = step.draw(inputs[at], settings[at]);
+  const [input, setting, shares] = shown(step);
+  const d = step.draw(input, setting, shares);
   const [x, y, w, h] = step.window, k = w / 600;   // every step is drawn as if its window were 600 wide
-  svg.setAttribute('viewBox', `${x} ${-(y + h)} ${w} ${h}`);
-  let out = '';
-  for (const trace of d.traces ?? []) out += `<polyline class="sim-trace" stroke-width="${1.5 * k}" stroke-dasharray="${5 * k} ${6 * k}" points="${trace.map(point).join(' ')}"/>`;
+  const box = `${x} ${-(y + h)} ${w} ${h}`;
+  if (svg.getAttribute('viewBox') !== box) svg.setAttribute('viewBox', box);
+  const list: Mark[] = [];
+  for (const trace of d.traces ?? []) list.push(['polyline', { class: 'sim-trace', 'stroke-width': n(1.5 * k), 'stroke-dasharray': `${5 * k} ${6 * k}`, points: trace.map(point).join(' ') }]);
   for (const bar of d.bars) {
     const points = bar.points.map(point).join(' ');
-    if (bar.faint) out += `<polyline class="sim-frame" stroke="${bar.colour}" stroke-width="${4 * k}" stroke-dasharray="${2 * k} ${9 * k}" points="${points}"/>`;
+    if (bar.faint) list.push(['polyline', { class: 'sim-frame', stroke: bar.colour, 'stroke-width': n(4 * k), 'stroke-dasharray': `${2 * k} ${9 * k}`, points }]);
     // Under each bar goes a slightly wider navy line at low strength. The gold and the sky are
     // light, and on the pale stage that line is what holds their edge.
-    else if (bar.closed) out += `<polygon class="sim-under" stroke-width="${9.5 * k}" points="${points}"/><polygon fill="${bar.colour}" fill-opacity="0.3" stroke="${bar.colour}" stroke-width="${7 * k}" stroke-linejoin="round" points="${points}"/>`;
-    else out += `<polyline class="sim-under" stroke-width="${14.5 * k}" points="${points}"/><polyline fill="none" stroke="${bar.colour}" stroke-width="${12 * k}" stroke-linecap="round" stroke-linejoin="round" points="${points}"/>`;
+    else if (bar.closed) list.push(['polygon', { class: 'sim-under', 'stroke-width': n(9.5 * k), points }], ['polygon', { fill: bar.colour, 'fill-opacity': '0.3', stroke: bar.colour, 'stroke-width': n(7 * k), 'stroke-linejoin': 'round', points }]);
+    else list.push(['polyline', { class: 'sim-under', 'stroke-width': n(14.5 * k), points }], ['polyline', { fill: 'none', stroke: bar.colour, 'stroke-width': n(12 * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', points }]);
   }
-  for (const [px, py] of d.joints) out += `<circle class="sim-joint" cx="${px}" cy="${-py}" r="${5 * k}" stroke-width="${2.5 * k}"/>`;
-  for (const [px, py] of d.fixed) out += `<circle class="sim-fixed" cx="${px}" cy="${-py}" r="${8 * k}"/><circle class="sim-fixed-eye" cx="${px}" cy="${-py}" r="${2.6 * k}"/>`;
-  out += `<circle class="sim-handle" cx="${d.handle[0]}" cy="${-d.handle[1]}" r="${15 * k}" stroke-width="${2.5 * k}"/>`;
+  for (const [px, py] of d.joints) list.push(['circle', { class: 'sim-joint', cx: n(px), cy: n(-py), r: n(5 * k), 'stroke-width': n(2.5 * k) }]);
+  for (const [px, py] of d.fixed) list.push(['circle', { class: 'sim-fixed', cx: n(px), cy: n(-py), r: n(8 * k) }], ['circle', { class: 'sim-fixed-eye', cx: n(px), cy: n(-py), r: n(2.6 * k) }]);
+  keep(marks, list);
+  handle.setAttribute('cx', n(d.handle[0]));
+  handle.setAttribute('cy', n(-d.handle[1]));
+  handle.setAttribute('r', n(15 * k));
+  handle.setAttribute('stroke-width', n(2.5 * k));
   // Labels keep one size on the screen, 13 px, however small the stage is.
-  const type = 13 * (w / (svg.clientWidth || 600));
-  for (const label of d.labels ?? []) out += `<text class="sim-label" x="${label.at[0]}" y="${-label.at[1]}" font-size="${type.toFixed(2)}" text-anchor="${label.anchor ?? 'start'}">${label.text}</text>`;
-  svg.innerHTML = out;
-  if (at === FINGER) paintFinger();
+  const type = n(13 * (w / stageWidth));
+  keep(labels, (d.labels ?? []).map((label) => ['text', { class: 'sim-label', x: n(label.at[0]), y: n(-label.at[1]), 'font-size': type, 'text-anchor': label.anchor ?? 'start' }, label.text]));
+  if (at === FINGER && shares) paintFinger(input, shares);
 }
+new ResizeObserver(() => { stageWidth = svg.clientWidth || 600; paint(); }).observe(svg);
 
 // ---- the real finger, beside its drawing in the last step ----
 const fingerBox = one<HTMLElement>('[data-three]');
 const fingerCanvas = one<HTMLCanvasElement>('[data-finger]');
 let finger: { draw(pose: Pose, yaw: number, pitch: number, tilt: number[], shade?: Shade): void } | null = null;
 const PALE: [number, number, number] = [0.86, 0.88, 0.92];
-function paintFinger() {
+function paintFinger(travel: number, shares: number[]) {
   if (!finger) return;
-  const lit = litLinks(settings[FINGER]);
-  // The housing is the frame the two fixed pins sit in.
-  const shade: Shade = (part) => (lit.includes(part.endsWith(':module') ? 'frame' : part.split(':')[1]) ? undefined : PALE);
-  finger.draw({ fingers: [0, 0, inputs[FINGER] / 100, 0], thumbCurl: 0, thumbSwing: 0 }, 0.34, -0.2, NO_TURN, shade);
+  // The housing is the frame the two fixed pins sit in. A part that is not lit goes pale, and
+  // part way there while one stage fades into the next.
+  const shade: Shade = (part) => {
+    const share = litShare(part.endsWith(':module') ? 'frame' : part.split(':')[1], shares);
+    return share >= 1 ? undefined : [PALE[0], PALE[1], PALE[2], 1 - share];
+  };
+  finger.draw({ fingers: [0, 0, travel / 100, 0], thumbCurl: 0, thumbSwing: 0 }, 0.34, -0.2, NO_TURN, shade);
+}
+
+// ---- things that come in: a fade and a small rise, in the site's own easing ----
+const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';   // --ease-out-expo in global.css
+const coming = new WeakMap<Element, Animation>();
+function enter(el: Element, { delay = 0, rise = 6, time = 220 } = {}) {
+  coming.get(el)?.cancel();
+  const still = calm.matches || !rise;
+  const from = still ? { opacity: 0 } : { opacity: 0, transform: `translateY(${rise}px)` };
+  const to = still ? { opacity: 1 } : { opacity: 1, transform: 'translateY(0)' };
+  coming.set(el, el.animate([from, to], { duration: time, delay, easing: EASE_OUT, fill: 'backwards' }));
 }
 
 // ---- moving it: the pointer, the slider, Play ----
 const range = one<HTMLInputElement>('[data-input]');
 const playButton = one<HTMLButtonElement>('[data-play]');
-function setInput(value: number) {
-  const step = steps[at];
-  if (!step) return;
-  inputs[at] = Math.min(step.input.max, Math.max(step.input.min, value));
-  range.value = String(inputs[at]);
-  paint();
-}
-function follow(e: PointerEvent) {
-  const step = steps[at], to = svg.getScreenCTM();
-  if (!step || !to) return;
-  const here = new DOMPoint(e.clientX, e.clientY).matrixTransform(to.inverse());
-  setInput(step.follow(here.x, -here.y, settings[at]));
-}
-svg.addEventListener('pointerdown', (e) => {
-  play(false);
-  svg.setPointerCapture(e.pointerId);
-  svg.classList.add('is-held');
-  follow(e);
-  const stop = () => {
-    svg.classList.remove('is-held');
-    svg.removeEventListener('pointermove', follow);
-    svg.removeEventListener('pointerup', stop);
-    svg.removeEventListener('pointercancel', stop);
-  };
-  svg.addEventListener('pointermove', follow);
-  svg.addEventListener('pointerup', stop);
-  svg.addEventListener('pointercancel', stop);
-});
-range.addEventListener('input', () => { play(false); setInput(Number(range.value)); });
-
-let phase = 0, before = 0;
 function play(on: boolean) {
   const step = steps[at];
   if (on === playing || (on && !step)) return;
   playing = on;
   playButton.textContent = on ? 'Pause' : 'Play';
   playButton.setAttribute('aria-pressed', String(on));
-  if (!on || !step) return;
-  const { min, max } = step.input;
-  phase = Math.asin(Math.min(1, Math.max(-1, (inputs[at] - (min + max) / 2) / ((max - min) / 2))));
-  before = performance.now();
-  requestAnimationFrame(turn);
-}
-function turn(now: number) {
-  const step = steps[at];
-  if (!playing || !step) return;
-  const passed = Math.min(0.05, (now - before) / 1000);
-  before = now;
-  const { min, max, round } = step.input;
-  if (round) setInput((inputs[at] + 75 * passed) % 360);   // round and round, a turn in about five seconds
-  else {
-    phase += (passed * 2 * Math.PI) / 3.6;   // out and back in 3.6 seconds
-    setInput((min + max) / 2 + ((max - min) / 2) * Math.sin(phase));
+  if (on && step) {
+    coast = 0;
+    if (!steady && !step.input.round) {
+      const { min, max } = step.input;
+      phase = Math.asin(clamp((inputs[at] - (min + max) / 2) / ((max - min) / 2), -1, 1));
+    }
+    steady = true;
   }
-  requestAnimationFrame(turn);
+  wake();
+}
+/** A hand on it: Play stops where it is, with no easing out, and so does any coasting. */
+function hush() {
+  play(false);
+  rate = 0;
+  coast = 0;
 }
 playButton.addEventListener('click', () => play(!playing));
+
+let speed = 0, movedAt = 0;
+function pointerAt(e: PointerEvent): number | null {
+  const step = steps[at], to = svg.getScreenCTM();
+  if (!step || !to) return null;
+  const here = new DOMPoint(e.clientX, e.clientY).matrixTransform(to.inverse());
+  return step.follow(here.x, -here.y, settings[at]);
+}
+function drag(e: PointerEvent) {
+  const to = pointerAt(e);
+  if (to === null) return;
+  const dt = (e.timeStamp - movedAt) / 1000;
+  if (dt > 0) speed += (gap(to, inputs[at]) / dt - speed) * Math.min(1, dt / 0.05);
+  movedAt = e.timeStamp;
+  aim(to, false);
+}
+svg.addEventListener('pointerdown', (e) => {
+  const to = pointerAt(e);
+  if (to === null) return;
+  hush();
+  svg.setPointerCapture(e.pointerId);
+  svg.classList.add('is-held');
+  speed = 0;
+  movedAt = e.timeStamp;
+  aim(to, true);   // a press away from the handle: the spring brings the machine to the pointer
+  const stop = (end: PointerEvent) => {
+    svg.classList.remove('is-held');
+    svg.removeEventListener('pointermove', drag);
+    svg.removeEventListener('pointerup', stop);
+    svg.removeEventListener('pointercancel', stop);
+    const step = steps[at];
+    if (!step || calm.matches || end.type !== 'pointerup' || end.timeStamp - movedAt > 80) return;
+    // Let go while still moving, and it carries on for a moment.
+    const span = step.input.max - step.input.min;
+    const most = (step.input.round ? 2.5 : 2) * span;
+    if (Math.abs(speed) > 0.25 * span) { coast = clamp(speed, -most, most); wake(); }
+  };
+  svg.addEventListener('pointermove', drag);
+  svg.addEventListener('pointerup', stop);
+  svg.addEventListener('pointercancel', stop);
+});
+
+/** A slider whose thumb is not held to steps, so it glides under Play. A press on its track
+    is a jump; a drag of its thumb passes straight through; the keys move it a fiftieth of its
+    length at once (Page Up and Page Down a tenth, Home and End to the ends). */
+function slider(input: HTMLInputElement, set: (value: number, glide: boolean) => void) {
+  let jump = false;
+  input.step = 'any';
+  input.addEventListener('pointerdown', () => { jump = true; });
+  input.addEventListener('input', () => { set(Number(input.value), jump); jump = false; });
+  input.addEventListener('keydown', (e) => {
+    const min = Number(input.min), max = Number(input.max), by: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 };
+    const to = e.key in by ? Number(input.value) + (by[e.key] * (max - min)) / 50 : e.key === 'Home' ? min : e.key === 'End' ? max : null;
+    if (to === null) return;
+    e.preventDefault();
+    set(clamp(to, min, max), false);
+  });
+}
+slider(range, (value, glide) => { hush(); aim(value, glide); });
 
 // ---- the one thing to change ----
 const settingRow = one<HTMLElement>('[data-setting]');
@@ -130,21 +309,56 @@ const settingRange = one<HTMLInputElement>('[data-setting-range]');
 const settingLabel = one<HTMLElement>('[data-setting-label]');
 const choiceRow = one<HTMLElement>('[data-setting-choices]');
 const says = one<HTMLElement>('[data-says]');
-function setSetting(value: number) {
-  settings[at] = value;
-  for (const button of all<HTMLButtonElement>('[data-choice]')) button.setAttribute('aria-pressed', String(Number(button.dataset.choice) === value));
+function setSetting(value: number, glide = false, time = FOLLOW) {
   const step = steps[at];
-  says.hidden = !step?.says;
-  if (step?.says) says.textContent = step.says(value);
-  paint();
+  if (glide && !calm.matches && value !== settings[at]) {
+    lagSetTime = time;
+    // A slider's value lags behind. With choices, the old one's share has all its way to fall and the new one's all its way to rise.
+    if (step?.setting?.choices) { lagMix[settings[at] - 1].x += 1; lagMix[value - 1].x -= 1; }
+    else lagSet.x += settings[at] - value;
+  }
+  settings[at] = value;
+  if (step?.setting && !step.setting.choices) settingRange.value = String(value);
+  for (const button of all<HTMLButtonElement>('[data-choice]')) button.setAttribute('aria-pressed', String(Number(button.dataset.choice) === value));
+  const sentence = step?.says?.(value) ?? '';
+  says.hidden = !sentence;
+  if (says.textContent !== sentence) {
+    says.textContent = sentence;
+    if (sentence && glide) enter(says, { rise: 0, time: 180 });
+  }
+  wake();
 }
-settingRange.addEventListener('input', () => setSetting(Number(settingRange.value)));
+slider(settingRange, (value, glide) => setSetting(value, glide));
+/** The sentence under the choices is not the same length for every choice. Room is kept for
+    the longest, so nothing below it moves when the choice changes. */
+function roomForSays() {
+  const step = steps[at];
+  says.style.minHeight = '';
+  if (!step?.says || !step.setting?.choices) return;
+  const now = says.textContent, hidden = says.hidden;
+  says.hidden = false;
+  let most = 0;
+  step.setting.choices.forEach((_, i) => { says.textContent = step.says!(i + 1); most = Math.max(most, says.offsetHeight); });
+  says.textContent = now;
+  says.hidden = hidden;
+  says.style.minHeight = `${most}px`;
+}
+let saysWidth = 0;
+new ResizeObserver(([entry]) => {
+  if (Math.abs(entry.contentRect.width - saysWidth) < 1) return;
+  saysWidth = entry.contentRect.width;
+  roomForSays();
+}).observe(says.parentElement!);
 
 // ---- the question ----
 const ask = one<HTMLElement>('[data-ask]');
 const answers = one<HTMLElement>('[data-answers]');
 const verdict = one<HTMLElement>('[data-verdict]');
 const TICK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function say(text: string) {
+  verdict.textContent = text;
+  enter(verdict, { rise: 4, time: 200 });
+}
 function showQuestion(step: Step) {
   ask.textContent = step.question.ask;
   verdict.textContent = done[at] ? 'Right. ' + step.question.why : '';
@@ -158,24 +372,29 @@ function showQuestion(step: Step) {
       for (const other of answers.children) other.classList.remove('is-wrong');
       if (i === step.question.right) {
         done[at] = true;
-        markRight(button);
-        verdict.textContent = 'Right. ' + step.question.why;
+        markRight(button, true);
+        say('Right. ' + step.question.why);
         showProgress();
       } else {
         button.classList.add('is-wrong');
-        verdict.textContent = 'Not that one. Move it again and watch: ' + step.notice.charAt(0).toLowerCase() + step.notice.slice(1);
+        // A small shake of the head. It can be pressed again at once, and starts again cleanly.
+        if (!calm.matches) button.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 240, easing: EASE_OUT });
+        say('Not that one. Move it again and watch: ' + step.notice.charAt(0).toLowerCase() + step.notice.slice(1));
       }
     });
     return button;
   }));
 }
-function markRight(button: HTMLButtonElement) {
+function markRight(button: HTMLButtonElement, now = false) {
   button.classList.add('is-right');
-  if (!button.querySelector('svg')) button.insertAdjacentHTML('afterbegin', TICK);
+  if (button.querySelector('svg')) return;
+  button.insertAdjacentHTML('afterbegin', TICK);
+  if (now && !calm.matches) button.firstElementChild!.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 160, easing: EASE_OUT });
 }
 
 // ---- going from step to step ----
 const tabs = all<HTMLButtonElement>('[data-step]');
+const stepsRow = one<HTMLElement>('.sim-steps');
 const count = one<HTMLElement>('[data-count]');
 const title = one<HTMLElement>('[data-title]');
 const body = one<HTMLElement>('[data-body]');
@@ -194,10 +413,16 @@ function showProgress() {
   const total = done.filter(Boolean).length;
   one('[data-total]').textContent = total === done.length ? `All ${COUNT[total] ?? total} answered.` : `${total} of ${done.length} answered`;
 }
-function show(n: number) {
-  play(false);
-  at = n;
+/** Open a step. `lively` is for a step opened with the pointer, or by the page as it loads:
+    its words and its machine come in with a short fade, and a machine seen for the first time
+    glides into place, which shows what moves. A step opened from the keyboard is there at once. */
+function show(to: number, lively = false) {
+  hush();
+  lagIn.x = lagIn.v = lagSet.x = lagSet.v = 0;
+  steady = false;
+  at = to;
   const step = steps[at];
+  lagMix = (step?.setting?.choices ?? []).map(() => ({ x: 0, v: 0 }));
   count.textContent = `Step ${at + 1} of ${steps.length}`;
   back.disabled = at === 0;
   next.disabled = at === steps.length - 1;
@@ -205,6 +430,8 @@ function show(n: number) {
   live.hidden = !step;
   waiting.hidden = !!step;
   showProgress();
+  // Pressing "Next step" at the foot of one step should not leave the reader at the foot of the next.
+  if (stepsRow.getBoundingClientRect().top < Math.max(0, document.querySelector('.site-nav')?.getBoundingClientRect().bottom ?? 0)) stepsRow.scrollIntoView({ behavior: lively && !calm.matches ? 'smooth' : 'auto', block: 'start' });
   if (!step) {
     title.textContent = tabs[at].dataset.name ?? '';
     return;
@@ -215,7 +442,6 @@ function show(n: number) {
   one('[data-input-label]').textContent = step.input.label;
   range.min = String(step.input.min);
   range.max = String(step.input.max);
-  range.step = step.input.round ? '1' : '0.5';
   range.value = String(inputs[at]);
   svg.setAttribute('aria-label', `${step.title}. ${step.notice}`);
   settingRow.hidden = !step.setting;
@@ -228,26 +454,38 @@ function show(n: number) {
       choiceRow.replaceChildren(...s.choices.map((text, i) => {
         const button = Object.assign(document.createElement('button'), { type: 'button', textContent: text, className: 'sim-choice' });
         button.dataset.choice = String(i + 1);
-        button.addEventListener('click', () => setSetting(i + 1));
+        // One choice turns into the other on the stage. From the keyboard it is there at once.
+        button.addEventListener('click', (e) => setSetting(i + 1, e.detail > 0, MORPH));
         return button;
       }));
     } else {
       settingRange.min = String(s.min);
       settingRange.max = String(s.max);
-      settingRange.step = String(s.step);
-      settingRange.value = String(settings[at]);
     }
   }
   showQuestion(step);
   setSetting(settings[at]);
+  roomForSays();
+  if (lively && !seen[at] && !calm.matches) {
+    lagIn.x = -(step.input.round ? 45 : 0.2 * (step.input.max - step.input.min));
+    lagInTime = MORPH;
+  }
+  seen[at] = true;
+  paint();
+  wake();
+  if (lively) {
+    enter(svg, { rise: 0 });
+    enter(title);
+    enter(live, { delay: 40 });
+  }
 }
-tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
-back.addEventListener('click', () => show(at - 1));
-next.addEventListener('click', () => show(at + 1));
+tabs.forEach((tab, i) => tab.addEventListener('click', (e) => show(i, e.detail > 0)));
+back.addEventListener('click', (e) => show(at - 1, e.detail > 0));
+next.addEventListener('click', (e) => show(at + 1, e.detail > 0));
 
 // A link can name its step: .../simulator/#step-3 opens "A four-bar". Lesson 1's "Change it" does.
 const named = Number(/^#step-(\d+)$/.exec(location.hash)?.[1] ?? 1);
-show(named >= 1 && named <= steps.length ? named - 1 : 0);
+show(named >= 1 && named <= steps.length ? named - 1 : 0, true);
 root.dataset.ready = 'steps';
 
 // The last step needs the hand's own data: its tables for the drawing, its parts for the picture.
@@ -259,11 +497,11 @@ loadHand(root.dataset.handData!).then(({ info, data }) => {
   if (!view) one('[data-three-note]').textContent = 'This browser could not draw the 3D finger. The drawing above is the same finger.';
   else one<HTMLElement>('[data-three-note]').hidden = true;
   root.dataset.ready = 'all';
-  if (at === FINGER) show(FINGER);
+  if (at === FINGER) show(FINGER, true);
 }).catch((error: Error) => {
   waiting.textContent = 'The finger could not be loaded, so this step is missing. ' + (error.message.startsWith('The CAD') ? error.message + '.' : '');
   root.dataset.ready = 'failed';
 });
 
 // For the page's own checks. Not used by the page.
-(window as unknown as { helpingHandSim: unknown }).helpingHandSim = { inputs, settings, done, at: () => at, steps, show };
+(window as unknown as { helpingHandSim: unknown }).helpingHandSim = { inputs, settings, done, at: () => at, steps, show, shown: () => (steps[at] ? shown(steps[at]!) : null), moving: () => !!frame, paint };

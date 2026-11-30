@@ -144,8 +144,9 @@ export function turnBetween(from: number[], to: number[]): Turn {
     shown part is from that point, in mm: one number if the view may be turned any way, or
     [across, up] for a view that stays put. */
 export type Scene = { only?: (part: string) => boolean; look?: [number, number, number]; reach?: number | [number, number]; face?: Turn };
-/** A colour for one part in place of its own, or nothing to keep its own. */
-export type Shade = (part: string) => [number, number, number] | undefined;
+/** A colour for one part in place of its own, or nothing to keep its own. A fourth number,
+    0 to 1, says how far the part goes from its own colour toward that one. */
+export type Shade = (part: string) => [number, number, number] | [number, number, number, number] | undefined;
 /** From the thumb's side: the fingertips to the right, the palm's face up. */
 export const SIDE_ON: Turn = [1, 0, 0, 0, 0, 1, 0, -1, 0];
 
@@ -237,7 +238,8 @@ export function startHandView(canvas: HTMLCanvasElement, info: HandInfo, data: A
       const bodies = place(pose);
       for (const [body, first, start, count] of chunks) {
         gl.uniformMatrix4fv(u.body, false, bodies[body]);
-        gl.uniform3fv(u.paint, shade?.(info.bodies[body]) ?? colours[body]);
+        const own = colours[body], tint = shade?.(info.bodies[body]);
+        gl.uniform3fv(u.paint, !tint ? own : tint.length > 3 ? [own[0] + (tint[0] - own[0]) * tint[3]!, own[1] + (tint[1] - own[1]) * tint[3]!, own[2] + (tint[2] - own[2]) * tint[3]!] : tint);
         for (const [at, size, type, offset] of attributes) gl.vertexAttribPointer(at, size, type, false, 10, first * 10 + offset);
         gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, start * 2);
       }

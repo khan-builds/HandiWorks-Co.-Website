@@ -95,8 +95,9 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
   .sim-steps button { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-navy); font-size: var(--t-body); font-weight: 600; color: var(--color-navy); cursor: pointer; transition: background-color 160ms, color 160ms; }
   .sim-steps button:hover { background: var(--navy-tint); }
   .sim-steps button[aria-current="step"] { background: var(--color-navy); color: var(--color-white); }
-  /* An answered step carries a small lime corner. */
-  .sim-steps button.is-done::after { content: ''; position: absolute; top: -1px; right: -1px; width: 0.75rem; height: 0.75rem; background: var(--color-lime); border: 1px solid var(--color-navy); }
+  /* An answered step carries a small lime corner. It comes in when the answer is given. */
+  .sim-steps button::after { content: ''; position: absolute; top: -1px; right: -1px; width: 0.75rem; height: 0.75rem; background: var(--color-lime); border: 1px solid var(--color-navy); opacity: 0; transform: scale(0.9); transform-origin: top right; transition: opacity 200ms var(--ease-out-expo), transform 200ms var(--ease-out-expo); }
+  .sim-steps button.is-done::after { opacity: 1; transform: none; }
 
   .sim-grid { display: grid; gap: 2.5rem 3.5rem; margin-top: 1.75rem; }
   .sim-grid > * { min-width: 0; }
@@ -117,7 +118,17 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
   .sim-joint { fill: var(--color-white); stroke: var(--color-navy); }
   .sim-fixed { fill: var(--color-navy); }
   .sim-fixed-eye { fill: var(--color-white); }
-  .sim-handle { fill: color-mix(in oklab, var(--color-sky) 30%, transparent); stroke: var(--color-navy); stroke-dasharray: 3 3; pointer-events: none; }
+  /* The handle answers the pointer: a little larger when the pointer is over the stage, pressed in
+     and fuller while it is held. */
+  .sim-handle { fill: color-mix(in oklab, var(--color-sky) 30%, transparent); stroke: var(--color-navy); stroke-dasharray: 3 3; pointer-events: none; transform-box: fill-box; transform-origin: center; transition: fill 160ms; }
+  .sim-stage svg.is-held .sim-handle { fill: color-mix(in oklab, var(--color-sky) 55%, transparent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sim-handle { transition: fill 160ms, transform 160ms var(--ease-out-expo); }
+    .sim-stage svg.is-held .sim-handle { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .sim-stage svg:hover:not(.is-held) .sim-handle { transform: scale(1.1); }
+    }
+  }
   .sim-label { font-family: var(--font-mono); font-variant-numeric: tabular-nums; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-panel); stroke-width: 0.35em; stroke-linejoin: round; }
 
   .sim-move { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0.875rem; margin-top: 0.875rem; }
@@ -151,12 +162,18 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
   .sim-question { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--table-line); }
   .sim-question h3 { max-width: 34rem; font-size: var(--t-body); font-weight: 600; line-height: 1.4; color: var(--color-navy); }
   .sim-answers { display: grid; gap: 0.5rem; margin-top: 0.875rem; max-width: 34rem; }
-  .sim-answer { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--color-navy); text-align: left; font-size: var(--t-small); font-weight: 400; line-height: 1.35; color: var(--color-navy); cursor: pointer; transition: background-color 160ms; }
+  .sim-answer { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--color-navy); text-align: left; font-size: var(--t-small); font-weight: 400; line-height: 1.35; color: var(--color-navy); cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; }
   .sim-answer:hover { background: var(--navy-tint); }
   .sim-answer.is-right { background: var(--color-lime); border-color: var(--lime-edge); font-weight: 600; }
   .sim-answer.is-wrong { border-style: dashed; border-color: var(--color-rule); color: var(--color-rule); }
   .sim-answer svg { flex: none; }
   .sim-verdict { margin-top: 0.75rem; max-width: 34rem; font-size: var(--t-small); line-height: 1.5; min-height: 1.5em; }
+
+  /* Pressed, as the site's buttons are. Here, after the rules it adds to. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sim-steps button, .sim-choice, .sim-answer { transition: background-color 160ms, border-color 160ms, color 160ms, transform 160ms var(--ease-out-expo); }
+    .sim-steps button:active, .sim-choice:active, .sim-answer:active { transform: translateY(1px); }
+  }
 
   @media (max-width: 30rem) {
     /* The step buttons share one row on a phone, a little smaller where they must be. */
