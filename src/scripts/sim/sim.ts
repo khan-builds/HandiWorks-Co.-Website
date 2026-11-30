@@ -111,7 +111,7 @@ function tick(now: number) {
   busy = settle(lagSet, dt, lagSetTime, step.setting ? (step.setting.max - step.setting.min) * 1e-4 : 1e-4) || busy;
   for (const lag of lagMix) busy = settle(lag, dt, lagSetTime, 1e-3) || busy;
   paint();
-  if (busy) frame = requestAnimationFrame(tick);
+  if (busy || playing) frame = requestAnimationFrame(tick);
 }
 
 /** Ask the moving part to be somewhere. With `glide` the drawing stays where it is and the
