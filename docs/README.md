@@ -182,9 +182,24 @@ keep the hand inside the page's column, and then said "push". The name is the on
 session that built it offered. It is the first entry under
 [Design changes](#design-changes). It changes `index.html` (14 lines of the hand script
 added and 10 removed: the room's right edge, and the table `STAGE_BOX`), this file and the
-root `README.md`. GitHub's `LZ-C5.2` ends at it, and it is not in `main`. The site was
-built before it: 19 pages, every link between them followed, and its 46 files are the same,
-file for file, as the ones in the offline copy named below.
+root `README.md`. It is not in `main`. The site was built before it: 19 pages, every link
+between them followed, and its 46 files were the same, file for file, as the ones in the
+offline copy of 19:15 that day.
+
+**The thirtieth commit (`8651ef7`), made and pushed that night, is a fifth change of
+2026-11-29**: "Make the homepage's words a compact column with one-line headings, so the
+hand is drawn larger". Lingbo asked for one-line, more compact words and a slightly larger
+hand at the same overall width, chose "Headings only" from three drawings, and said "push"
+while the story was still being filmed for the check. So it went up checked at 45 steps of
+one window size, and its message says so. It changes `index.html` and nothing else: one
+block of styles. The name is Claude's. It is the first entry under
+[Design changes](#design-changes).
+
+**The thirty-first commit changes this file and the root `README.md` only**: the write-up
+of the thirtieth, made once the check had finished (85 steps at three window sizes; what it
+found is in the entry). GitHub's `LZ-C5.2` ends at it, and neither is in `main`. The site
+was built before the thirtieth: 19 pages, every link between them followed, and its 46
+files are the ones in the offline copy named below.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -273,8 +288,9 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide, taken on 2026-11-29 between 16:53 and 16:56 with both changes of that day in: the Simulator and For teachers inside Lessons (the two are `lessons_simulator-*` and `lessons_teachers-*`; the pictures under their old names were deleted) and the homepage (the 23 `home-*` pictures, taken last at 19:14, with the words on the left and the hand inside the page's column). The style guide's four pictures in the folder are from 2026-11-25. 60 images. |
-| `hand-beside/` | The homepage story as it stands since the late evening of 2026-11-29 (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide, taken on 2026-11-29 between 16:53 and 16:56 with both changes of that day in: the Simulator and For teachers inside Lessons (the two are `lessons_simulator-*` and `lessons_teachers-*`; the pictures under their old names were deleted) and the homepage (the 23 `home-*` pictures, taken last at 20:01, with the words a compact column and the one-line headings of the thirtieth commit). The style guide's four pictures in the folder are from 2026-11-25. 60 images. |
+| `compact-words/` | The homepage story as it stands since the night of 2026-11-29 (the thirtieth commit), against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
+| `hand-beside/` | The homepage story as it stood from the late evening of 2026-11-29 until that night (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
 | `hand-stage/` | The caption version of 2026-11-29 that `hand-beside/` replaced: the homepage story before and after the hand was given the whole stage. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
 | `rehearsal-before-2026-11-25/` | The same pages as they stood at commit `a420005`, before the overhaul, to set beside the new ones. 65 images. |
 | `model-stills/` | What `scripts/model-stills.mjs` writes: the hand and the finger on a clear background, before they are cropped into `public/images/`. |
@@ -289,7 +305,14 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-even-sides.zip`**
+**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-compact-words.zip`**
+(18 MB), built on 2026-11-29 at 20:02 from the thirtieth commit, `8651ef7`: its 46 site
+files are `dist/` as built from that commit. It is the copy described in the next paragraph
+with the homepage's words as a compact column and the hand a little larger. Line 2 of its
+`HOW-TO-OPEN.txt` says what it holds; the rest of that file, and VEX's manual, are the
+earlier copy's.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-even-sides.zip`
 (18 MB), built on 2026-11-29 at 19:15 from the working folder: the twenty-eighth commit
 plus the fourth change of that day. It holds the same site as the twenty-ninth commit,
 which was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still
@@ -660,6 +683,88 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29, night: the homepage's words a compact column with one-line headings, the hand a little larger
+
+Lingbo: "can you make the caption text all one line and make it more compact while
+increasing the size of the animation a bit while maintaining the overall size", then "i mean
+maintain the overall widht not size". Shown three drawings of which lines would go on one
+line, with the sizes each would need, Lingbo chose **"Headings only"**, and said "push" while
+the check below was still running.
+
+**How it works.** The hand's room is what is left to the right of the words (the entry
+below), so a narrower column of words makes the hand larger while the page keeps its width
+and its two equal margins. A heading only fits a narrower column on one line at a smaller
+size. So the sizes came down and the column was given a width of its own.
+
+**What changed**, on a laptop (1024 px and wider, with motion allowed):
+
+| What | Before | Now |
+|---|---|---|
+| The words' column | As wide as "HelpingHand" at 68 px: 392 px | 22rem: 352 px at every window width |
+| "Build one finger.", "See what moves.", "Try your own design." | 68 px, two lines each | 38 px, one line each (`white-space: nowrap`) |
+| "HelpingHand" | 68 px | 56 px, the display size |
+| The tagline | 30 px, two lines | 26 px, two lines |
+| The text | 20 px | 18 px |
+| "Try the simulator" | Beside the two buttons | On its own line under them: the three are 378 px wide |
+| The first screen's hand, 1440 x 900 window | 637 x 420 px | 676 x 446 px |
+
+It is one block of styles in `index.html`, under the scroll story's own rules: no markup and
+no script changed. The hand script measures the column as before (`CLEAR` is 528 px in a
+1440 px window, from 568) and sizes the hand for the wider room from the same table,
+`STAGE_BOX`. A phone, a window narrower than 1024 px and the reduced-motion page do not
+match the block and keep the larger type.
+
+**The drawing said 40 px, a 335 px column and a hand about 10% larger. Measured, it is 38 px,
+352 px and 6%.** The widths in the drawings were estimated from pictures. Measured in Chrome
+with the page's font, "Try your own design." is 364 px wide at 40 px and 346 px at 38 px,
+so it is the longest heading that sets the column. Same window, the box round what is drawn:
+
+| Step | Scene | Entry below | Now |
+|---|---|---|---|
+| 0 | First screen, the closed hand | 637 x 420 | 676 x 446 |
+| 1500 | The open hand, held out | 638 x 486 | 677 x 516 |
+| 2300 | The four modules coming out | 638 x 656 | 677 x 696 |
+| 3450 | The fingers as lines of parts | 436 x 773 | 436 x 773 |
+| 6650 | The one finger, curled | 442 x 542 | 469 x 576 |
+| 9600 | The one finger, straight | 610 x 494 | 647 x 524 |
+| 10700 | The fingers held above the palm | 416 x 778 | 416 x 778 |
+| 11200 | The whole hand before it comes apart | 538 x 647 | 545 x 655 |
+| 12000 | The hand in parts | 628 x 745 | 651 x 774 |
+| 12990 | The mark | 487 x 627 | 487 x 627 |
+
+The scenes that are wider than they are tall grew by 6%. The three that already ran the
+height of the stage are the size they were.
+
+**Checked.** The story was filmed at 85 steps at 1440 x 900, 1280 x 720 and 1024 x 768, with
+the filming script the session that built the hand's stage wrote. At all three the hand is
+never closer than 50 px to the words, never past the column's right edge, and never closer
+than 25 px to the foot of the stage. It is never closer than 22 px to the nav except at one
+step: at 1280 x 720, step 10000, on the way back to the whole hand, it is 15 px from the nav,
+3 px inside the margin the script keeps (it was 18 px before). No script error. A phone
+(390 x 844) and a 900 x 760 window at four steps, and the reduced-motion page at 1440, 1024
+and 390 px wide, are pixel for pixel what the commit before shows. At 1024 px wide the
+column is 6 px wider than it was, so the hand there is about 1% smaller; from about 1100 px
+wide it is larger.
+
+Pictures are in `screenshots/compact-words/`: `first-screen-1440-before.png` and
+`first-screen-1440.png`; `story-1440-before.png` and `story-1440.png`, 21 steps each; and
+the story at 1280 x 720 and 1024 x 768.
+
+**Decided here, not by Lingbo.**
+
+| Choice | Why | Not taken |
+|---|---|---|
+| 38 px headings in a 352 px column | The two numbers in the drawing could not both hold. This is the middle: headings 2 px smaller than drawn, a hand 6% larger. | 40 px in a 368 px column (the hand 4% larger). 36 px in a 336 px column (9% larger). |
+| The gap between the words and the hand stays 48 px | Changing it means changing the hand script, and the frames between scenes were checked for this gap. | 32 px, which would give the hand another 2%. |
+| The column is a fixed 22rem | Before, its width came from the longest word and from the window, so it changed from one window to the next. One width means the headings fit at every laptop size. | A column that follows the window. |
+| It starts at 1024 px wide, not 896 | Between the two the old column is narrower than 352 px, so the new one would have made the hand smaller there. | The same block from 896 px. |
+| The text is 18 px and the tagline 26 px, neither of them a size of the scale | They are the sizes in the drawing Lingbo chose. The stylesheet's opening note now says the story's words are the one exception to the five sizes, where it said its headings. | 17 and 24 or 30 px, the scale's own. |
+| "Try the simulator" drops to its own line | The three actions are 378 px wide. It was in the drawing. | Smaller buttons. |
+| The one frame 3 px inside the nav's margin is left | It is 15 px clear of the nav, at one window size, for a moment. Curing it means measuring the table of boxes again. | Refitting `STAGE_BOX`. |
+
+**Not done.** Seen only as frames from headless Chrome: it needs one look in a real browser
+at the window size the demo will use. The phone's words are as they were.
 
 ### 2026-11-29, late evening: the homepage's hand kept inside the page's column, so the two sides match
 
@@ -2723,7 +2828,8 @@ Since the evening of 2026-11-29 the script then gives the hand the room to the r
 the words:
 
 - `measureWords()` measures where the words start (`INSET`, 176 px in a 1440 px window: the
-  edge of the page's column) and how far across the stage they reach (`CLEAR`, 568 px). It
+  edge of the page's column) and how far across the stage they reach (`CLEAR`, 528 px
+  since the words became a 22rem column on the night of 2026-11-29; 568 before). It
   measures again when the window changes size or the font arrives.
 - The room starts `STAGE_EDGE.words` (48 px) after the words and ends `INSET` px from the
   window's right edge, where the page's column ends, so the white space on the two sides of
