@@ -244,6 +244,19 @@ time and was left out. The prices are from search results and the page says that
 [Design changes](#design-changes). GitHub's `LZ-C5.2` ends at it, and it is the last commit
 in `main` after pull request 7.
 
+**The thirty-fifth commit, made and pushed after the merge, is one more change of
+2026-11-29**: "Trace the small finger under the homepage's words from the CAD". Lingbo
+asked for the small finger under the homepage story's words to look like the outline of
+the CAD's finger, and then said "push it". The name is Claude's. It is the entry "after
+the merge: the small finger" under [Design changes](#design-changes). It changes
+`index.html` (the drawing, two style rules and two comments), adds
+`scripts/finger_outline.py`, which makes the drawing, and changes this file and the root
+`README.md`. GitHub's `LZ-C5.2` ends at it, and it is not in `main`. Another session's
+change to the simulator was in the working folder at the time and was left out, one word
+of `index.html` included. `dist/` in the working folder at 20:38, the 23 `home-*` pictures
+taken at 20:39 and the offline copy `cad-finger.zip` were built from it before the
+commit.
+
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
 the site". Lingbo said on 2026-11-24 "do all three stages and commit to the branch named
@@ -332,9 +345,9 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). |
 | `vex-prices/` | The Problem with VEX's row filled in, 2026-11-29. `crop-table-1440.png` and `crop-table-390.png`: the comparison at both widths. `crop-window-costs-1440.png`: "How we compare" open, at the cost to go further and the rules. `window-1440.png` and `window-390.png`: the whole window. `problem-1440.png`, `problem-390-a.png`, `-b.png`: the whole page. |
-| `progress-finger/` | The row under the homepage story's words since the last change of 2026-11-29. `words-column-before-and-now.png`: the words' column on the first screen and at "Build one finger", before above and now below. `progress-finger-enlarged.png`: the finger with all four parts lit, four times its size. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. |
+| `progress-finger/` | The row under the homepage story's words, taken again at 20:42 on 2026-11-29 with the finger traced from the CAD. `progress-finger-enlarged.png`: the finger drawn by hand (the thirty-third commit) above and the CAD's outline below, each four times its size with all four parts lit. `words-column-before-and-now.png`: the words' column on the first screen and at "Build one finger", with the four dashes above and as it is now below. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. |
 | `compact-words/` | The homepage story as it stood on the night of 2026-11-29 (the thirtieth commit), before the row under the words changed, against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
 | `hand-beside/` | The homepage story as it stood from the late evening of 2026-11-29 until that night (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
 | `hand-stage/` | The caption version of 2026-11-29 that `hand-beside/` replaced: the homepage story before and after the hand was given the whole stage. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
@@ -351,7 +364,16 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open, and the only one kept, is
+**Two offline copies are kept since 20:51 on 2026-11-29.** The newer,
+`~/workspace/HelpingHand-site-offline-2026-11-29-cad-finger.zip` (18 MB), is the copy in the
+next paragraph with one file different, the homepage: it has the small finger under the
+words traced from the CAD, the thirty-fifth commit, made after the merge that day and not in
+`main`. Its 41 site files are `dist/` as built at 20:38, compared file by file after
+unzipping; line 2 of its `HOW-TO-OPEN.txt` says what it holds. It was not put through the
+full check below. Open it to see the newest homepage; open the other to see exactly what
+is live. Lingbo's word was to keep one copy: say which, and the other goes.
+
+**The offline copy of the site that is live is
 `~/workspace/HelpingHand-site-offline-2026-11-29-vex-prices.zip`** (18 MB), built on
 2026-11-29 at 20:32. It holds the same site as the thirty-fourth commit and as `main` after
 pull request 7. It was built before that commit, from a clean copy of the thirty-third
@@ -775,6 +797,67 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29, after the merge: the small finger under the homepage's words traced from the CAD
+
+Lingbo: "make the finger in the design for the home page look more like the outline of the
+CAD of our finger". Read as the small finger that shows the story's progress under the
+words (the entry "2026-11-29, last that night" below), which was drawn by hand as a box and
+three rounded bars. No question was asked back.
+
+**What changed.** The drawing is now the side outline of the CAD's own finger: the middle
+finger of Final v3, straight, seen from the little finger's side. It is 291 mm long and
+45 mm tall and is shown 200 x 32 px (the hand-drawn one was 152 x 19). It is still four
+parts, one for each caption, lit in the same colours when its caption begins:
+
+| Part | What of the CAD it is |
+|---|---|
+| The housing (navy) | The module, with the carriage and the link that stand on it. The long slot in its side and its screw holes are the CAD's |
+| First (the hand's first blue) | The first segment and its bar (P and Q) |
+| Middle (the second blue) | The middle segment and its bar (S and R) |
+| Tip (sky) | The fingertip (T) |
+
+The pin holes are real ones now, so the three white dots that stood for pins are gone. The
+parts not yet reached are a little darker than before (navy at 20%, it was 15%), because
+the bars are thin. Where the row sits, the arrow beside it, and everything else on the
+page are as in the entry below.
+
+**How it is made.** By a script, not by hand: `scripts/finger_outline.py`, new. It reads
+the hand that `scripts/hand_motion.py` wrote into `index.html` (the page's own triangles
+and its tables of where each link is), places the middle finger's links as the page does
+with the finger straight, looks at them from the side, fills every triangle of a part
+group into a picture at 8 pixels to the millimetre, follows the picture's edges into
+closed outlines, and thins each outline until it strays no more than 0.3 mm. Holes smaller
+than 6 mm2 are filled. It writes the four outlines between two `FINGER-OUTLINE` markers in
+`index.html`, 3,236 characters of path in all. It needs Pillow and nothing else (no CAD,
+no browser), takes a few seconds, and `--check` says whether the page already holds what
+it would write. Run it after `hand_motion.py` whenever the CAD's finger changes: it is
+now in the list under "When the CAD changes".
+
+**Checked.** The script run twice gives the same drawing, and `--check` passes. No script
+error at 1440 x 900, 1280 x 720, 1024 x 768 and on a phone (390 x 844). The row is still
+20 to 23 px under the caption on a laptop and 12 to 15 on a phone. The hand is drawn where
+and as large as it was (four steps compared, filmed twice). The reduced-motion page, which
+has no such row, is pixel for pixel what it was.
+
+Pictures, in `screenshots/progress-finger/`, taken again: `progress-finger-enlarged.png`
+(the hand-drawn finger above, the CAD's below, both four times their size with all four
+parts lit), `words-column-before-and-now.png`, `first-screen-1440.png` and
+`story-1440.png`.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| "The finger in the design" is the progress finger under the words | It is the one finger on the homepage that was drawn and not the CAD: the two 3D ones already are the CAD | Changing the 3D finger beside "The kit" |
+| The outline is traced by a script from the data in the page | It cannot drift from the hand beside it, and a new CAD needs one command, not a redrawing | Paths drawn or pasted by hand |
+| The finger is straight | It is the lowest and longest the finger gets, so it fits a row under the words; and the story shows it straight first | A slightly curled finger, which reads more as a finger and is half as tall again |
+| Each bar goes with the segment before it | Four captions need four parts, and the finger has eight; the bar is what moves its segment's neighbour | Lighting all eight parts one by one |
+| The parts are filled shapes | A part has to look reached or not reached at 32 px tall | Lines only, which is closer to "outline" and too faint at this size |
+| It is shown 200 px wide | The CAD's outline has finer parts than the hand-drawn one had: the slot in the housing and the thin bars need the room | Keeping the old 152 px |
+
+**Not done.** Seen as frames from headless Chrome only. It is not in `main`: it was made
+after the merge of pull request 7, and is the thirty-fifth commit, on `LZ-C5.2` only.
 
 ### 2026-11-29, after the last push: VEX's price, who its kit is for and the cost to go further
 
@@ -3149,7 +3232,7 @@ story's words, the progress and "Skip animation", fades out between 95.5% and 98
 story's scroll, so it no longer slides under the nav.
 
 **The row under the story's words.** Since the last change of 2026-11-29 the progress is a
-small finger (`.story-steps`, an inline drawing: four `.step` shapes and three `.pin`s) and
+small finger (`.story-steps`, an inline drawing of four `.step` shapes) and
 "Skip animation" is an arrow with no words (`.story-skip`; its name is in `aria-label` and
 `title`). A `.step` is pale until the script gives it the class `on`, when its caption
 begins, and its colour comes from `SCHEME` (palm, P, S, T), set once at load. The row is
@@ -3158,6 +3241,15 @@ from the captions' heights (`TALL`, measured again when the window or the font c
 that the row sits just under whichever caption is showing. To make the finger larger,
 change the width of `.story-steps`; to change the gap to the words, `.story-bar`'s
 `margin-top`.
+
+The finger's four shapes are the side outline of the CAD's own middle finger, and
+`scripts/finger_outline.py` writes them, between the two `FINGER-OUTLINE` markers in
+`index.html`: do not edit them by hand. The script reads `HAND_INFO` and `HAND_MESH` from
+the same file, so it needs neither the CAD nor a browser, only Pillow. Its settings are at
+its top: which finger (`SHOWN`, the same number as in the page), which parts make each of
+the four groups (`GROUPS`), how closely the outline is kept (`TOLERANCE`, 0.3 mm) and how
+small a hole is filled (`MIN_HOLE`, 6 mm2). `python3 scripts/finger_outline.py --check`
+says whether the page holds what it would write.
 
 The coming apart, the fingers loosened into lines and hopped into one, the gathering into
 the mark and the litter are the things in the story that are **not motions of the CAD**. No
@@ -3211,6 +3303,7 @@ Keep six rules when changing the moves:
 ```
 ~/.venvs/sldp-cad/bin/python scripts/hand_motion.py --check        # 1 minute
 ~/.venvs/sldp-cad/bin/python scripts/hand_motion.py --check-path   # 10 minutes
+python3 scripts/finger_outline.py                                  # the small finger under the homepage's words, a few seconds; needs Pillow
 ~/.venvs/sldp-cad/bin/python scripts/step_to_glb.py                # The Kit's two models, 6 seconds
 ~/.venvs/sldp-cad/bin/python scripts/finger_steps.py               # Lesson 1's five step models, 4 seconds
 npm run build
@@ -3218,7 +3311,8 @@ npm run shots -- hand /
 npm run shots -- models /kit/ /lessons/beginner/01-finger-module/cad/ --steps
 ```
 
-The first two rebuild the moving hand. The next two rebuild the still models, which are
+The first two rebuild the moving hand, and the third redraws the small finger under the
+story's words from it. The next two rebuild the still models, which are
 separate files in `public/models/`: for a new hand, name its file in `MODELS` at the top of
 `scripts/step_to_glb.py` and check its lists of part names, and read the five step pictures
 against the lesson's words. Then change by hand what no script writes: The Kit's captions
