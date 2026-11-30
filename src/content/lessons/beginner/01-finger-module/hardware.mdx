@@ -7,6 +7,7 @@ durationMinutes: 25
 status: published
 ---
 import Callout from '../../../../components/Callout.astro';
+import WiringDiagram from '../../../../components/WiringDiagram.astro';
 import TeacherNotes from '../../../../components/TeacherNotes.astro';
 import TeacherOnly from '../../../../components/TeacherOnly.astro';
 
@@ -24,14 +25,24 @@ A moving link can pinch. Keep your fingers off the joints while the battery is c
 
 Use these connections. The motor has two wires. The button has two legs.
 
-| Part | Connect it to |
-| --- | --- |
-| Motor shield | Press it onto the Mega so every pin lines up |
-| The motor's two wires | The shield's terminal marked M1, one wire in each hole |
-| Battery, red wire | The + side of the shield's power terminal |
-| Battery, black wire | The − side of the shield's power terminal |
-| One button leg | Pin 2 |
-| Other button leg | GND |
+<WiringDiagram />
+
+{/* Written as HTML, not as a Markdown table, so that the two heading cells can say they head
+    a column (scope="col"): Markdown has no way to. It draws the same table. The drawing above
+    shows these six rows in these words: change the two together. */}
+<table>
+  <thead>
+    <tr><th scope="col">Part</th><th scope="col">Connect it to</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Motor shield</td><td>Press it onto the Mega so every pin lines up</td></tr>
+    <tr><td>The motor's two wires</td><td>The shield's terminal marked M1, one wire in each hole</td></tr>
+    <tr><td>Battery, red wire</td><td>The + side of the shield's power terminal</td></tr>
+    <tr><td>Battery, black wire</td><td>The − side of the shield's power terminal</td></tr>
+    <tr><td>One button leg</td><td>Pin 2</td></tr>
+    <tr><td>Other button leg</td><td>GND</td></tr>
+  </tbody>
+</table>
 
 The shield has its own row of holes above the Mega's pins. Pin 2 and GND are reached through those.
 

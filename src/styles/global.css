@@ -85,6 +85,10 @@
   --part-cad: #55C3EC;       --part-cad-ink: var(--color-navy);
   --part-hardware: #B75F1E;  --part-hardware-ink: var(--color-white);
   --part-software: #E4B826;  --part-software-ink: var(--color-navy);
+  /* White on the link's orange is 4.498:1, a hair under the 4.5 that small text needs. A
+     number chip therefore takes this shade, two steps darker (4.70:1). The hand's own orange
+     above is not changed, and the strip under a title, which carries no words, keeps it. */
+  --part-hardware-chip: #B35C1C;
 }
 
 @layer base {
@@ -137,7 +141,8 @@
   .band { background: var(--color-navy); color: var(--color-white); }
   .band :is(h1, h2, h3, h4) { color: var(--color-white); }
   .band ::selection { background: var(--color-sky); color: var(--color-navy); }
-  .band :focus-visible { outline-color: var(--color-white); }
+  /* A stat panel is navy without being a band: its source links take the white ring too. */
+  .band :focus-visible, .stat-panel :focus-visible { outline-color: var(--color-white); }
   .band .lede, .band .statement { color: var(--color-white); }
   .band .meta { color: var(--on-navy-soft); }
   .band .link { color: var(--color-white); }
@@ -149,8 +154,9 @@
   /* The sentence that leads a section: it is the section's heading, and the small boxed label
      above it only names the section. One of them leads, and since 2026-11-25 it is the
      sentence. `statement-plain` is the poster's own voice, a regular sentence with its key
-     words in bold. */
-  .statement { max-width: 24ch; font-size: var(--t-statement); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-ink); text-wrap: balance; }
+     words in bold. Navy, like every heading (since the night of 2026-11-29; it was black):
+     black is for body text only. */
+  .statement { max-width: 24ch; font-size: var(--t-statement); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-navy); text-wrap: balance; }
   .statement-plain { max-width: 30ch; font-weight: 400; line-height: 1.3; letter-spacing: -0.012em; text-wrap: pretty; }
   .lede { max-width: 56ch; font-size: var(--t-lead); line-height: 1.5; color: var(--color-ink); }
   .meta { font-size: var(--t-small); font-weight: 400; line-height: 1.45; color: var(--color-rule); }
@@ -173,6 +179,15 @@
   /* What follows a label sits close under it: the label belongs to its section, not to the
      gap above. */
   .section-label + * { margin-top: 1.75rem; }
+  /* The box and its rule are for the sections of a page (Lingbo, 2026-11-25) and nothing
+     smaller. In a sidebar, on a grey panel and inside a row that opens, the same markup is a
+     plain heading in small capitals: no box, no rule, and nothing draws in. Its words stay
+     on the line they were on in the box, so a sidebar's first heading still lines up with the
+     boxed label of the column beside it, and nothing under it moves. */
+  :is(aside, .panel, .more) .section-label { display: block; font-weight: 700; letter-spacing: 0.06em; text-wrap: balance; white-space: normal; }
+  :is(aside, .panel, .more) .section-label > span { display: block; padding-inline: 0; background: none; color: var(--color-navy); }
+  :is(aside, .panel, .more) .section-label::after { content: none; }
+  :is(aside, .panel, .more) .section-label + * { margin-top: 0.625rem; }
 
   /* ---------- The two layouts ----------
      A section is either full width, or `split`: its sentence and words in the narrower left
@@ -191,6 +206,9 @@
   .rows > * > :first-child { font-weight: 600; }
   .rows > * > :last-child { max-width: 34.5rem; color: var(--color-rule); }
   @media (min-width: 48rem) { .rows > * { grid-template-columns: var(--rows-name, 12rem) minmax(0, 1fr); } }
+  /* A list that runs the full width of the page starts its notes on the line the right column
+     of a split starts on, whatever `--rows-name` says. */
+  @media (min-width: 64rem) { .section > .rows > * { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; } }
 
   /* ---------- The front page of a section (Lessons) ----------
      `jump` is the page's contents, under its title: a link down to each section and one fact
@@ -212,7 +230,7 @@
      number, title, state and way in on the left, what it covers and its parts on the right. */
   .lesson-list > li { padding: 1.75rem 0; border-bottom: 1px solid var(--color-edge); }
   .lesson-list > li:first-child { padding-top: 0.5rem; }
-  .lesson-num { display: block; font-size: var(--t-body); font-weight: 600; line-height: 1.4; color: var(--color-ink); }
+  .lesson-num { display: block; font-size: var(--t-body); font-weight: 600; line-height: 1.4; color: var(--color-navy); }
   /* What is inside a lesson or the simulator: numbered lines, each one a link, with a fact
      at the end of the line where there is one. */
   .contents-list { border-top: 1px solid var(--color-navy); counter-reset: line; }
@@ -271,6 +289,13 @@
   .more > summary:hover .more-title { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   .more[open] { padding-bottom: 2.5rem; }
   .more[open] > summary { margin-bottom: 1rem; }
+  /* On a wide screen the note starts on the line the right column of a split starts on,
+     however long the title is: the "+" and the two gaps beside the title add up to the
+     split's own 4rem gap. */
+  @media (min-width: 64rem) {
+    .more-title { flex: 0 0 calc((100% - 4rem) * 5 / 12); }
+    .more > summary > .meta { flex: 1 1 0; min-width: 0; max-width: 34.5rem; }
+  }
   /* On a phone the note goes under the title, in line with it, and a long title wraps beside
      its "+" and not under it. */
   @media (max-width: 47.99rem) {
@@ -278,8 +303,11 @@
     .more > summary > .meta { flex: 0 0 100%; padding-left: 2.75rem; }
   }
 
-  /* The navy band that closes a page with its one action. */
+  /* The navy band that closes a page with its one action. White runs under it as it does over
+     it, the same depth, so the band stands clear of the navy footer and its action does not
+     sink into one slab with it (until the night of 2026-11-29 the two met on a hairline). */
   .band-close { margin-top: clamp(3.25rem, 2.25rem + 4vw, 5.25rem); }
+  main:has(> .band-close:last-child) { padding-bottom: clamp(3.25rem, 2.25rem + 4vw, 5.25rem); }
   .band-close > .wrap { padding-block: clamp(3rem, 2.4rem + 2.6vw, 4.5rem); }
 
   /* A lime block for the one thing on a page that needs saying. */
@@ -344,10 +372,11 @@
 
   /* A lesson's part carries its colour wherever its number is shown. */
   [data-part="cad"] { --part: var(--part-cad); --part-ink: var(--part-cad-ink); }
-  [data-part="hardware"] { --part: var(--part-hardware); --part-ink: var(--part-hardware-ink); }
+  [data-part="hardware"] { --part: var(--part-hardware-chip); --part-ink: var(--part-hardware-ink); }
   [data-part="software"] { --part: var(--part-software); --part-ink: var(--part-software-ink); }
   /* The strip under the title band of a lesson part, in that part's colour. */
   .part-strip { height: 0.375rem; background: var(--part, transparent); }
+  .part-strip[data-part="hardware"] { --part: var(--part-hardware); }
 
   /* ---------- Timeline: the poster's "next steps" line ----------
      <ol class="timeline"><li><p class="timeline-when">…</p><div class="timeline-what">…</div></li></ol>
@@ -427,6 +456,10 @@
   .frame { background: var(--color-panel); border: 1px solid var(--color-edge); }
   .frame-empty { display: grid; place-items: center; background: var(--color-panel); border: 1px dashed var(--color-rule); color: var(--color-rule); font-size: var(--t-small); font-weight: 400; text-align: center; padding: 1rem; }
   .caption { margin-top: 0.625rem; font-size: var(--t-small); line-height: 1.45; color: var(--color-rule); }
+  /* A still of the hand on a navy band (class="still" on the <img>). The palm is navy too, so
+     a hairline in the band's soft white follows the picture's own shape and gives it an edge:
+     no tile behind it. The picture must have a transparent background. */
+  .band .still { filter: drop-shadow(1px 0 0 var(--on-navy-soft)) drop-shadow(-1px 0 0 var(--on-navy-soft)) drop-shadow(0 1px 0 var(--on-navy-soft)) drop-shadow(0 -1px 0 var(--on-navy-soft)); }
 
   /* ---------- Site nav (navy band) ---------- */
   .site-nav { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--navy-line); }
@@ -442,9 +475,16 @@
   .nav-link:hover, .nav-link.active { color: var(--color-white); }
   .nav-link::after { content: ''; position: absolute; left: 0.875rem; right: 0.875rem; bottom: -1px; height: 3px; background: var(--color-sky); transform: scaleX(0); transform-origin: left center; transition: transform 320ms var(--ease-out-expo); }
   .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
-  .nav-cta { min-height: 2.25rem; margin-left: 0.75rem; padding: 0.25rem 1rem; white-space: nowrap; }
+  /* The last link is the classroom demo, and its words change with the role: "Classroom demo",
+     "Dashboard" or "Teacher dashboard" (Nav.astro). Its slot is always as wide as the longest
+     of the three, held open by a line that is never shown, so the links before it do not move
+     when the words change. The words end on the page's right edge. */
+  .nav-demo { display: inline-flex; flex-direction: column; align-items: flex-end; }
+  .nav-demo::before { content: 'Teacher dashboard'; height: 0; padding-left: 0.875rem; overflow: hidden; visibility: hidden; font-size: var(--t-small); font-weight: 600; white-space: nowrap; }
+  .nav-demo .nav-link { padding-right: 0; }
+  .nav-demo .nav-link::after { right: 0; }
   .nav-toggle { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.25rem 0.875rem; border: 1px solid var(--color-white); color: var(--color-white); font-size: var(--t-small); font-weight: 600; }
-  /* The row holds five links and a button, "Teacher dashboard" at its widest: the company
+  /* The row holds six links, the last one "Teacher dashboard" at its widest: the company
      name gives way first, then the links fold into the menu. "Switch role" is in the menu
      only; on a wide screen the strip under a dashboard's title carries it. */
   @media (max-width: 71.99rem) {
@@ -460,7 +500,14 @@
     .nav-links.is-open .nav-link { height: 3rem; padding: 0; border-bottom: 1px solid var(--navy-line); }
     .nav-links.is-open .nav-link::after { display: none; }
     .nav-links.is-open .nav-link.active { font-weight: 700; }
-    .nav-links.is-open .nav-cta { margin: 1rem 0 0; min-height: 2.75rem; }
+    .nav-links.is-open .nav-demo { align-items: stretch; }
+    .nav-links.is-open .nav-demo::before { content: none; }
+    /* A menu taller than a phone held sideways scrolls inside itself, and while it is open
+       the page behind it holds still. */
+    .nav-links.is-open { max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; overscroll-behavior: contain; }
+    .nav-links.is-open > * { flex: none; }
+    html:has(.nav-links.is-open) { overflow: hidden; }
+    .nav-toggle { min-height: 2.75rem; }
   }
 
   /* ---------- Footer (navy band) ---------- */
@@ -482,6 +529,17 @@
     .footer-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
     .footer-cols > * + * { padding-left: 2.5rem; border-left: 1px solid var(--navy-line); }
     .footer-cols > :first-child { padding-right: 2.5rem; }
+  }
+  /* On a phone the two lists sit side by side under the lockup, so the footer is no longer than
+     it was, and every link is 44px tall, so a thumb can hit it. The wider column is the
+     addresses': the longest fits on one line at 360px and wider. */
+  @media (max-width: 47.99rem) {
+    .footer-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.25rem 1.5rem; }
+    .footer-cols > :first-child { grid-column: 1 / -1; }
+    .footer-links { margin-top: 0.25rem; }
+    .footer-links, .footer-links ul { gap: 0; }
+    .footer-links ul { margin-top: 0; }
+    .footer-links a { display: block; padding-block: 0.675rem; }
   }
 
   /* ---------- Lesson body (MDX) ---------- */
@@ -512,9 +570,13 @@
   .prose-hh code { padding: 0.1em 0.3em; background: var(--color-panel); font-family: var(--font-mono); font-size: var(--t-small); }
   .prose-hh pre { margin: 1.25rem 0; padding: 1rem; overflow-x: auto; background: var(--color-panel) !important; border: 1px solid var(--color-edge); font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.7; tab-size: 2; }
   .prose-hh pre code { padding: 0; background: transparent; font-size: inherit; }
-  .prose-hh table { margin: 1.5rem 0; width: 100%; border-collapse: collapse; font-size: var(--t-small); }
-  .prose-hh th { padding: 0.625rem 0.875rem; background: var(--color-navy); border: 1px solid var(--color-navy); color: var(--color-white); font-weight: 600; text-align: left; }
-  .prose-hh td { padding: 0.625rem 0.875rem; border: 1px solid var(--color-edge); vertical-align: top; }
+  /* A table written in a lesson's Markdown is the site's one table, the result table above:
+     the same grid lines, the same padding, and the name that starts each row in bold. */
+  .prose-hh table { margin: 1.5rem 0; width: 100%; border-collapse: collapse; font-size: var(--t-small); line-height: 1.45; }
+  .prose-hh :is(th, td) { padding: 0.75rem 1rem; border: 1px solid var(--table-line); text-align: left; vertical-align: top; }
+  .prose-hh thead th { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); font-weight: 600; }
+  .prose-hh thead th + th { border-left-color: var(--navy-line); }
+  .prose-hh tbody :is(th, td:first-child) { font-weight: 600; color: var(--color-ink); }
   .prose-hh hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--color-edge); }
   .prose-hh img { max-width: 100%; height: auto; }
   .prose-hh figure { margin: 1.5rem 0; }
@@ -547,6 +609,7 @@
   .js .section-label[data-reveal]::after { transform: scaleX(0); transition: transform 1100ms var(--ease-out-expo) 140ms; }
   .js [data-reveal] .stat-bar > span { transform: scaleX(0); transition: transform 1200ms var(--ease-out-expo) 120ms; }
   .js .section-label[data-reveal].is-in > span { clip-path: inset(0 0 0 0); }
+  .js :is(aside, .panel, .more) .section-label[data-reveal] > span { clip-path: none; transition: none; }
   .js .section-label[data-reveal].is-in::after { transform: scaleX(1); }
   .js [data-reveal].is-in .stat-bar > span { transform: scaleX(1); }
 }

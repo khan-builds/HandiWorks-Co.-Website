@@ -11,8 +11,19 @@ import { PORTIONS, type PortionKey } from '../../lib/lessons';
 
 const done = (k: PortionKey) => students.filter((s) => s[k] === 'done').length;
 const pct = (n: number) => Math.round((n / students.length) * 100);
+
+/* What a teacher looks for first: who is behind. Here that is a student who has not finished
+   the part that is due first (`assignments` is in the order things are due). Those cells are
+   tinted, and one line above the table counts them and names anyone who has not started.
+   Until 2026-11-29 every "Done" cell was lime, 28 of the 60, and "Not started" was the
+   quietest thing on the page. All of it is worked out from the mock data. */
+const first = assignments[0];
+const firstPart = PORTIONS.find((pt) => pt.key === first.portion)!;
+const behind = students.filter((s) => s[first.portion] !== 'done');
+const idle = behind.filter((s) => s[first.portion] === 'not-started');
+const late = (s: (typeof students)[number], k: PortionKey) => k === first.portion && s[k] !== 'done';
 ---
-<Base title="Teacher dashboard" noindex>
+<Base title="Teacher dashboard" description="The teacher’s view in the HelpingHand classroom demo: a made-up class and its progress through Lesson 1." noindex>
   <RoleGate role="teacher" />
   <PageHeader compact title={demoClass.name}>
     <p class="meta mt-3">{demoClass.school} · {demoClass.teacher} · {students.length} students</p>
@@ -25,7 +36,13 @@ const pct = (n: number) => Math.round((n / students.length) * 100);
     <div>
       <SectionLabel>Roster</SectionLabel>
       <p class="meta">{LESSON_1.title}. Each student’s progress through its three parts.</p>
-      <p class="meta mt-2 flex flex-wrap gap-x-5 gap-y-1" aria-hidden="true">
+      {behind.length > 0 && (
+        <p class="mt-3 bg-(--navy-tint) px-3.5 py-2 text-small font-semibold text-navy">
+          {behind.length} of {students.length} students have not finished {firstPart.label}, due {first.due}.
+          {idle.length > 0 && <> {idle.length === 1 ? `${idle[0].name} has` : `${idle.length} have`} not started it.</>}
+        </p>
+      )}
+      <p class="meta mt-3 flex flex-wrap gap-x-5 gap-y-1" aria-hidden="true">
         {(['done', 'in-progress', 'not-started'] as const).map((k) => (
           <span class="inline-flex items-center gap-2"><span class:list={['dot', DOT_CLASS[k]]}></span>{STATUS_LABEL[k]}</span>
         ))}
@@ -43,7 +60,7 @@ const pct = (n: number) => Math.round((n / students.length) * 100);
               <tr>
                 <th scope="row">{s.name}</th>
                 {PORTIONS.map((pt) => (
-                  <td class:list={[s[pt.key] === 'done' && 'result', s[pt.key] === 'not-started' && 'text-rule']}>
+                  <td class:list={[late(s, pt.key) ? 'bg-(--navy-tint) font-semibold text-navy' : s[pt.key] === 'not-started' && 'text-rule']}>
                     <span class="inline-flex items-center gap-2"><span class:list={['dot', DOT_CLASS[s[pt.key]]]} aria-hidden="true"></span><span class="sr-only sm:not-sr-only">{STATUS_LABEL[s[pt.key]]}</span></span>
                   </td>
                 ))}

@@ -7,6 +7,7 @@ durationMinutes: 50
 status: published
 ---
 import Callout from '../../../../components/Callout.astro';
+import CodeNotes from '../../../../components/CodeNotes.astro';
 import Download from '../../../../components/Download.astro';
 import TeacherNotes from '../../../../components/TeacherNotes.astro';
 import TeacherOnly from '../../../../components/TeacherOnly.astro';
@@ -15,9 +16,11 @@ import TeacherOnly from '../../../../components/TeacherOnly.astro';
     the same text as public/downloads/lesson-1-finger.ino: change the two together. It has
     not been compiled or run on a real finger. */}
 
-The program closes the finger on one press and opens it on the next. Arduino calls a program a **sketch**. Read the note at the end of each line. It says what that line is for.
+The program closes the finger on one press and opens it on the next. Arduino calls a program a **sketch**. Read the note <span class="code-notes-wide">at the end of</span><span class="code-notes-narrow">above</span> each line. It says what that line is for.
 
 ## The program
+
+<CodeNotes>
 
 ```cpp
 #include <Wire.h>
@@ -57,6 +60,8 @@ void loop() {
   delay(20);                   // Wait a little so one press is not counted many times.
 }
 ```
+
+</CodeNotes>
 
 <Download file="/downloads/lesson-1-finger.ino" label="Download lesson-1-finger.ino" />
 

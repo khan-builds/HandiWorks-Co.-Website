@@ -34,7 +34,7 @@ const roles = [
     <p class="note max-w-3xl" data-wanted hidden></p>
     <div class="mt-7 grid gap-5 md:grid-cols-2">
       {roles.map((r) => (
-        <button type="button" class="panel flex h-full flex-col items-stretch justify-start p-7 md:p-9" data-role={r.key}>
+        <button type="button" class="panel flex h-full cursor-pointer flex-col items-stretch justify-start p-7 md:p-9" data-role={r.key}>
           <span class="flex items-start justify-between gap-6">
             <span class="text-statement font-bold leading-tight tracking-[-0.02em] text-navy">{r.title}</span>
             <Arrow class="mt-1.5 text-statement text-navy" />

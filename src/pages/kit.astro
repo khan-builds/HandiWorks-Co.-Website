@@ -9,15 +9,26 @@
     Since 2026-11-25 the page is five sections and a closing band. What a classroom needs
     besides the parts is on For teachers, and how a lesson runs is on Lessons: this page
     links to both and repeats neither. The circuit and the specifications are one row that
-    opens, for whoever will build the hand. */
+    opens, for whoever will build the hand.
+    Since 2026-11-29, after a review of the whole site:
+    - "What exists today" is a new block under the title: two lists, Built and Not yet. Every
+      line in it is a statement this site already makes somewhere, gathered in one place. The
+      CAD notes say of the current hand "Nothing is printed and no real part was measured"
+      (Final v3, 22 Nov 2026), so nothing printed is listed as built.
+    - The hand opens on its palm side and holds still; the finger has a frame of its own shape.
+    - The bought parts are listed once, in the cost table, which has a "What it does" column.
+      The two parts with no price of their own are rows of it that say where their cost is.
+    - The title band carries the still of the hand that For teachers carries.
+    - The closing band prints the four addresses under its button, as For teachers does. */
 import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ModelViewer from '../components/ModelViewer.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import CircuitDiagram from '../components/CircuitDiagram.astro';
-import { p, KIT_REQUEST } from '../lib/url';
+import { p, asset, KIT_REQUEST } from '../lib/url';
+import { team } from '../lib/team';
 import { cost, costTotals, money, about } from '../data/compare';
-import { printed, bought, CLASS_SIZE, GROUP } from '../data/kit';
+import { printed, bought, PRINTS, CLASS_SIZE, GROUP } from '../data/kit';
 
 const specs = [
   { k: 'Controller', v: 'Arduino Mega 2560' },
@@ -33,6 +44,28 @@ const specs = [
 
 const bill = costTotals();
 const classHands = CLASS_SIZE / GROUP;
+
+/* What a row of the cost table does: the bought part's note (src/data/kit.ts), matched by the
+   part's name. The two bought parts the cost table does not price follow its rows. */
+const whatItDoes = (item: string) => [...bought, PRINTS].find((b) => b.item === item)?.note ?? '';
+const unpriced = bought.filter((b) => b.qty === 0);
+
+/* "What exists today". Each line is said elsewhere on the site, in these words or nearly:
+   the status line under this page's title, the status lines of Lesson 1 ("Draft"), the
+   simulator ("First version") and For teachers ("Not yet used in a classroom."), the circuit
+   paragraph below, and this page's closing band. `to` links a line to the thing itself. */
+const built: { text: string; to?: string; link?: string }[] = [
+  { text: 'The design of the whole hand: the 3D models on this page.' },
+  { link: 'Lesson 1, Build a Finger', text: ', as a draft.', to: p('/lessons/beginner/01-finger-module/') },
+  { link: 'The simulator', text: ', as a first version.', to: p('/lessons/simulator/') },
+  { link: 'The classroom demo', text: ', with a sample class.', to: p('/signin/') },
+];
+const notYet = [
+  'The first full hand is not printed yet.',
+  'Not yet used in a classroom.',
+  'A Wi-Fi module is proposed and not built yet.',
+  'Kits are not for sale yet.',
+];
 ---
 <Base title="The Kit" description="The HelpingHand kit: a modular robotic hand that students design, wire, and program themselves.">
   <PageHeader
@@ -44,7 +77,34 @@ const classHands = CLASS_SIZE / GROUP;
       <span class="badge">Prototype</span>
       <span>This is the team's current design. The first full hand is not printed yet.</span>
     </p>
+    {/* The same still, at the same size, as the band of For teachers (wide screens only).
+        `still` draws a hairline round the picture's own shape (global.css), so the navy palm
+        has an edge on the navy band. */}
+    <img slot="aside" class="still hidden h-64 w-auto max-w-none lg:block" src={asset('/images/hand-final-v3.webp')} width="560" height="679" alt="The HelpingHand: four fingers and a thumb standing on a palm" />
   </PageHeader>
+
+  {/* What exists today, in one place (2026-11-29): a judge had to read six pages to learn it.
+      The status line above stays as it is, and this says the rest. */}
+  <section class="section" id="today">
+    <SectionLabel>What exists today</SectionLabel>
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-2">
+      <div>
+        <h3 class="text-lead">Built</h3>
+        <ul class="mt-4 border-t border-navy">
+          {built.map((b) => (
+            <li class="border-b border-edge py-3">{b.to ? <a class="link" href={b.to}>{b.link}</a> : null}{b.text}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lead">Not yet</h3>
+        <ul class="mt-4 border-t border-navy">
+          {notYet.map((n) => <li class="border-b border-edge py-3">{n}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="measure mt-6"><a class="link" href={p('/team/#next')}>What the team does next</a> is on Team.</p>
+  </section>
 
   <section class="section">
     <SectionLabel>The hand</SectionLabel>
@@ -57,11 +117,16 @@ const classHands = CLASS_SIZE / GROUP;
         <p class="measure mt-4">Lying flat with the thumb out it is about 32 × 26 cm (12.6 × 10.2 in), a little larger than a sheet of printer paper, and 11 cm (4.3 in) thick. <a class="link" href={p('/team/#next')}>Making it about half that size</a> is on the team's list.</p>
         <p class="measure mt-4 text-rule">The grey parts are the screws and nuts. The motors and the boards are inside, out of sight.</p>
       </div>
+      {/* It opens on the palm side with the fingers up, turned a little so the hand's depth
+          shows, and it holds still: left to turn by itself it showed its plain back half the
+          time. At 94% the hand is about four fifths of the frame's height. */}
       <ModelViewer
         src="/models/hand-final-v3.glb"
         alt="3D model of the HelpingHand: four fingers and a thumb on a palm, with the electronics under a curved shell on the back"
         label="The whole hand"
         height="h-[22rem] md:h-[30rem]"
+        autoRotate={false}
+        orbit="18deg 75deg 94%"
       />
     </div>
   </section>
@@ -75,11 +140,17 @@ const classHands = CLASS_SIZE / GROUP;
         <p class="measure mt-4">It is the unit of the whole curriculum: small enough to understand completely, real enough to be worth programming.</p>
         <a class="btn btn-secondary mt-7" href={p('/lessons/beginner/01-finger-module/')}>Open Lesson 1</a>
       </div>
+      {/* A long, low frame for a long, low part: 12 wide to 5 tall at every width, and the
+          finger about four fifths of the way across it. It still turns by itself, so the view
+          is no closer, and no higher, than lets the finger pass end-on inside the frame: at
+          this distance a tilt of 72deg cut the near end off at the bottom edge. */}
       <ModelViewer
         src="/models/finger-final-v3.glb"
         alt="3D model of one finger module: a three-segment finger on a long motor housing"
         label="One finger module"
-        height="h-80 md:h-[24rem]"
+        height="h-auto aspect-[12/5]"
+        orbit="18deg 78deg 49%"
+        fov="12deg"
       />
     </div>
   </section>
@@ -93,30 +164,40 @@ const classHands = CLASS_SIZE / GROUP;
         <p class="measure mt-4 text-rule">It is the cost of the parts of the current prototype, not a selling price.</p>
         <p class="mt-4"><a class="link" href={p('/problem/#compare')}>See it beside five other kits</a></p>
       </div>
-      <div>
+      <div class="cost-box">
+        {/* The roles are the table's own, written out because in a narrow column the rows are
+            laid out as a grid (the style block below), and a browser then forgets it is a table. */}
         <div class="table-scroll">
-          <table class="result-table">
-            <thead>
-              <tr><th scope="col">Item</th><th scope="col" class="text-right!">How many</th><th scope="col" class="text-right!">Each</th><th scope="col" class="text-right!">Cost</th></tr>
+          <table class="result-table cost-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">Item</th><th scope="col" role="columnheader" class="what">What it does</th><th scope="col" role="columnheader" class="text-right!">How many</th><th scope="col" role="columnheader" class="text-right!">Each</th><th scope="col" role="columnheader" class="text-right!">Cost</th></tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {cost.rows.map((r) => (
-                <tr>
-                  <th scope="row">{r.item}</th>
-                  <td class="text-right!">{r.qty}</td>
-                  <td class="text-right!">{money(r.unit)}</td>
-                  <td class="text-right!">{money(r.qty * r.unit)}</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader">{r.item}</th>
+                  <td role="cell" class="what text-rule">{whatItDoes(r.item)}</td>
+                  <td role="cell" class="text-right!">{r.qty}</td>
+                  <td role="cell" class="text-right!">{money(r.unit)}</td>
+                  <td role="cell" class="text-right!">{money(r.qty * r.unit)}</td>
                 </tr>
               ))}
-              <tr>
-                <th scope="row">Contingency ({cost.contingency * 100}%)</th>
-                <td></td><td></td>
-                <td class="text-right!">{money(bill.extra)}</td>
+              {unpriced.map((b) => (
+                <tr role="row">
+                  <th scope="row" role="rowheader">{b.item}</th>
+                  <td role="cell" class="what text-rule">{b.note}</td>
+                  <td role="cell" colspan="3" class="in-contingency text-right! text-rule">In the contingency</td>
+                </tr>
+              ))}
+              <tr role="row">
+                <th scope="row" role="rowheader">Contingency ({cost.contingency * 100}%)</th>
+                <td role="cell" class="what"></td><td role="cell"></td><td role="cell"></td>
+                <td role="cell" class="text-right!">{money(bill.extra)}</td>
               </tr>
-              <tr>
-                <th scope="row" class="font-bold!">Total</th>
-                <td class="result"></td><td class="result"></td>
-                <td class="result text-right! font-bold">{money(bill.total)}</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" class="font-bold!">Total</th>
+                <td role="cell" class="what result"></td><td role="cell" class="result"></td><td role="cell" class="result"></td>
+                <td role="cell" class="result text-right! font-bold">{money(bill.total)}</td>
               </tr>
             </tbody>
           </table>
@@ -130,21 +211,19 @@ const classHands = CLASS_SIZE / GROUP;
     {/* Not "What is in the box": nothing is sold yet, and who prints the printed parts is not
         decided (src/data/kit.ts). */}
     <SectionLabel>What one hand is made of</SectionLabel>
-    <p class="statement">The body is printed. The rest is bought.</p>
-    <div class="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+    {/* Until 2026-11-29 a "Bought" list stood beside "Printed": the same seven parts as the
+        cost table, a second time, and three rows longer than "Printed". Its notes are now the
+        cost table's "What it does" column, and this is the page's usual split. */}
+    <div class="split">
+      <div>
+        <p class="statement">The body is printed. The rest is bought.</p>
+        <p class="measure mt-5">What is bought is in <a class="link" href="#cost">the cost table</a>, with what each part does.</p>
+      </div>
       <div>
         <h3 class="text-lead">Printed</h3>
         <ul class="rows mt-4">
           {printed.map((b) => (
             <li><p>{b.item}</p><p>{b.note}</p></li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-lead">Bought</h3>
-        <ul class="rows mt-4">
-          {bought.map((b) => (
-            <li><p>{b.item}{b.qty > 1 && <span class="ml-2 font-normal tabular-nums text-rule">×{b.qty}</span>}</p><p>{b.note}</p></li>
           ))}
         </ul>
       </div>
@@ -205,9 +284,42 @@ const classHands = CLASS_SIZE / GROUP;
         <div>
           <p class="measure text-(--on-navy-soft)">Tell us your school, the grade and the class size.</p>
           <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
+          {/* The same four addresses as text, for a reader whose browser has no mail program
+              to open: one click selects the whole list. One line at 1440, which is why it has
+              no words in front. For teachers' closing band has the same line. */}
+          <p class="meta mt-4 select-all">{team.map((m) => m.email).join(', ')}</p>
         </div>
       </div>
     </div>
   </section>
+
+  <style>
+    /* The cost table is laid out by the width of its own column (`cost-box`), not of the
+       screen: 597 px beside the words on a 1440 px screen, 523 px on a 1024 px one, 350 px on
+       a phone. */
+    .cost-box { container-type: inline-size; }
+
+    /* 35rem or more: five columns. The name and the three figures take only the width they
+       need, which leaves the notes room for two lines each (three for the longest). */
+    @container (width >= 35rem) {
+      .cost-table tbody th { width: 7.75rem; }
+      .cost-table :is(th, td):nth-child(n + 3):not([colspan]) { width: 1%; }
+    }
+
+    /* Under 35rem the five columns leave the notes four lines each, and on a phone they do
+       not fit at all. There a part's note drops below its name and runs the width of the
+       row: name, how many, each and cost on one line, the note on the next. */
+    @container (width < 35rem) {
+      .cost-table, .cost-table thead, .cost-table tbody { display: block; }
+      .cost-table tr { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem 4rem 4.5rem; border: 1px solid var(--table-line); border-top: 0; }
+      .cost-table thead tr { border-color: var(--color-navy); }
+      .cost-table th, .cost-table td { padding: 0.625rem 0.5rem; border: 0; }
+      .cost-table .what { grid-column: 1 / -1; grid-row: 2; padding-top: 0; }
+      .cost-table td.what:empty { display: none; }
+      /* The column's heading has no cell of its own here: kept for a screen reader, not shown. */
+      .cost-table thead .what { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .cost-table .in-contingency { grid-column: 2 / -1; }
+    }
+  </style>
 
 </Base>

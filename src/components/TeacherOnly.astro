@@ -1,9 +1,11 @@
 ---
-/** One titled note inside <TeacherNotes>. */
+/** One titled note inside <TeacherNotes>. The grey box runs the width of the column and the
+    words inside keep the lesson's measure, about 68 characters a line. <TeacherNotes> reads
+    each title (`data-teacher-title`) to say what the notes on a page are. */
 interface Props { title: string }
 const { title } = Astro.props;
 ---
-<div class="panel teacher-note">
-  <h3>{title}</h3>
+<div class="panel teacher-note *:max-w-[34.5rem]">
+  <h3 data-teacher-title>{title}</h3>
   <slot />
 </div>

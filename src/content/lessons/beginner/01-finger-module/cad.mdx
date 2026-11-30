@@ -10,6 +10,7 @@ status: published
 ---
 import { p } from '../../../../lib/url';
 import ModelViewer from '../../../../components/ModelViewer.astro';
+import StepFigure from '../../../../components/StepFigure.astro';
 import Callout from '../../../../components/Callout.astro';
 import TeacherNotes from '../../../../components/TeacherNotes.astro';
 import TeacherOnly from '../../../../components/TeacherOnly.astro';
@@ -22,7 +23,37 @@ For every step:
 2. In your own CAD file, add only the new piece.
 3. Put your model next to the example. The shapes should match before you continue.
 
-Each step below shows its example as a model you can turn. The example files are not offered as downloads yet.
+Each step below shows its example as a model you can turn. Under the model is the same step seen from the side, with its parts named and its sizes in millimeters. The example files are not offered as downloads yet.
+
+{/* Added on 2026-11-29: a flat picture under each model, with names and sizes. The five
+    models had neither, and the second objective asks the student to point to parts no figure
+    named. The pictures are side views of the same five step models, made by
+    scripts/lesson-1-stills.mjs, and StepFigure.astro puts the words and the size lines on them.
+
+    Where every number comes from. All of them were measured on 2026-11-29 from the step
+    models themselves (public/models/lesson-1/*.glb, which scripts/finger_steps.py cuts from
+    the CAD's Final v3), by reading each part's points: none is an estimate, and no real part
+    was measured. In the finger's own frame, x from the rear face of the base and z up:
+      66 mm, 30 mm, 33 mm   the box of 01-base.glb: 66.00 x 33.18 x 30.00
+      130 mm                the long bar in 02-drive.glb ends at x 130.45
+      15 mm                 the block's top is at z 29.99, the bar's at 15.00
+      3.4 mm                a circle fitted to each round hole's rim: 3.40 across, every one
+      42 mm                 the link's two holes, at (116.83, 25.00) and (158.14, 17.42)
+      28 mm                 the block on the end of the bar runs from x 130.45 to 158.45
+      61 mm                 the first joint (148.50, 6.00) to the middle joint (208.82, -5.03): 61.32
+      54 mm                 the crossing link's two holes, (153.50, -9.00) and (199.36, 18.82): 53.64
+      209 mm                the middle joint is at x 208.82
+      251 mm, 40 mm         the fingertip's joint is at x 250.93, and the finger ends at 290.97
+      291 mm, 45 mm         the box of 05-finished-finger.glb: 290.97 long, z from -15.00 to 29.99
+    "Block" is The Kit's word for the part the link starts from ("A block rides along the
+    rod and pulls a link"): the lesson's own text does not name it. "Drive bar" points at the
+    long bar, as the teacher note below does. A picture of the CAD tool itself is still owed:
+    it cannot be taken on the build machine.
+    The models of steps 3 and 4 stop at a flat cut, 188 and 244 mm along the finger
+    (scripts/finger_steps.py). Seen square from the side a flat cut looks like the edge of
+    the picture, so each of the two figures marks it with a dashed line (`cut`) and says in
+    its caption what the line is.
+    When the step models change, run the stills script again and measure again. */}
 
 <Callout type="tip" title="In Tinkercad">
 Start a new 3D design. Use boxes for bars and cylinders for round holes.
@@ -34,6 +65,19 @@ The base is the end the finger mounts on. You can see round holes and flat plate
 
 <ModelViewer src="/models/lesson-1/01-base.glb" alt="Step 1: the base of the finger, with mounting plates and round holes" label="Figure 1. The base" height="h-64 md:h-96" autoRotate={false} orbit="28deg 70deg 85%" />
 
+<StepFigure id="still-1" still="/images/lesson-1/step-1-base.webp" view={{ x: [-4, 70], z: [-19, 19] }} scale={4.2} top={28} bottom={50}
+  title="The base from the side, with its sizes"
+  desc="A flat side view of the base: one block 66 mm long and 30 mm tall, with a long opening in its side and two round holes, 3.4 mm across, at its left end."
+  parts={[
+    { text: 'Base', at: [604, 66], anchor: 'start', to: [[44, 11]] },
+    { text: 'Round holes', sub: '3.4 mm across', at: [196, 118], anchor: 'end', to: [[2.5, 9.5], [2.5, -9.5]] },
+  ]}
+  sizes={[
+    { text: '66 mm', from: [0, -15], to: [66, -15], off: 20 },
+    { text: '30 mm', from: [66, -15], to: [66, 15], off: 20 },
+  ]}
+  label="The base from the side" note="Sizes in millimeters. The base is 33 mm wide." />
+
 In your CAD file, make the mounting plates and the round holes. Leave the rest of the screen empty.
 
 ## Step 2 — The drive bar
@@ -41,6 +85,21 @@ In your CAD file, make the mounting plates and the round holes. Leave the rest o
 Add the long bar that comes out of the base. This is the part the motor will push and pull. The finger cannot curl without it.
 
 <ModelViewer src="/models/lesson-1/02-drive.glb" alt="Step 2: the base with the long drive bar added" label="Figure 2. The drive bar" height="h-64 md:h-96" autoRotate={false} orbit="28deg 70deg 85%" />
+
+<StepFigure id="still-2" still="/images/lesson-1/step-2-drive-bar.webp" view={{ x: [-4, 135], z: [-19, 34] }} scale={4} top={44} bottom={50}
+  title="The drive bar from the side, with its sizes"
+  desc="A flat side view: the base from step 1 has grown into one long bar, 130 mm long and 30 mm tall. Near its far end a block stands 15 mm above the bar."
+  parts={[
+    { text: 'Base', at: [254, 30], to: [[30, 10.5]] },
+    { text: 'Drive bar', at: [450, 30], to: [[88, 10.5]] },
+    { text: 'Block', at: [612, 30], to: [[114.5, 20]] },
+  ]}
+  sizes={[
+    { text: '130 mm', from: [0, -15], to: [130.45, -15], off: 20 },
+    { text: '30 mm', from: [0, 15], to: [0, -15], off: 20 },
+    { text: '15 mm', from: [108, 15], to: [108, 29.99], off: -22 },
+  ]}
+  label="The drive bar from the side" note="Sizes in millimeters." />
 
 Keep the base from step 1. Add the long bar onto it. Do not add the finger links yet.
 
@@ -50,6 +109,20 @@ Add the first round joints above the drive bar. Each circle is a hole a pin will
 
 <ModelViewer src="/models/lesson-1/03-first-joints.glb" alt="Step 3: the first round joints added above the drive bar" label="Figure 3. The first joints" height="h-64 md:h-96" autoRotate={false} orbit="28deg 70deg 85%" />
 
+<StepFigure id="still-3" still="/images/lesson-1/step-3-first-joints.webp" view={{ x: [-4, 200], z: [-19, 34] }} scale={3.6} shift={14.4} cut={188} top={56} bottom={50}
+  title="The first joints from the side, with their sizes"
+  desc="A flat side view: a link runs from a joint on the block to a joint on the first bar of the finger, 42 mm from hole to hole. A new block, 28 mm long, sits on the end of the drive bar and has a joint of its own. Each joint is a round hole 3.4 mm across. The bars at the right end stop at a dashed line: this step's model is cut there, and step 4 adds the rest."
+  parts={[
+    { text: 'Joint', at: [416, 30], to: [[116.83, 25]] },
+    { text: 'Link', sub: '42 mm, hole to hole', at: [553, 22], to: [[137.5, 21.2]] },
+    { text: 'Joint', sub: '3.4 mm hole', at: [690, 30], to: [[158.14, 17.42]] },
+    { text: 'Joint', at: [676, 270], anchor: 'start', to: [[153.5, -9]] },
+  ]}
+  sizes={[
+    { text: '28 mm', from: [130.45, -15], to: [158.45, -15], off: 20 },
+  ]}
+  label="The first joints from the side" note="Sizes in millimeters. This step's model stops at the dashed line: step 4 adds the rest." />
+
 Add those holes to your model. A joint that is too tight will not turn. A joint that is too loose will wobble. Match the example.
 
 ## Step 4 — The links
@@ -58,6 +131,20 @@ Add the rest of the folding links. They are the bars that reach toward the finge
 
 <ModelViewer src="/models/lesson-1/04-links.glb" alt="Step 4: the folding links added, reaching toward the fingertip" label="Figure 4. The links" height="h-64 md:h-96" autoRotate={false} orbit="28deg 70deg 85%" />
 
+<StepFigure id="still-4" still="/images/lesson-1/step-4-links.webp" view={{ x: [-4, 256], z: [-19, 34] }} scale={2.9} shift={11.6} cut={244} top={56} bottom={82}
+  title="The links from the side, with their sizes"
+  desc="A flat side view: more links reach toward the fingertip. The first bar of the finger runs 61 mm from joint to joint, and the link that crosses it is 54 mm from hole to hole. The middle joint is 209 mm from the rear end of the base. The bars at the right end stop at a dashed line: this step's model is cut there, and step 5 adds the fingertip."
+  parts={[
+    { text: 'Link', sub: '54 mm, hole to hole', at: [524, 22], to: [[192, 14.3]] },
+    { text: 'Links', at: [704, 30], to: [[226, 8.8], [240, 9.7]] },
+    { text: 'Link', sub: '61 mm, joint to joint', at: [540, 262], to: [[186, -0.9]] },
+    { text: 'Joint', at: [704, 262], anchor: 'start', to: [[208.82, -5.03]] },
+  ]}
+  sizes={[
+    { text: '209 mm', from: [0, -15], to: [208.82, -15], off: 20 },
+  ]}
+  label="The links from the side" note="Sizes in millimeters. This step's model stops at the dashed line: step 5 adds the fingertip." />
+
 Count the round holes in the example, then count the holes in your model. The numbers should match.
 
 ## Step 5 — The fingertip
@@ -65,6 +152,22 @@ Count the round holes in the example, then count the holes in your model. The nu
 Add the tip. This file is the whole finger. Your model should look like this one when you are done.
 
 <ModelViewer src="/models/lesson-1/05-finished-finger.glb" alt="Step 5: the finished finger with its tip" label="Figure 5. The finished finger" height="h-64 md:h-96" autoRotate={false} orbit="28deg 70deg 85%" />
+
+<StepFigure id="still-5" still="/images/lesson-1/step-5-finished-finger.webp" view={{ x: [-4, 295], z: [-19, 34] }} scale={2.5} top={56} bottom={78}
+  title="The finished finger from the side, with its sizes"
+  desc="A flat side view of the whole finger, 291 mm long: the base at the left end, the drive bar, the joints, and the fingertip at the right end. The fingertip is 40 mm long from its joint to its end."
+  parts={[
+    { text: 'Base', at: [107, 30], to: [[30, 10.5]] },
+    { text: 'Drive bar', at: [260, 30], to: [[92, 10.5]] },
+    { text: 'Joints', at: [566, 30], to: [[208.82, -5.03], [250.93, 14.9]] },
+    { text: 'Fingertip', at: [722, 30], to: [[275, 20.5]] },
+  ]}
+  sizes={[
+    { text: '251 mm', from: [0, -15], to: [250.93, -15], off: 20 },
+    { text: '40 mm', from: [250.93, -15], to: [290.97, -15], off: 20 },
+    { text: '291 mm', from: [0, -15], to: [290.97, -15], off: 46 },
+  ]}
+  label="The finished finger from the side" note="Sizes in millimeters. It is 33 mm wide and 45 mm tall." />
 
 Turn both models all the way around. Check the base, the drive bar, every joint, and the tip.
 

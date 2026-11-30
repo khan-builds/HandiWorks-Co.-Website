@@ -34,7 +34,7 @@ const type: { name: string; spec: string; cls: string; html?: string }[] = [
 
 const parts = [
   { key: 'cad', name: 'CAD', hex: '#55C3EC', from: 'the fingertip' },
-  { key: 'hardware', name: 'Hardware', hex: '#B75F1E', from: 'the link' },
+  { key: 'hardware', name: 'Hardware', hex: '#B75F1E', from: 'the link. Under a number it is #B35C1C, two steps darker, so the white numeral reads' },
   { key: 'software', name: 'Software', hex: '#E4B826', from: 'the bar' },
 ];
 
@@ -92,6 +92,11 @@ const steps = [
     <SectionLabel>Section label</SectionLabel>
     <p class="statement">The label names the section. The sentence leads it.</p>
     <p class="measure mt-5">White capitals in a small navy box, on the rule that opens a section and runs to the edge of the column. One size, everywhere. The sentence under it is the section's heading. The rule draws in as the label comes on screen.</p>
+    {/* The same component inside an <aside>, a .panel or a .more: global.css takes the box away. */}
+    <aside class="mt-10 max-w-sm">
+      <SectionLabel as="h3">In a sidebar</SectionLabel>
+      <p class="meta">The box is for the sections of a page. In a sidebar, on a grey panel and inside a row that opens, the same label is a plain heading: no box and no rule.</p>
+    </aside>
   </section>
 
   <section class="section">

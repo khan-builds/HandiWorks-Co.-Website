@@ -35,9 +35,9 @@ const base = `/lessons/${track}/${slug}`;
       {!live && <span class="badge">Coming soon</span>}
       {live && !entry.data.reviewed && <span class="badge">{DEMO_LABEL}</span>}
       {live && entry.data.reviewed && <span class="badge badge-live">Live</span>}
-      <span>3 parts{totalMinutes ? ` · about ${totalMinutes} minutes in all` : ''}</span>
+      {live && <span>3 parts{totalMinutes ? ` · about ${totalMinutes} minutes in all` : ''}</span>}
     </p>
-    {(byKey.has('cad') || entry.data.slidesUrl || entry.data.docsUrl) && (
+    {live && (byKey.has('cad') || entry.data.slidesUrl || entry.data.docsUrl) && (
       <div class="mt-7 flex flex-wrap gap-3">
         {byKey.has('cad') && <a class="btn btn-primary" href={p(`${base}/cad/`)}>Start with CAD <Arrow /></a>}
         {entry.data.slidesUrl && <a class="btn btn-secondary" href={entry.data.slidesUrl} target="_blank" rel="noopener">Open slides <Arrow dir="out" /></a>}
@@ -46,6 +46,15 @@ const base = `/lessons/${track}/${slug}`;
     )}
   </PageHeader>
 
+  {/* A lesson that is not out yet is its title, its one sentence and one label in the band,
+      and the way back to Lessons under it: nothing else (2026-11-29). Its address still works. */}
+  {!live && (
+  <section class="section">
+    <a class="btn btn-secondary" href={p(`/lessons/${track}/`)}><Arrow dir="left" /> All lessons</a>
+  </section>
+  )}
+
+  {live && (
   <section class="section with-aside">
     <div>
       <SectionLabel>The three parts</SectionLabel>
@@ -63,7 +72,7 @@ const base = `/lessons/${track}/${slug}`;
                 {!x && <span class="badge">Coming soon</span>}
                 {x && x.data.status === 'placeholder' && <span class="badge">Coming soon</span>}
               </div>
-              <p class="mt-1">{pt.blurb}</p>
+              <p class="mt-1 max-w-[28.5rem]">{pt.blurb}</p>
               {x && <p class="mt-2">{x.data.objectives.length} {x.data.objectives.length === 1 ? 'objective' : 'objectives'} · {x.data.durationMinutes} min</p>}
             </li>
           );
@@ -71,6 +80,12 @@ const base = `/lessons/${track}/${slug}`;
       </ol>
 
       <article class="prose-hh mt-12"><Content /></article>
+
+      {byKey.has('cad') && (
+        <p class="mt-14 flex border-t border-navy pt-6">
+          <a class="btn btn-primary" href={p(`${base}/cad/`)}>Start with CAD <Arrow /></a>
+        </p>
+      )}
     </div>
 
     <aside class="grid gap-10">
@@ -78,7 +93,9 @@ const base = `/lessons/${track}/${slug}`;
       {entry.data.concepts.length > 0 && (
         <div>
           <SectionLabel>Concepts</SectionLabel>
-          <ul class="mt-4 flex flex-wrap gap-2">{entry.data.concepts.map((c) => <li class="bg-panel px-2.5 py-1 text-small">{c}</li>)}</ul>
+          {/* Words to read, not buttons: one plain line, as tall as the row of boxes it
+              replaces (`py-1`), so the list under it stays where it was. */}
+          <p class="mt-4 py-1 text-small">{entry.data.concepts.join(', ')}</p>
         </div>
       )}
       {entry.data.materials.length > 0 && (
@@ -89,4 +106,5 @@ const base = `/lessons/${track}/${slug}`;
       )}
     </aside>
   </section>
+  )}
 </Base>

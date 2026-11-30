@@ -13,7 +13,7 @@
       P and the middle segment (S); S and Q;      -> frame, P, Q, S: one four-bar
       P and the second bar (R); S and the fingertip (T); T and R.   -> P, S, R, T: a second four-bar */
 import type { HandInfo } from '../hand/view';
-import { BAR_1, BAR_2, CARRIAGE, FRAME, LINK, SEGMENT_1, SEGMENT_2, SEGMENT_3, type Bar, type Point, type Step } from './steps';
+import { CARRIAGE, FRAME, PALE, ROD_INK, SEGMENT_1, SEGMENT_2, SEGMENT_3, rod, type Bar, type Point, type Step } from './steps';
 
 type Table = HandInfo['fingers'];
 const PAIRS = [['carriage', 'link'], ['link', 'P'], ['frame', 'P'], ['frame', 'Q'], ['P', 'S'], ['S', 'Q'], ['P', 'R'], ['S', 'T'], ['T', 'R']] as const;
@@ -72,7 +72,6 @@ const SAYS = [
 ];
 /** Which links each stage lights. The rest are drawn pale. */
 const LIT = [['carriage', 'link', 'P'], ['frame', 'P', 'Q', 'S'], ['P', 'S', 'R', 'T'], ['frame', 'carriage', 'link', 'P', 'Q', 'S', 'R', 'T']];
-const PALE = '#c9cfda';
 export const FINGER_TITLE = 'The finger of the hand';
 /** How lit a link is, 0 to 1. `shares` is how much of each stage is showing: one stage alone,
     or two while the page fades one into the other. */
@@ -102,8 +101,9 @@ export function fingerStep(table: Table, tip: Point): Step & { says(stage: numbe
   return {
     title: FINGER_TITLE,
     body: ['This is the finger of the hand, drawn from its CAD, with every bar and pin where it really is. It is built from the pieces you have just met.', 'Pick a part of it to light up, then run the motor.'],
+    todo: 'Drag the lime ring to run the motor, or press Play.',
     notice: 'Each joint bends further than the one before it, and one motor does all of it.',
-    input: { label: 'Run the motor', min: 0, max: 100, start: 35 },
+    input: { label: 'Run the motor', min: 0, max: 100, start: 35, text: (travel) => `${Math.round(travel)}% of the way closed` },
     setting: { label: 'Show', min: 1, max: 4, start: 1, step: 1, choices: STAGES },
     window: [left, bottom, width, height],
     says: (stage) => SAYS[Math.min(4, Math.max(1, Math.round(stage))) - 1],
@@ -119,23 +119,22 @@ export function fingerStep(table: Table, tip: Point): Step & { says(stage: numbe
         { points: [p('frame-P'), p('link-P'), p('P-R'), p('P-S')], colour: colour('P', SEGMENT_1), closed: true },
         { points: [p('P-S'), p('S-Q'), p('S-T')], colour: colour('S', SEGMENT_2), closed: true },
         { points: [p('S-T'), place(frameAt(table, 'T', u), tip), p('T-R')], colour: colour('T', SEGMENT_3), closed: true },
-        { points: [p('frame-Q'), p('S-Q')], colour: colour('Q', BAR_1) },
-        { points: [p('P-R'), p('T-R')], colour: colour('R', BAR_2) },
-        { points: [carriage, p('link-P')], colour: colour('link', LINK) },
+        rod([p('frame-Q'), p('S-Q')], colour('Q', ROD_INK)),
+        rod([p('P-R'), p('T-R')], colour('R', ROD_INK)),
+        rod([carriage, p('link-P')], colour('link', ROD_INK)),
         { points: [[carriage[0] - 7, carriage[1]], [carriage[0] + 7, carriage[1]]], colour: colour('carriage', CARRIAGE) },
       ];
       const angle = (body: string) => Math.round((Math.atan2(frameAt(table, body, u)[1], frameAt(table, body, u)[0]) * 180) / Math.PI);
-      // Each joint's turn is written beside its pin, on the side away from the next segment.
-      const label = (pin: Pin, toward: Pin, text: string) => {
-        const [x, z] = p(pin), [nx, nz] = p(toward), size = Math.hypot(nx - x, nz - z) || 1;
-        return { at: [x + ((nz - z) / size) * 15 - ((nx - x) / size) * 4, z - ((nx - x) / size) * 15 - 2] as Point, text, anchor: 'middle' as const };
-      };
+      // The three joints' turns are read out in the stage's top left corner, where the finger never
+      // comes: a line each, in the order the motion reaches them. (Beside its own pin, a readout
+      // sat on a pin or a bar at some point of the travel.)
+      const readout = ([name, body]: string[], i: number) => ({ at: [left + 10, bottom + height - 15 - 12 * i] as Point, text: `${name} ${angle(body)}°`, anchor: 'start' as const });
       return {
         bars,
         fixed: [p('frame-P'), p('frame-Q')],
         joints: [p('link-P'), p('P-S'), p('S-Q'), p('P-R'), p('S-T'), p('T-R')],
         handle: carriage,
-        labels: [label('frame-P', 'P-S', `${angle('P')}°`), label('P-S', 'S-T', `${angle('S')}°`), label('S-T', 'T-R', `${angle('T')}°`)],
+        labels: [['knuckle', 'P'], ['middle joint', 'S'], ['tip', 'T']].map(readout),
       };
     },
     follow(x) {

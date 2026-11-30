@@ -3,11 +3,20 @@ import { p } from '../lib/url';
 interface Props { role: 'student' | 'teacher' }
 const { role } = Astro.props;
 ---
-<div data-role-gate data-role={role} data-signin={p('/signin/')} hidden></div>
-<script>
-  const el = document.querySelector<HTMLElement>('[data-role-gate]')!;
-  const have = localStorage.getItem('hh-role');
-  if (have !== el.dataset.role) {
-    location.replace(`${el.dataset.signin}?role=${el.dataset.role}`);
-  }
+{/* A dashboard opens only for a visitor who has picked its role. The check runs here, in
+    line and before the page's content is read, as the one on /signin/ does: as a script the
+    browser puts off until the page is read, a visitor with no role could see the dashboard
+    for a moment before being sent away. The page is hidden while the browser leaves it.
+    `pageshow`: Back can bring a dashboard out of the browser's memory without loading it, for
+    example after "Leave the demo", so the role is checked again each time the page is shown. */}
+<script is:inline define:vars={{ role, signin: p('/signin/') }}>
+  const check = () => {
+    let have = null;
+    try { have = localStorage.getItem('hh-role'); } catch {}
+    if (have === role) return;
+    document.documentElement.style.visibility = 'hidden';
+    location.replace(`${signin}?role=${role}`);
+  };
+  check();
+  addEventListener('pageshow', (event) => { if (event.persisted) check(); });
 </script>

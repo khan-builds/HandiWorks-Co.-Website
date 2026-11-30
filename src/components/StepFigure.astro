@@ -1,0 +1,178 @@
+---
+/** A flat picture of one CAD step with its parts named and a few sizes on it: the still under
+    each turnable model in Lesson 1's CAD part.
+
+    The still is a side view written by scripts/lesson-1-stills.mjs. `view` is the part of the
+    finger it covers, in millimetres in the finger's own frame (x from the rear face of the
+    housing toward the fingertip, z up, the side the links are on): the same numbers as in
+    that script, so change the two together. Every point a label points to, and both ends of
+    every size, are given in those millimetres, so they sit on the CAD's own coordinates.
+    `at` is where a label's words go, in drawing units. The drawing is 792 units wide: one
+    unit is one pixel when the lesson's column is at its widest.
+
+    A size is a number measured from the step models, never an estimate. The comment above the
+    figures in the lesson's cad.mdx says where each one comes from.
+
+    On a narrow screen the drawing keeps a readable size and scrolls sideways inside its own
+    frame, as the circuit on The Kit does (CircuitDiagram.astro). */
+import { asset } from '../lib/url';
+
+type Pt = [number, number];
+interface Part {
+  text: string;
+  /** A second line under the name, for a size that belongs to the part. */
+  sub?: string;
+  /** Where the words go, in drawing units. */
+  at: Pt;
+  anchor?: 'start' | 'middle' | 'end';
+  /** The points the label points to, in mm. */
+  to: Pt[];
+}
+interface Size {
+  text: string;
+  /** Both ends of the size, in mm. */
+  from: Pt;
+  to: Pt;
+  /** How far the size line stands off the part, in drawing units. From `from` to `to`, a
+      positive number is to the right of that direction: below a line drawn left to right. */
+  off: number;
+  /** Moves the words from where they would fall, in drawing units. */
+  nudge?: Pt;
+}
+interface Props {
+  /** Unique on the page: it names the drawing for a screen reader. */
+  id: string;
+  still: string;
+  view: { x: Pt; z: Pt };
+  /** Drawing units per mm. */
+  scale: number;
+  /** Room above and below the still for words and size lines, in drawing units. */
+  top?: number;
+  bottom?: number;
+  /** Moves the still sideways from the middle, in drawing units. */
+  shift?: number;
+  /** Where this step's model stops at a flat cut, in mm along the finger. A dashed line is
+      drawn there, so the cut is not taken for the edge of the picture: say what it is in `note`. */
+  cut?: number;
+  /** What a screen reader says the picture is, and then everything written on it. */
+  title: string;
+  desc: string;
+  parts: Part[];
+  sizes: Size[];
+  label: string;
+  note?: string;
+  class?: string;
+}
+const { id, still, view, scale, top = 56, bottom = 52, shift = 0, cut, title, desc, parts, sizes, label, note, class: cls = '' } = Astro.props;
+
+const W = 792;
+const [x0, x1] = view.x, [z0, z1] = view.z;
+const imgW = (x1 - x0) * scale, imgH = (z1 - z0) * scale;
+const ox = (W - imgW) / 2 + shift;
+const H = Math.round(top + imgH + bottom);
+const r = (n: number) => Math.round(n * 10) / 10;
+/** A point of the finger, in mm, as a point of the drawing. */
+const px = ([x, z]: Pt): Pt => [ox + (x - x0) * scale, top + (z1 - z) * scale];
+
+const leaders = parts.flatMap((part) => part.to.map((target) => {
+  const [tx, ty] = px(target);
+  const [ax, ay] = part.at;
+  const lines = part.sub ? 2 : 1;
+  const below = ty > ay;                       // the part is below the words
+  // The line leaves the words from under or over them, or from their open side.
+  let sx = ax, sy = below ? ay + 6 + (lines - 1) * 19 : ay - 15;
+  if (part.anchor === 'start') { sx = ax - 6; sy = ay - 5 + (lines - 1) * 9.5; }
+  if (part.anchor === 'end') { sx = ax + 6; sy = ay - 5 + (lines - 1) * 9.5; }
+  return { d: `M${r(sx)} ${r(sy)} L${r(tx)} ${r(ty)}`, tx: r(tx), ty: r(ty) };
+}));
+
+const dims = sizes.map((size) => {
+  const a = px(size.from), b = px(size.to);
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u: Pt = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const n: Pt = [-u[1], u[0]];
+  const sign = Math.sign(size.off) || 1;
+  const move = (p: Pt, along: number, out: number): Pt => [p[0] + u[0] * along + n[0] * out, p[1] + u[1] * along + n[1] * out];
+  const a1 = move(a, 0, size.off), b1 = move(b, 0, size.off);
+  const line = (p: Pt, q: Pt) => `M${r(p[0])} ${r(p[1])} L${r(q[0])} ${r(q[1])}`;
+  const tick = (p: Pt) => line(move(p, -3.5, -3.5), move(p, 3.5, 3.5));
+  const mid: Pt = [(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2];
+  // The words sit outside the size line: under or over a line that runs across, beside one that runs up.
+  const upright = Math.abs(u[0]) < 0.35;
+  let tx = mid[0], ty = mid[1], anchor = 'middle';
+  if (upright) {
+    const right = n[0] * sign > 0;
+    tx += right ? 9 : -9; ty += 5; anchor = right ? 'start' : 'end';
+  } else {
+    const under = n[1] * sign > 0;
+    tx += n[0] * sign * 4; ty += under ? 19 : -8;
+  }
+  if (size.nudge) { tx += size.nudge[0]; ty += size.nudge[1]; }
+  return {
+    text: size.text, tx: r(tx), ty: r(ty), anchor,
+    d: [line(move(a, 0, sign * 4), move(a, 0, size.off + sign * 5)), line(move(b, 0, sign * 4), move(b, 0, size.off + sign * 5)), line(a1, b1), tick(a1), tick(b1)].join(' '),
+  };
+});
+---
+<figure class:list={['stepfig', cls]}>
+  <div class="stepfig-scroll">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>{desc}</desc>
+      <image href={asset(still)} x={r(ox)} y={top} width={r(imgW)} height={r(imgH)} />
+      {cut !== undefined && <path class="cut" d={`M${r(px([cut, 0])[0] + 1.5)} ${top + 10} V${r(top + imgH - 10)}`} />}
+      {dims.map((dim) => (
+        <>
+          <path class="dim" d={dim.d} />
+          <text class="t-size" x={dim.tx} y={dim.ty} text-anchor={dim.anchor}>{dim.text}</text>
+        </>
+      ))}
+      {leaders.map((lead) => (
+        <>
+          <path class="lead-under" d={lead.d} />
+          <path class="lead" d={lead.d} />
+          <circle class="dot" cx={lead.tx} cy={lead.ty} r="3.25" />
+        </>
+      ))}
+      {parts.map((part) => (
+        <>
+          <text class="t-part" x={part.at[0]} y={part.at[1]} text-anchor={part.anchor ?? 'middle'}>{part.text}</text>
+          {part.sub && <text class="t-size" x={part.at[0]} y={part.at[1] + 19} text-anchor={part.anchor ?? 'middle'}>{part.sub}</text>}
+        </>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="caption stepfig-caption">
+    <span class="stepfig-hint">Swipe sideways to see the whole picture.</span>
+    <span class="stepfig-label">{label}</span>
+    {note && <span>{note}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .stepfig { container-type: inline-size; }
+  .stepfig-scroll { overflow-x: auto; background: var(--color-panel); border: 1px solid var(--color-edge); }
+  svg { display: block; width: 100%; min-width: 38rem; height: auto; font-family: var(--font-sans); }
+
+  /* Names: navy, with a line to the part. */
+  .lead { fill: none; stroke: var(--color-navy); stroke-width: 1.25; }
+  .lead-under { fill: none; stroke: var(--color-white); stroke-width: 3.5; stroke-opacity: 0.85; }
+  .dot { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 1.5; }
+  .t-part { font-size: 15px; font-weight: 600; fill: var(--color-navy); }
+
+  /* Where the step's model stops. */
+  .cut { fill: none; stroke: var(--color-rule); stroke-width: 1.25; stroke-dasharray: 5 4; }
+
+  /* Sizes: grey lines, black numbers. */
+  .dim { fill: none; stroke: var(--color-rule); stroke-width: 1.25; }
+  .t-size { font-size: 15px; font-weight: 400; fill: var(--color-ink); font-variant-numeric: tabular-nums; }
+
+  .stepfig-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; }
+  .stepfig-label { font-weight: 600; color: var(--color-ink); }
+  /* When the frame is narrower than the drawing's 38rem (plus the frame's two hairlines), the
+     drawing scrolls: say so. */
+  .stepfig-hint { display: none; flex-basis: 100%; font-weight: 600; color: var(--color-navy); }
+  @container (width < 38.125rem) {
+    .stepfig-hint { display: block; }
+  }
+</style>

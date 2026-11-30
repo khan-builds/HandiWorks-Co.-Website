@@ -13,8 +13,9 @@ import PageHeader from '../../components/PageHeader.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
 import ProcessRail from '../../components/ProcessRail.astro';
 import Arrow from '../../components/Arrow.astro';
-import { p, asset, demo, KIT_REQUEST } from '../../lib/url';
-import { LESSONS_HOME, PORTIONS } from '../../lib/lessons';
+import { p, asset, demo, mailto, KIT_REQUEST } from '../../lib/url';
+import { LESSONS_HOME, PORTIONS, type PortionKey } from '../../lib/lessons';
+import { team } from '../../lib/team';
 import { options, costTotals, about } from '../../data/compare';
 import { needs, CLASS_SIZE, GROUP } from '../../data/kit';
 
@@ -22,7 +23,14 @@ const LESSON_1 = 'beginner/01-finger-module';
 const parts = await getCollection('portions', (e) => e.id.startsWith(LESSON_1 + '/'));
 const minutes = (key: string) => parts.find((x) => x.data.portion === key)?.data.durationMinutes;
 const total = parts.reduce((n, x) => n + x.data.durationMinutes, 0);
-const steps = PORTIONS.map((pt) => ({ title: pt.label, part: pt.key, body: `${pt.blurb}${minutes(pt.key) ? ` About ${minutes(pt.key)} minutes in Lesson 1.` : ''}` }));
+/* A term a teacher may not know gets a few plain words where it first appears. The Mega's are
+   The Kit's own, from its parts list (`bought` in src/data/kit.ts). */
+const PLAIN: Partial<Record<PortionKey, string>> = { hardware: 'The Mega is the small programmable board that runs the hand.' };
+const steps = PORTIONS.map((pt) => ({
+  title: pt.label,
+  part: pt.key,
+  body: [pt.blurb, PLAIN[pt.key], minutes(pt.key) ? `About ${minutes(pt.key)} minutes in Lesson 1.` : ''].filter(Boolean).join(' '),
+}));
 
 const bill = costTotals();
 const hands = CLASS_SIZE / GROUP;
@@ -54,8 +62,10 @@ const questions = [
       <a class="btn btn-primary" href={demo('teacher')}>See the teacher view <Arrow /></a>
       <a class="btn btn-secondary" href={KIT_REQUEST}>Request a kit</a>
     </div>
-    {/* A still of the Final v3 hand, rendered from public/models by scripts/model-stills.mjs. */}
-    <img slot="aside" class="hidden h-64 w-auto max-w-none lg:block" src={asset('/images/hand-final-v3.webp')} width="560" height="679" alt="The HelpingHand: four fingers and a thumb standing on a palm" />
+    {/* A still of the Final v3 hand, rendered from public/models by scripts/model-stills.mjs.
+        `still` draws a hairline round the picture's own shape (global.css), so the navy palm
+        has an edge on the navy band. */}
+    <img slot="aside" class="still hidden h-64 w-auto max-w-none lg:block" src={asset('/images/hand-final-v3.webp')} width="560" height="679" alt="The HelpingHand: four fingers and a thumb standing on a palm" />
   </PageHeader>
 
   <section class="section" id="class">
@@ -111,6 +121,7 @@ const questions = [
       <div>
         <p class="statement">A 3D printer, a computer, and hex keys.</p>
         <p class="measure mt-5"><a class="link" href={p('/kit/#parts')}>Every part of the hand</a>, printed and bought, is listed on The Kit.</p>
+        <p class="measure mt-4">The files to print and an assembly guide are not published yet. To ask for them, <a class="link" href={mailto('HelpingHand print files and assembly guide')}>write to us</a>.</p>
       </div>
       <ul class="rows" style="--rows-name: 10rem">
         {needs.map((n) => (
@@ -123,20 +134,24 @@ const questions = [
   <section class="section" id="demo">
     <SectionLabel>See it for yourself</SectionLabel>
     <div class="columns">
-      <div>
+      {/* Each column is a stack with its button at the foot, so the three buttons share a line
+          whatever the length of the words above them. */}
+      <div class="flex flex-col items-start">
         <h3 class="text-lead">The teacher view</h3>
-        <p class="mt-2 text-rule">A made-up class of 20: who has finished which part of Lesson 1, and what is assigned.</p>
-        <a class="btn btn-primary mt-5" href={demo('teacher')}>See the teacher view</a>
+        <p class="mt-2 mb-5 text-rule">A made-up class of 20: who has finished which part of Lesson 1, and what is assigned.</p>
+        <a class="btn btn-primary mt-auto" href={demo('teacher')}>See the teacher view</a>
       </div>
-      <div>
+      <div class="flex flex-col items-start">
         <h3 class="text-lead">Teacher notes</h3>
-        <p class="mt-2 text-rule">Lesson 1 has them on every part: timing, common mistakes, and an answer key.</p>
-        <a class="btn btn-secondary mt-5" href={demo('teacher', '/lessons/beginner/01-finger-module/software/')}>Read a lesson with its notes</a>
+        <p class="mt-2 mb-5 text-rule">Lesson 1 has them on every part: timing, common mistakes, and an answer key.</p>
+        {/* Lands on the notes themselves (`#teacher-notes`, in TeacherNotes.astro), at the end of
+            the Software part: the part whose notes are the three the line above names. */}
+        <a class="btn btn-secondary mt-auto" href={demo('teacher', '/lessons/beginner/01-finger-module/software/#teacher-notes')}>Read a lesson with its notes</a>
       </div>
-      <div>
+      <div class="flex flex-col items-start">
         <h3 class="text-lead">The simulator</h3>
-        <p class="mt-2 text-rule">What a student does before the kit is on the table: seven steps, from a see-saw to the finger.</p>
-        <a class="btn btn-secondary mt-5" href={p('/lessons/simulator/')}>Try the simulator</a>
+        <p class="mt-2 mb-5 text-rule">What a student does before the kit is on the table: seven steps, from a see-saw to the finger.</p>
+        <a class="btn btn-secondary mt-auto" href={p('/lessons/simulator/')}>Try the simulator</a>
       </div>
     </div>
   </section>
@@ -158,6 +173,11 @@ const questions = [
         <div>
           <p class="measure text-(--on-navy-soft)">Tell us your school, the grade and the class size.</p>
           <a class="btn btn-primary mt-6" href={KIT_REQUEST}>Request a kit</a>
+          {/* The same four addresses as text, for a reader whose browser has no mail program
+              to open: one click selects the whole list. One line at 1440 (582 px in a 597 px
+              column), which is why it has no words in front. The Kit's closing band has the
+              same line. */}
+          <p class="meta mt-4 select-all">{team.map((m) => m.email).join(', ')}</p>
         </div>
       </div>
     </div>

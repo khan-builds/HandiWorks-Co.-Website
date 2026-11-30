@@ -35,12 +35,22 @@ const GEN_Z = { source: 'Gallup and Walton Family Foundation, Voices of Gen Z: P
  * the real world. 42% used technology such as coding programs, robots or 3D printers. 29%
  * built an electrical circuit." The report calls these "hands-on STEM learning classroom
  * activities".
+ *
+ * The 81% has the same base as the other two: every middle and high school student asked, not
+ * only those who used a robot or built a circuit. The page was read again on 2026-11-29 to
+ * settle that, and the report draws the contrast itself, in the paragraph above the three
+ * numbers: "while most Gen Z middle and high school students report learning about how math
+ * and science principles can be applied to real-world scenarios, less than half have engaged
+ * in hands-on STEM learning classroom activities such as building an electrical circuit or
+ * using technology like coding programs or robots." `detail` says both things. Until then it
+ * read "81% say they learned how math and science are used in the real world.", which did not
+ * say 81% of whom and read as a figure against the page's own argument.
  */
 export const gap = {
   caption: 'Middle and high school students who have done it in class',
   first: { value: '42%', fill: 42, short: 'Used coding programs, robots or 3D printers', label: 'of middle and high school students have used technology such as coding programs, robots or 3D printers in class' },
   second: { value: '29%', fill: 29, short: 'Built an electrical circuit', label: 'of middle and high school students have built an electrical circuit in class' },
-  detail: '81% say they learned how math and science are used in the real world.',
+  detail: 'Of the same students, 81% say they learned how math and science are used in the real world: more learn about it than do it.',
   ...GEN_Z,
 };
 

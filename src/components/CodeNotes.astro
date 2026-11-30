@@ -1,0 +1,55 @@
+---
+/** A program whose end-of-line notes go above their lines on a narrow screen (under 768 px),
+    where a long line runs off the edge of its box and takes its note with it.
+    Wrap one fenced code block in it:
+
+        <CodeNotes>
+
+        ```cpp
+        const int runTime = 1500;   // How long the motor runs for one move.
+        ```
+
+        </CodeNotes>
+
+    The program's text is not changed, and on a wide screen it is drawn exactly as the bare
+    code block is, pixel for pixel. This only wraps the code of each line in a span of its own
+    and gives the note's span a class; the rules that restack them are all inside the
+    narrow-screen query below. The note keeps the spaces in front of it, because taking them
+    out of its span moves a few letters by a fraction of a pixel on a wide screen: the narrow
+    rules drop them instead. A line with no note, or with nothing but a note, is left as it is.
+
+    `code-notes-wide` and `code-notes-narrow` are for the one sentence in the text that says
+    where the notes are: the first shows from 768 px up, the second below it. */
+const html: string = await Astro.slots.render('default');
+const NOTE = /^(.*)<span (style="color:var\(--astro-code-token-comment\)">\s*\/\/.*<\/span>)$/;
+const words = (markup: string) => markup.replace(/<[^>]*>/g, '');
+const out = html
+  .replace('<pre class="', '<pre class="code-notes ')
+  .replace(/<span class="line">(.*)<\/span>(?=$|<\/code>)/gm, (whole: string, inner: string) => {
+    const found = inner.match(NOTE);
+    if (!found || !words(found[1]).trim()) return whole;
+    const [, code, note] = found;
+    const indent = words(code).match(/^ */)![0].length;   // the note starts under its line's first letter
+    return `<span class="line has-note" style="--indent:${indent}"><span class="code-part">${code}</span><span class="code-note" ${note}</span>`;
+  });
+---
+<Fragment set:html={out} />
+
+<style is:global>
+  /* Narrow screens only: nothing in this block applies from 768 px up. */
+  @media (max-width: 47.99rem) {
+    /* Each line becomes a row of its own, so the line feeds between them stop counting and an
+       empty line has to be given its height. */
+    pre.code-notes > code { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(1lh, auto); }
+    /* The note is written after its code and shown above it, wrapped to the width of the box
+       and without the spaces that stood in front of it, with its later lines set in under
+       its first word. */
+    pre.code-notes .has-note { display: flex; flex-direction: column-reverse; align-items: flex-start; margin-top: 0.35em; }
+    pre.code-notes .code-note { align-self: stretch; white-space: pre-line; padding-left: calc((var(--indent) + 3) * 1ch); text-indent: -3ch; }
+    .code-notes-wide { display: none; }
+  }
+  /* The narrow wording does not exist on a wide screen. */
+  @media not all and (max-width: 47.99rem) {
+    .code-notes-narrow { display: none; }
+  }
+</style>

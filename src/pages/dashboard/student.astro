@@ -12,7 +12,7 @@ import { PORTIONS } from '../../lib/lessons';
 
 const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[PORTIONS.length - 1];
 ---
-<Base title="Dashboard" noindex>
+<Base title="Dashboard" description="A student’s view in the HelpingHand classroom demo: progress through Lesson 1 and what is due next." noindex>
   <RoleGate role="student" />
   <PageHeader compact title={`Hi ${me.name}. Next up: ${next.label}.`}>
     <p class="meta mt-3">{me.className}</p>
@@ -46,7 +46,9 @@ const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[P
       <div class="panel mt-12 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p class="meta">After Lesson 1</p>
-          <p class="mt-1 font-semibold text-navy">Lesson 2 · Gears and managing multiple motors</p>
+          {/* Plain ink, not the navy of the links beside it: Lesson 2 is not written, so this
+              is not a link. */}
+          <p class="mt-1">Lesson 2 · Gears and managing multiple motors</p>
         </div>
         <span class="badge">Coming soon</span>
       </div>

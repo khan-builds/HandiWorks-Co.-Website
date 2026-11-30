@@ -14,7 +14,7 @@
     elements that are kept and moved, not made again. The keys are not eased: an arrow key on
     a slider or Enter on a button changes things at once. With "reduce motion" set, everything
     is at once, as it was before 2026-11-29. */
-import { STEPS, type Point, type Step } from './steps';
+import { CARRIAGE, FRAME, SEGMENT_1, SEGMENT_2, SEGMENT_3, STEPS, type Point, type Step } from './steps';
 import { fingerStep, litShare } from './finger';
 import { NO_TURN, SIDE_ON, extent, loadHand, startHandView, type Pose, type Shade } from '../hand/view';
 
@@ -157,7 +157,7 @@ function keep(group: Element, list: Mark[]) {
 }
 const n = (value: number) => String(Math.round(value * 100) / 100);
 const point = ([x, y]: Point) => `${n(x)},${n(-y)}`;
-let stageWidth = svg.clientWidth || 600;
+let stageWidth = svg.clientWidth || 600, stageHeight = svg.clientHeight || 400;
 function paint() {
   const step = steps[at];
   if (!step) return;
@@ -171,10 +171,14 @@ function paint() {
   for (const bar of d.bars) {
     const points = bar.points.map(point).join(' ');
     if (bar.faint) list.push(['polyline', { class: 'sim-frame', stroke: bar.colour, 'stroke-width': n(4 * k), 'stroke-dasharray': `${2 * k} ${9 * k}`, points }]);
-    // Under each bar goes a slightly wider navy line at low strength. The gold and the sky are
-    // light, and on the pale stage that line is what holds their edge.
-    else if (bar.closed) list.push(['polygon', { class: 'sim-under', 'stroke-width': n(9.5 * k), points }], ['polygon', { fill: bar.colour, 'fill-opacity': '0.3', stroke: bar.colour, 'stroke-width': n(7 * k), 'stroke-linejoin': 'round', points }]);
-    else list.push(['polyline', { class: 'sim-under', 'stroke-width': n(14.5 * k), points }], ['polyline', { fill: 'none', stroke: bar.colour, 'stroke-width': n(12 * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', points }]);
+    // What a lift carries: a box in the site's lime (the page's styles colour it).
+    else if (bar.load) list.push(['polygon', { class: 'sim-load', 'stroke-width': n(3 * k), 'stroke-linejoin': 'round', points }]);
+    // Under each bar goes a slightly wider line in the stage's navy. Where one bar crosses
+    // another, that line is the gap that keeps the two apart.
+    else if (bar.closed) list.push(['polygon', { class: 'sim-under', 'stroke-width': n(10 * k), points }], ['polygon', { fill: bar.colour, 'fill-opacity': '0.4', stroke: bar.colour, 'stroke-width': n(7 * k), 'stroke-linejoin': 'round', points }]);
+    // A rod is an outline: its colour, and inside it the stage's navy again.
+    else if (bar.hollow) list.push(['polyline', { class: 'sim-under', 'stroke-width': n(15.5 * k), points }], ['polyline', { fill: 'none', stroke: bar.colour, 'stroke-width': n(13 * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', points }], ['polyline', { class: 'sim-hollow', 'stroke-width': n(7.5 * k), points }]);
+    else list.push(['polyline', { class: 'sim-under', 'stroke-width': n(15 * k), points }], ['polyline', { fill: 'none', stroke: bar.colour, 'stroke-width': n(12 * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', points }]);
   }
   for (const [px, py] of d.joints) list.push(['circle', { class: 'sim-joint', cx: n(px), cy: n(-py), r: n(5 * k), 'stroke-width': n(2.5 * k) }]);
   for (const [px, py] of d.fixed) list.push(['circle', { class: 'sim-fixed', cx: n(px), cy: n(-py), r: n(8 * k) }], ['circle', { class: 'sim-fixed-eye', cx: n(px), cy: n(-py), r: n(2.6 * k) }]);
@@ -183,25 +187,56 @@ function paint() {
   handle.setAttribute('cy', n(-d.handle[1]));
   handle.setAttribute('r', n(15 * k));
   handle.setAttribute('stroke-width', n(2.5 * k));
-  // Labels keep one size on the screen, 13 px, however small the stage is.
-  const type = n(13 * (w / stageWidth));
-  keep(labels, (d.labels ?? []).map((label) => ['text', { class: 'sim-label', x: n(label.at[0]), y: n(-label.at[1]), 'font-size': type, 'text-anchor': label.anchor ?? 'start' }, label.text]));
+  // Labels keep one size on the screen, 13 px, however small the stage is. The window is fitted
+  // inside the stage, so one that is taller than the stage's 3 to 2 is scaled by its height.
+  const size = 13 / Math.min(stageWidth / w, stageHeight / h), type = n(size);
+  // A label that would cross the window's left or right edge is brought back inside it. On a
+  // phone's small stage a readout with its unit is a large share of the width. (A letter of
+  // the labels' font is about 0.61 of its size wide.)
+  const inside = (label: NonNullable<typeof d.labels>[number]) => {
+    const wide = label.text.length * 0.61 * size, anchor = label.anchor ?? 'start';
+    const left = label.at[0] - (anchor === 'middle' ? wide / 2 : anchor === 'end' ? wide : 0);
+    return label.at[0] + clamp(left, x + size / 2, Math.max(x + size / 2, x + w - size / 2 - wide)) - left;
+  };
+  keep(labels, (d.labels ?? []).map((label) => ['text', { class: 'sim-label', x: n(inside(label)), y: n(-label.at[1]), 'font-size': type, 'text-anchor': label.anchor ?? 'start' }, label.text]));
+  tell(range, inputs[at], step.input.text);
+  fill(range, inputs[at]);
+  if (step.setting && !step.setting.choices) { tell(settingRange, settings[at], step.setting.text); fill(settingRange, settings[at]); }
   if (at === FINGER && shares) paintFinger(input, shares);
 }
-new ResizeObserver(() => { stageWidth = svg.clientWidth || 600; paint(); }).observe(svg);
+new ResizeObserver(() => { stageWidth = svg.clientWidth || 600; stageHeight = svg.clientHeight || 400; paint(); }).observe(svg);
+/** A slider's value in words, for a screen reader: what the step says of it, or else the
+    number rounded (the sliders are not held to steps, so the bare value is a long decimal). */
+function tell(input: HTMLInputElement, value: number, text?: (value: number) => string) {
+  const words = text ? text(value) : String(Math.round(value));
+  if (input.getAttribute('aria-valuetext') !== words) input.setAttribute('aria-valuetext', words);
+}
+
+/** How far along its track a slider is, 0 to 1, for the page's styles: the track is filled up
+    to the thumb. */
+function fill(input: HTMLInputElement & { filled?: string }, value: number) {
+  const min = Number(input.min), max = Number(input.max);
+  const share = max > min ? String(Math.round(clamp((value - min) / (max - min), 0, 1) * 1000) / 1000) : '0';
+  if (input.filled !== share) input.style.setProperty('--share', (input.filled = share));
+}
 
 // ---- the real finger, beside its drawing in the last step ----
 const fingerBox = one<HTMLElement>('[data-three]');
 const fingerCanvas = one<HTMLCanvasElement>('[data-finger]');
 let finger: { draw(pose: Pose, yaw: number, pitch: number, tilt: number[], shade?: Shade): void } | null = null;
-const PALE: [number, number, number] = [0.86, 0.88, 0.92];
+// The 3D finger sits on the same navy as the drawing above it and wears the drawing's colours,
+// not the hand's own: each link the colour its bar has above, so the two read as one thing. A
+// rod cannot be an outline in 3D, so the rods are a sky deep enough to tell from the segments.
+const tone = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
+const ROD_3D = tone('#3f97d6'), UNLIT = tone('#34509a');
+const WEARS: Record<string, [number, number, number]> = { frame: tone(FRAME), carriage: tone(CARRIAGE), link: ROD_3D, P: tone(SEGMENT_1), Q: ROD_3D, S: tone(SEGMENT_2), R: ROD_3D, T: tone(SEGMENT_3) };
 function paintFinger(travel: number, shares: number[]) {
   if (!finger) return;
-  // The housing is the frame the two fixed pins sit in. A part that is not lit goes pale, and
-  // part way there while one stage fades into the next.
+  // The housing is the frame the two fixed pins sit in. A part that is not lit sinks toward the
+  // stage's navy, and part way there while one stage fades into the next.
   const shade: Shade = (part) => {
-    const share = litShare(part.endsWith(':module') ? 'frame' : part.split(':')[1], shares);
-    return share >= 1 ? undefined : [PALE[0], PALE[1], PALE[2], 1 - share];
+    const link = part.endsWith(':module') ? 'frame' : part.split(':')[1], lit = litShare(link, shares), own = WEARS[link] ?? WEARS.frame;
+    return [UNLIT[0] + (own[0] - UNLIT[0]) * lit, UNLIT[1] + (own[1] - UNLIT[1]) * lit, UNLIT[2] + (own[2] - UNLIT[2]) * lit];
   };
   finger.draw({ fingers: [0, 0, travel / 100, 0], thumbCurl: 0, thumbSwing: 0 }, 0.34, -0.2, NO_TURN, shade);
 }
@@ -220,11 +255,12 @@ function enter(el: Element, { delay = 0, rise = 6, time = 220 } = {}) {
 // ---- moving it: the pointer, the slider, Play ----
 const range = one<HTMLInputElement>('[data-input]');
 const playButton = one<HTMLButtonElement>('[data-play]');
+const playLabel = one<HTMLElement>('[data-play-label]');
 function play(on: boolean) {
   const step = steps[at];
   if (on === playing || (on && !step)) return;
   playing = on;
-  playButton.textContent = on ? 'Pause' : 'Play';
+  playLabel.textContent = on ? 'Pause' : 'Play';
   playButton.setAttribute('aria-pressed', String(on));
   if (on && step) {
     coast = 0;
@@ -379,7 +415,7 @@ function showQuestion(step: Step) {
         button.classList.add('is-wrong');
         // A small shake of the head. It can be pressed again at once, and starts again cleanly.
         if (!calm.matches) button.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 240, easing: EASE_OUT });
-        say('Not that one. Move it again and watch: ' + step.notice.charAt(0).toLowerCase() + step.notice.slice(1));
+        say('Not that one. ' + (step.question.hint ?? 'Move it again and watch: ' + step.notice.charAt(0).toLowerCase() + step.notice.slice(1)));
       }
     });
     return button;
@@ -397,10 +433,12 @@ const tabs = all<HTMLButtonElement>('[data-step]');
 const stepsRow = one<HTMLElement>('.sim-steps');
 const count = one<HTMLElement>('[data-count]');
 const title = one<HTMLElement>('[data-title]');
+const todo = one<HTMLElement>('[data-do]');
 const body = one<HTMLElement>('[data-body]');
 const notice = one<HTMLElement>('[data-notice]');
 const back = one<HTMLButtonElement>('[data-back]');
 const next = one<HTMLButtonElement>('[data-next]');
+const onward = all<HTMLElement>('[data-onward]');
 const waiting = one<HTMLElement>('[data-waiting]');
 const live = one<HTMLElement>('[data-live]');
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -413,10 +451,25 @@ function showProgress() {
   const total = done.filter(Boolean).length;
   one('[data-total]').textContent = total === done.length ? `All ${COUNT[total] ?? total} answered.` : `${total} of ${done.length} answered`;
 }
+/** Bring the row of step numbers to just under the nav, from wherever the page is. */
+const navRow = document.querySelector('.site-nav-row');
+function toRow(smooth: boolean) {
+  const by = stepsRow.getBoundingClientRect().top - ((navRow?.getBoundingClientRect().bottom ?? 0) + 16);
+  if (Math.abs(by) > 1) scrollBy({ top: by, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
+}
+/** The reader asked for a step: Next, Back, a number, or an address that names one. The step
+    is read from its top, so its numbers go to just under the nav and its title takes the
+    focus, which is also where a screen reader starts reading. */
+function arrive(smooth: boolean) {
+  toRow(smooth);
+  title.focus({ preventScroll: true });
+}
 /** Open a step. `lively` is for a step opened with the pointer, or by the page as it loads:
     its words and its machine come in with a short fade, and a machine seen for the first time
-    glides into place, which shows what moves. A step opened from the keyboard is there at once. */
-function show(to: number, lively = false) {
+    glides into place, which shows what moves. A step opened from the keyboard is there at once.
+    `asked` is false when the page opens a step by itself: as it loads, or when the finger's
+    data comes in. */
+function show(to: number, lively = false, asked = true) {
   hush();
   lagIn.x = lagIn.v = lagSet.x = lagSet.v = 0;
   steady = false;
@@ -425,18 +478,22 @@ function show(to: number, lively = false) {
   lagMix = (step?.setting?.choices ?? []).map(() => ({ x: 0, v: 0 }));
   count.textContent = `Step ${at + 1} of ${steps.length}`;
   back.disabled = at === 0;
-  next.disabled = at === steps.length - 1;
+  // The last step has no next one. In its place is the way on: Lesson 1, or For teachers.
+  const last = at === steps.length - 1;
+  next.hidden = last;
+  for (const link of onward) link.hidden = !last;
   fingerBox.hidden = at !== FINGER;
   live.hidden = !step;
   waiting.hidden = !!step;
   showProgress();
-  // Pressing "Next step" at the foot of one step should not leave the reader at the foot of the next.
-  if (stepsRow.getBoundingClientRect().top < Math.max(0, document.querySelector('.site-nav')?.getBoundingClientRect().bottom ?? 0)) stepsRow.scrollIntoView({ behavior: lively && !calm.matches ? 'smooth' : 'auto', block: 'start' });
+  todo.hidden = !step;
   if (!step) {
     title.textContent = tabs[at].dataset.name ?? '';
+    if (asked) arrive(lively);
     return;
   }
   title.textContent = step.title;
+  todo.textContent = step.todo;
   body.replaceChildren(...step.body.map((text) => Object.assign(document.createElement('p'), { textContent: text })));
   notice.textContent = step.notice;
   one('[data-input-label]').textContent = step.input.label;
@@ -478,14 +535,24 @@ function show(to: number, lively = false) {
     enter(title);
     enter(live, { delay: 40 });
   }
+  // Pressing "Next step" at the foot of one step should not leave the reader at the foot of the next.
+  if (asked) arrive(lively);
 }
 tabs.forEach((tab, i) => tab.addEventListener('click', (e) => show(i, e.detail > 0)));
 back.addEventListener('click', (e) => show(at - 1, e.detail > 0));
 next.addEventListener('click', (e) => show(at + 1, e.detail > 0));
 
 // A link can name its step: .../simulator/#step-3 opens "A four-bar". Lesson 1's "Change it" does.
-const named = Number(/^#step-(\d+)$/.exec(location.hash)?.[1] ?? 1);
-show(named >= 1 && named <= steps.length ? named - 1 : 0, true);
+const named = Number(/^#step-(\d+)$/.exec(location.hash)?.[1] ?? 0), linked = named >= 1 && named <= steps.length;
+show(linked ? named - 1 : 0, true, false);
+if (linked) {
+  // An address that names a step opens on the step, not on the page's header. Nothing has been
+  // seen yet, so the page does not glide there. If the font arrives after that and moves the
+  // row, it is put back, unless the reader has scrolled meanwhile.
+  arrive(false);
+  const placed = scrollY;
+  document.fonts.ready.then(() => { if (Math.abs(scrollY - placed) < 2) toRow(false); });
+}
 root.dataset.ready = 'steps';
 
 // The last step needs the hand's own data: its tables for the drawing, its parts for the picture.
@@ -497,7 +564,7 @@ loadHand(root.dataset.handData!).then(({ info, data }) => {
   if (!view) one('[data-three-note]').textContent = 'This browser could not draw the 3D finger. The drawing above is the same finger.';
   else one<HTMLElement>('[data-three-note]').hidden = true;
   root.dataset.ready = 'all';
-  if (at === FINGER) show(FINGER, true);
+  if (at === FINGER) show(FINGER, true, false);
 }).catch((error: Error) => {
   waiting.textContent = 'The finger could not be loaded, so this step is missing. ' + (error.message.startsWith('The CAD') ? error.message + '.' : '');
   root.dataset.ready = 'failed';

@@ -54,10 +54,11 @@ export const studentPersona = {
     { title: 'Lesson 1 · Hardware', due: 'in 6 days', path: '/lessons/beginner/01-finger-module/hardware/' },
     { title: 'Lesson 1 · Software', due: 'in 11 days', path: '/lessons/beginner/01-finger-module/software/' },
   ],
+  /* Only pages a student can read. A third bookmark, Lesson 2, went on 2026-11-29: its page
+     says only "Coming soon". */
   bookmarks: [
     { title: 'Lesson 1 · CAD', path: '/lessons/beginner/01-finger-module/cad/' },
     { title: 'Lesson 1 · Hardware', path: '/lessons/beginner/01-finger-module/hardware/' },
-    { title: 'Lesson 2 · Gears and managing multiple motors', path: '/lessons/beginner/02-gears-and-motors/' },
   ],
 };
 

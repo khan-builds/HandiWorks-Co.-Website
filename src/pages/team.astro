@@ -30,7 +30,7 @@ const nextSteps = [
     <SectionLabel>The team</SectionLabel>
     <div class="split">
       <div>
-        <p class="statement">Founded at NYU Tandon, 2026, as a <span class="whitespace-nowrap">Semester-Long</span> Design Project.</p>
+        <p class="statement">Founded at NYU Tandon, 2026, as a <span class="whitespace-nowrap">semester-long</span> design project.</p>
         <p class="measure mt-5">HelpingHand started as the answer to a simple question: why does learning robotics cost so much, and why is it taught as three separate subjects?</p>
       </div>
       <ul class="border-t border-navy">
@@ -43,10 +43,14 @@ const nextSteps = [
               <div>
                 <h3 class="text-lead">{m.name}</h3>
                 <p class="font-semibold">{m.role}</p>
+                {/* What the person made, in one line (src/lib/team.ts says where each comes from). */}
+                {m.made && <p class="mt-1 text-small text-rule">{m.made}</p>}
                 {m.bio && <p class="measure mt-1 text-small text-rule">{m.bio}</p>}
               </div>
-              {/* A narrow column breaks the address at the @ before it breaks anywhere else. */}
-              <p class="text-small"><a class="link [overflow-wrap:anywhere]" href={`mailto:${m.email}`}>{m.email.split('@')[0]}<wbr />@{m.email.split('@')[1]}</a></p>
+              {/* A narrow column breaks the address at the @ before it breaks anywhere else.
+                  Beside the name it keeps its one line (`sm:shrink-0`), and the line about what
+                  the person made wraps instead. */}
+              <p class="text-small sm:shrink-0"><a class="link [overflow-wrap:anywhere]" href={`mailto:${m.email}`}>{m.email.split('@')[0]}<wbr />@{m.email.split('@')[1]}</a></p>
             </div>
           </li>
         ))}
