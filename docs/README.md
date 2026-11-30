@@ -40,7 +40,14 @@ Problem. `main` had not changed since pull request 6, so nothing of a teammate's
 overwritten. What the "Deploy site" run and the live site showed is in that pull request's
 conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/7>. Paragraphs
 further down that say a commit "is not in `main`" were written before this merge and are
-true of their own day only. Work done after the thirty-fourth commit is not in `main`.
+true of their own day only.
+
+**The branch was merged into `main` once more that night, as pull request 8.** Lingbo said
+"push and merge it all with main" and, asked whether that took in another session's new
+simulator step, which they had not yet seen, chose to leave it out. Pull request 8 carries
+two commits, the thirty-fifth and the thirty-sixth: the small finger under the homepage's
+words traced from the CAD, and the "Student dashboard" renamed "Dashboard". Work done after
+the thirty-sixth commit is not in `main`.
 
 ### On GitHub
 
@@ -251,11 +258,23 @@ the CAD's finger, and then said "push it". The name is Claude's. It is the entry
 the merge: the small finger" under [Design changes](#design-changes). It changes
 `index.html` (the drawing, two style rules and two comments), adds
 `scripts/finger_outline.py`, which makes the drawing, and changes this file and the root
-`README.md`. GitHub's `LZ-C5.2` ends at it, and it is not in `main`. Another session's
+`README.md`. It went into `main` with pull request 8. Another session's
 change to the simulator was in the working folder at the time and was left out, one word
 of `index.html` included. `dist/` in the working folder at 20:38, the 23 `home-*` pictures
 taken at 20:39 and the offline copy `cad-finger.zip` were built from it before the
 commit.
+
+**The thirty-sixth commit, made, pushed and merged after that, is the "Student dashboard"
+renamed "Dashboard"**: "Call the student dashboard just Dashboard". Lingbo asked for the
+rename and then said "push and merge it all with main". The name is Claude's. It is the
+entry "after that" under [Design changes](#design-changes): one line each in
+`src/components/Nav.astro`, `index.html`, `src/pages/dashboard/student.astro` and
+`src/pages/signin.astro`, and this file. GitHub's `LZ-C5.2` ends at it, and it is the last
+commit in `main` after pull request 8. Another session's simulator step was in the working
+folder and was left out, because Lingbo had not seen it: the committed homepage says "Six
+short steps" and the committed dashboard page "Six steps", where the working folder's
+files said "Seven". It was built and checked in a private copy of the folder; `dist/` and
+the pictures in the working folder at the time held the simulator step as well.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -798,6 +817,34 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-29, after that: the "Student dashboard" is called "Dashboard"
+
+Lingbo: "rename "student dashboard" to just "dashboard"". Three places on the site showed
+that name, and all three changed:
+
+| Where | Before | Now |
+|---|---|---|
+| The nav's button, once a visitor is in the classroom demo as a student (on every page; Home has its own copy of the line) | "Student dashboard" | "Dashboard" |
+| The browser tab on that page | "Student dashboard · HelpingHand" | "Dashboard · HelpingHand" |
+| The hint on the classroom demo's front door, when a visitor is sent there by that page | "Pick the student role to open the student dashboard." | "Pick the student role to open the dashboard." |
+
+The files are `src/components/Nav.astro`, `index.html`, `src/pages/dashboard/student.astro`
+and `src/pages/signin.astro`, one line each. Built in a private copy, no built file says
+"Student dashboard" any more, and the two dashboards were photographed at 1440 and 390 px:
+a student's nav button says "Dashboard", a teacher's still says "Teacher dashboard".
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The teacher's stays "Teacher dashboard" | It was not asked for, and two pages both called "Dashboard" could not be told apart in the nav | Renaming both |
+| The page's address stays `/dashboard/student/` | A name was asked for; a new address would break every link to the page | `/dashboard/` |
+| This file still says "the student dashboard" where it tells the two pages apart | It is a description there, not the page's name | Rewording twenty passages of the record |
+
+Not changed: `HOW-TO-OPEN.txt` in the offline copies still lists "student dashboard" in the
+demo path. It is the thirty-sixth commit and went into `main` with pull request 8 the same
+night.
+
 ### 2026-11-29, after the merge: the small finger under the homepage's words traced from the CAD
 
 Lingbo: "make the finger in the design for the home page look more like the outline of the
@@ -856,8 +903,8 @@ parts lit), `words-column-before-and-now.png`, `first-screen-1440.png` and
 | The parts are filled shapes | A part has to look reached or not reached at 32 px tall | Lines only, which is closer to "outline" and too faint at this size |
 | It is shown 200 px wide | The CAD's outline has finer parts than the hand-drawn one had: the slot in the housing and the thin bars need the room | Keeping the old 152 px |
 
-**Not done.** Seen as frames from headless Chrome only. It is not in `main`: it was made
-after the merge of pull request 7, and is the thirty-fifth commit, on `LZ-C5.2` only.
+**Not done.** Seen as frames from headless Chrome only. It was made after the merge of
+pull request 7, is the thirty-fifth commit, and went into `main` with pull request 8.
 
 ### 2026-11-29, after the last push: VEX's price, who its kit is for and the cost to go further
 

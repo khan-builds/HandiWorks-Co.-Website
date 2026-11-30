@@ -432,7 +432,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
         try { role = localStorage.getItem('hh-role'); } catch {}
         const auth = document.getElementById('nav-auth');
         if (role === 'student' || role === 'teacher') {
-          auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Student dashboard';
+          auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
           auth.href = `dashboard/${role}/`;
           document.getElementById('nav-switch').hidden = false;
         }
