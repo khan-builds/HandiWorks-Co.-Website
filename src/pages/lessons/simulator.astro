@@ -1,21 +1,22 @@
 ---
 /** The simulator: six guided steps for Lesson 1, from a see-saw to the finger of the hand.
-    Reached from the student dashboard. A demo, and the page says so. The steps are in
+    A page of the Lessons section since 2026-11-29 (it was a page of the student dashboard, and
+    opened only for someone in the classroom demo). Anyone can open it now, and the Lessons
+    page lists its six steps. A demo, and the page says so. The steps are in
     src/scripts/sim/steps.ts and finger.ts; what the page does is in src/scripts/sim/sim.ts. */
-import Base from '../../../layouts/BaseLayout.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-import RoleGate from '../../../components/RoleGate.astro';
-import { p, asset } from '../../../lib/url';
-import { STEPS } from '../../../scripts/sim/steps';
-import { FINGER_TITLE } from '../../../scripts/sim/finger';
+import Base from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { p, asset } from '../../lib/url';
+import { LESSONS_HOME } from '../../lib/lessons';
+import { STEPS } from '../../scripts/sim/steps';
+import { FINGER_TITLE } from '../../scripts/sim/finger';
 
 const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
 ---
-<Base title="Simulator" description="Six guided steps from a see-saw to the finger of the HelpingHand hand. A demo." noindex>
-  <RoleGate role="student" />
+<Base title="Simulator" description="Six guided steps from a see-saw to the finger of the HelpingHand hand. A demo that runs in the browser, with no kit needed.">
   <PageHeader compact title="Simulator">
     <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
-      <a href={p('/dashboard/student/')}>Student dashboard</a> <span class="mx-1" aria-hidden="true">/</span> Simulator
+      <a href={p(LESSONS_HOME)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span> Simulator
     </nav>
     <p class="meta mt-4 flex max-w-3xl flex-wrap items-baseline gap-x-3 gap-y-2">
       <span class="badge">Demo</span>
@@ -84,7 +85,7 @@ const titles = [...STEPS.map((step) => step.title), FINGER_TITLE];
 </Base>
 
 <script>
-  import '../../../scripts/sim/sim.ts';
+  import '../../scripts/sim/sim.ts';
 </script>
 
 <style is:global>

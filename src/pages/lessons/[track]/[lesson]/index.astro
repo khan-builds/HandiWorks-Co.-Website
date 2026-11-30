@@ -7,7 +7,7 @@ import Arrow from '../../../../components/Arrow.astro';
 import ModelViewer from '../../../../components/ModelViewer.astro';
 import MaterialsList from '../../../../components/MaterialsList.astro';
 import { p } from '../../../../lib/url';
-import { DEMO_LABEL, PORTIONS, TRACKS, hasOwnPage, splitLessonId } from '../../../../lib/lessons';
+import { DEMO_LABEL, PORTIONS, hasOwnPage, splitLessonId } from '../../../../lib/lessons';
 
 export async function getStaticPaths() {
   // A lesson with nothing written yet is one row on the lessons page and has no page here.
@@ -29,7 +29,7 @@ const base = `/lessons/${track}/${slug}`;
 <Base title={entry.data.title} description={entry.data.summary}>
   <PageHeader title={entry.data.title} lede={entry.data.summary}>
     <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
-      <a href={p(`/lessons/${track}/`)}>{TRACKS[track].label}</a> <span class="mx-1" aria-hidden="true">/</span> Lesson {entry.data.number}
+      <a href={p(`/lessons/${track}/`)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span> Lesson {entry.data.number}
     </nav>
     <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
       {!live && <span class="badge">Coming soon</span>}

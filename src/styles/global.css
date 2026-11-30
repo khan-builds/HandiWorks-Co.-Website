@@ -191,6 +191,34 @@
   .rows > * > :first-child { font-weight: 600; }
   .rows > * > :last-child { max-width: 34.5rem; color: var(--color-rule); }
   @media (min-width: 48rem) { .rows > * { grid-template-columns: var(--rows-name, 12rem) minmax(0, 1fr); } }
+
+  /* ---------- The front page of a section (Lessons) ----------
+     `jump` is the page's contents, under its title: a link down to each section and one fact
+     about it. Every link is underlined and its arrow points down the page. */
+  .jump { margin-top: 2.25rem; max-width: 42rem; }
+  .jump-label { font-size: var(--t-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-navy-soft); }
+  .jump ul { display: grid; margin-top: 0.75rem; border-top: 1px solid var(--navy-line); }
+  .jump a { display: grid; gap: 0.25rem; padding: 0.75rem 0; border-bottom: 1px solid var(--navy-line); }
+  .jump-name { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--color-white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .jump a:hover .jump-name { text-decoration-thickness: 2px; }
+  .jump-fact { font-size: var(--t-small); line-height: 1.4; color: var(--on-navy-soft); }
+  @media (min-width: 40rem) {
+    .jump ul { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .jump li + li { border-left: 1px solid var(--navy-line); }
+    .jump a { height: 100%; align-content: start; padding: 0.875rem 1.25rem 0.25rem; border-bottom: 0; }
+    .jump li:first-child a { padding-left: 0; }
+  }
+  /* Every lesson in one numbered list. A lesson is a row in the two columns of `split`: its
+     number, title, state and way in on the left, what it covers and its parts on the right. */
+  .lesson-list > li { padding: 1.75rem 0; border-bottom: 1px solid var(--color-edge); }
+  .lesson-list > li:first-child { padding-top: 0.5rem; }
+  .lesson-num { display: block; font-size: var(--t-body); font-weight: 600; line-height: 1.4; color: var(--color-ink); }
+  /* What is inside a lesson or the simulator: numbered lines, each one a link, with a fact
+     at the end of the line where there is one. */
+  .contents-list { border-top: 1px solid var(--color-navy); counter-reset: line; }
+  .contents-list > li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: center; gap: 0 0.875rem; padding: 0.625rem 0; border-bottom: 1px solid var(--color-edge); counter-increment: line; }
+  .contents-list > li::before { content: counter(line); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: var(--part, var(--color-navy)); color: var(--part-ink, var(--color-white)); font-size: var(--t-small); font-weight: 600; line-height: 1; }
+  .contents-list a { font-weight: 600; }
   .band .section-label > span { background: var(--color-white); color: var(--color-navy); }
   .band .section-label::after { background: var(--navy-line); }
 
@@ -447,6 +475,8 @@
   .footer-links { margin-top: 0.875rem; display: grid; gap: 0.5rem; }
   .footer-links a { color: var(--color-white); text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 160ms; overflow-wrap: anywhere; }
   .footer-links a:hover { text-decoration-color: currentColor; }
+  /* Pages inside a section, set in under it. */
+  .footer-links ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; padding-left: 1rem; border-left: 1px solid var(--navy-line); }
   .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.125rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-soft); }
   @media (min-width: 48rem) {
     .footer-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }

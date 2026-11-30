@@ -2,20 +2,21 @@
 /** For teachers: the page a teacher or a school buyer needs before anything else. It gathers
     what the rest of the site already says (class time from Lesson 1, the cost table, what a
     classroom needs, the classroom demo) and adds nothing of its own: every fact here is read
-    from the same data the other pages use. Added 2026-11-24.
+    from the same data the other pages use. Added 2026-11-24. A page of the Lessons section
+    since 2026-11-29 (/lessons/teachers/): the Lessons page lists its five sections.
     Not here because the team has not decided or sent them: a grade band and standards, how a
     school gets a kit and on what terms, a photo or a video of a printed hand. They are listed
     in docs/README.md under "Who owes what". */
 import { getCollection } from 'astro:content';
-import Base from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import SectionLabel from '../components/SectionLabel.astro';
-import ProcessRail from '../components/ProcessRail.astro';
-import Arrow from '../components/Arrow.astro';
-import { p, asset, demo, KIT_REQUEST } from '../lib/url';
-import { PORTIONS } from '../lib/lessons';
-import { options, costTotals, about } from '../data/compare';
-import { needs, CLASS_SIZE, GROUP } from '../data/kit';
+import Base from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import ProcessRail from '../../components/ProcessRail.astro';
+import Arrow from '../../components/Arrow.astro';
+import { p, asset, demo, KIT_REQUEST } from '../../lib/url';
+import { LESSONS_HOME, PORTIONS } from '../../lib/lessons';
+import { options, costTotals, about } from '../../data/compare';
+import { needs, CLASS_SIZE, GROUP } from '../../data/kit';
 
 const LESSON_1 = 'beginner/01-finger-module';
 const parts = await getCollection('portions', (e) => e.id.startsWith(LESSON_1 + '/'));
@@ -42,6 +43,9 @@ const questions = [
 ---
 <Base title="For teachers" description="HelpingHand in a classroom: how a lesson runs, what a class set costs, what you need, and a demo of the teacher view.">
   <PageHeader title="HelpingHand in your classroom." lede="How a lesson runs, what a class set costs, what you need, and how to see it for yourself.">
+    <nav slot="crumbs" class="crumbs" aria-label="Breadcrumb">
+      <a href={p(LESSONS_HOME)}>Lessons</a> <span class="mx-1" aria-hidden="true">/</span> For teachers
+    </nav>
     <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
       <span class="badge">Prototype</span>
       <span>Not yet used in a classroom.</span>
@@ -60,7 +64,7 @@ const questions = [
     <ProcessRail steps={steps} class="mt-10" />
     <div class="mt-10 flex flex-wrap gap-3">
       <a class="btn btn-primary" href={p('/lessons/beginner/01-finger-module/')}>Open Lesson 1 <Arrow /></a>
-      <a class="btn btn-secondary" href={demo('student', '/dashboard/student/simulator/')}>Try the simulator</a>
+      <a class="btn btn-secondary" href={p('/lessons/simulator/')}>Try the simulator</a>
     </div>
   </section>
 
@@ -132,7 +136,7 @@ const questions = [
       <div>
         <h3 class="text-lead">The simulator</h3>
         <p class="mt-2 text-rule">What a student does before the kit is on the table: six steps, from a see-saw to the finger.</p>
-        <a class="btn btn-secondary mt-5" href={demo('student', '/dashboard/student/simulator/')}>Try the simulator</a>
+        <a class="btn btn-secondary mt-5" href={p('/lessons/simulator/')}>Try the simulator</a>
       </div>
     </div>
   </section>

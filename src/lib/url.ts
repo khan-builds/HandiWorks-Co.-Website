@@ -30,6 +30,6 @@ export const mailto = (subject: string, to: string = CONTACT_EMAILS, body?: stri
 export const KIT_REQUEST = mailto('HelpingHand kit request', CONTACT_EMAILS, 'School or group:\nGrade or ages:\nNumber of students:\n\nWhat we would like to do with HelpingHand:\n');
 
 /** Into the classroom demo in one click: /signin/ sets the role and goes straight on.
-    `to` is a page inside the site, for example '/dashboard/student/simulator/'. */
+    `to` is a page inside the site, for example '/lessons/beginner/01-finger-module/software/'. */
 export const demo = (role: 'teacher' | 'student', to?: string) =>
   p('/signin/') + `?as=${role}` + (to ? `&to=${encodeURIComponent(to)}` : '');

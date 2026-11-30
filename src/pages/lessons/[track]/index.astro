@@ -1,9 +1,19 @@
 ---
-/** The lessons of one track. A lesson that can be read is shown whole: what it is, its three
-    parts with their minutes, and the two ways in (the lesson, and the simulator, which needs
-    no kit). Lessons that are not written yet are one plain row each under "Coming next", not
-    a card apiece, and a track with nothing to read gets no page at all: the intermediate
-    track is one sentence here until its first lesson exists. */
+/** The Lessons page: the front of the Lessons section, which since 2026-11-29 holds the
+    Simulator and For teachers too (Lingbo: "move the simulator and for teachers into the
+    lessons section and update the structure of the lessons page to follow in the style of
+    vitaly freedman"). Its order is the order of Vitaly Friedman's own course page
+    (smart-interface-design-patterns.com): a title, a list of what is on the page with a
+    link down to each, then every lesson in one numbered list in one format (number, title,
+    what it covers, how long, and "Coming soon" on the ones not out yet), then what else
+    comes with it.
+
+    Three sections, one layout: on the left what the thing is and the one way in, on the
+    right a ruled list of what is inside it, where every line is a link. Nothing opens on
+    hover and nothing is folded away.
+
+    A track with nothing to read gets no page at all: the intermediate track is one sentence
+    here until its first lesson exists. */
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
@@ -12,6 +22,10 @@ import TrackSelector from '../../../components/TrackSelector.astro';
 import Arrow from '../../../components/Arrow.astro';
 import { p, asset, demo } from '../../../lib/url';
 import { DEMO_LABEL, PORTIONS, TRACKS, splitLessonId, type TrackKey } from '../../../lib/lessons';
+import { STEPS } from '../../../scripts/sim/steps';
+import { FINGER_TITLE } from '../../../scripts/sim/finger';
+import { costTotals, about } from '../../../data/compare';
+import { CLASS_SIZE, GROUP } from '../../../data/kit';
 
 // A track gets a page once it has a lesson to read. (getStaticPaths runs on its own and sees
 // only the imports, so the same test is written again below it.)
@@ -26,78 +40,130 @@ const all = await getCollection('lessons');
 const tracks = (Object.keys(TRACKS) as TrackKey[]).filter((t) => all.some((l) => l.data.track === t && l.data.status === 'published'));
 const lessons = all.filter((l) => l.data.track === track).sort((a, b) => a.data.number - b.data.number);
 const ready = lessons.filter((l) => l.data.status === 'published');
-const coming = lessons.filter((l) => l.data.status !== 'published');
 const portions = await getCollection('portions');
 const partsOf = (id: string) => PORTIONS.map((pt) => ({ pt, part: portions.find((x) => x.id === `${id}/${pt.key}`) }));
 const minutesOf = (id: string) => portions.filter((x) => x.id.startsWith(id + '/')).reduce((n, x) => n + x.data.durationMinutes, 0);
 const href = (id: string) => { const { track: t, slug } = splitLessonId(id); return `/lessons/${t}/${slug}`; };
 const untitled = (l: (typeof lessons)[number]) => l.data.title === `Lesson ${l.data.number}`;
+
+const simSteps = [...STEPS.map((step) => step.title), FINGER_TITLE];
+const SIM = '/lessons/simulator/';
+
+/* For teachers, as its own five sections: the names are that page's labels, word for word,
+   and each line is a fact that page gives, read from the same data. */
+const TEACHERS = '/lessons/teachers/';
+const first = ready[0];
+const classSet = about(costTotals().total * (CLASS_SIZE / GROUP), true);
+const forTeachers = [
+  { id: 'class', name: 'In class', fact: first ? `Lesson ${first.data.number} is about ${minutesOf(first.id)} minutes, in three class sessions.` : 'Every lesson has three parts. Each part is one class session.' },
+  { id: 'cost', name: 'What it costs', fact: `${classSet} in parts for a class of ${CLASS_SIZE}.` },
+  { id: 'need', name: 'What you need', fact: 'A 3D printer, a computer, and hex keys.' },
+  { id: 'demo', name: 'See it for yourself', fact: 'The teacher view of a made-up class of 20, and a lesson with its teacher notes.' },
+  { id: 'questions', name: 'Questions', fact: 'Ages, coding, broken parts, and whether you can buy one today.' },
+];
+
+const contents = [
+  { id: 'lessons', name: 'Lessons', fact: `${ready.length} of ${lessons.length} ready to open` },
+  { id: 'simulator', name: 'Simulator', fact: `${simSteps.length} steps, no kit needed` },
+  { id: 'teachers', name: 'For teachers', fact: 'Class time and cost' },
+];
 ---
-<Base title={TRACKS[track].label} description="HelpingHand lessons. Every lesson has three parts: CAD, hardware and software.">
+<Base title={tracks.length > 1 ? TRACKS[track].label : 'Lessons'} description="HelpingHand lessons, the simulator, and what a teacher needs to run them. Every lesson has three parts: CAD, hardware and software.">
   <PageHeader title="Design it. Wire it. Program it." lede={TRACKS[track].tagline}>
     {tracks.length > 1 && <div class="mt-8"><TrackSelector current={track} /></div>}
+    <nav class="jump" aria-labelledby="jump-label">
+      <p class="jump-label" id="jump-label">On this page</p>
+      <ul>
+        {contents.map((c) => (
+          <li>
+            <a href={`#${c.id}`}><span class="jump-name">{c.name} <Arrow dir="down" /></span><span class="jump-fact">{c.fact}</span></a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     {/* A still of the Final v3 finger, rendered from public/models by scripts/model-stills.mjs. */}
     <img slot="aside" class="hidden w-[24rem] max-w-none lg:block" src={asset('/images/finger-final-v3.webp')} width="1040" height="266" alt="One finger module of the hand: a three-segment finger on a long motor housing" />
   </PageHeader>
 
-  {ready.map((l) => (
-    <section class="section">
-      <SectionLabel>Lesson {l.data.number}</SectionLabel>
-      <div class="split">
-        <div>
-          <h3 class="statement">{l.data.title}</h3>
-          <p class="measure mt-5">{l.data.summary}</p>
-          <p class="meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span class:list={['badge', l.data.reviewed && 'badge-live']}>{l.data.reviewed ? 'Live' : DEMO_LABEL}</span>
-            <span>3 parts{minutesOf(l.id) ? ` · about ${minutesOf(l.id)} minutes in all` : ''}</span>
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a class="btn btn-primary" href={p(`${href(l.id)}/`)}>Open Lesson {l.data.number} <Arrow /></a>
-            {l.data.number === 1 && <a class="btn btn-secondary" href={demo('student', '/dashboard/student/simulator/')}>Try it in the simulator</a>}
-          </div>
-          {l.data.number === 1 && <p class="meta mt-3">The simulator runs in the browser. No kit needed.</p>}
-        </div>
-        <ol class="numbered">
-          {partsOf(l.id).map(({ pt, part }) => (
-            <li data-part={pt.key} class:list={[part && 'transition-colors hover:bg-(--navy-tint)']}>
-              <h4 class="numbered-title">
-                {part ? <a class="after:absolute after:inset-0" href={p(`${href(l.id)}/${pt.key}/`)}>{pt.label}: {part.data.title}</a> : pt.label}
-              </h4>
-              <p class="mt-1">{pt.blurb}</p>
-              {part && <p class="mt-2">{part.data.durationMinutes} min</p>}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  ))}
+  <section class="section" id="lessons">
+    <SectionLabel>Lessons</SectionLabel>
+    <ol class="lesson-list">
+      {lessons.map((l) => {
+        const open = l.data.status === 'published';
+        const minutes = minutesOf(l.id);
+        return (
+          <li class="split">
+            <div>
+              <h3>
+                <span class="lesson-num">Lesson {l.data.number}</span>
+                {!untitled(l) && <span class:list={open ? 'statement mt-1 block' : 'mt-1 block text-lead font-bold text-navy'}>{l.data.title}</span>}
+              </h3>
+              <p class="meta mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                {open
+                  ? <span class:list={['badge', l.data.reviewed && 'badge-live']}>{l.data.reviewed ? 'Live' : DEMO_LABEL}</span>
+                  : <span class="badge">Coming soon</span>}
+                {open && <span>3 parts{minutes ? ` · about ${minutes} minutes in all` : ''}</span>}
+              </p>
+              {open && <a class="btn btn-primary mt-6" href={p(`${href(l.id)}/`)}>Open Lesson {l.data.number} <Arrow /></a>}
+            </div>
+            <div>
+              <p class="measure">{l.data.summary}</p>
+              {open && (
+                <ol class="contents-list mt-6">
+                  {partsOf(l.id).map(({ pt, part }) => (
+                    <li data-part={pt.key}>
+                      {part ? <a class="link" href={p(`${href(l.id)}/${pt.key}/`)}>{pt.label}: {part.data.title}</a> : <span>{pt.label}</span>}
+                      {part ? <span class="meta">{part.data.durationMinutes} min</span> : <span class="badge">Coming soon</span>}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    {track === 'beginner' && <p class="meta mt-5">After these, an intermediate track keeps the same three parts, with harder mechanisms.</p>}
+  </section>
 
-  {coming.length > 0 && (
-    <section class="section">
-      <SectionLabel>Coming next</SectionLabel>
-      <ul class="rows" style="--rows-name: 20rem">
-        {coming.map((l) => (
+  <section class="section" id="simulator">
+    <SectionLabel>Simulator</SectionLabel>
+    <div class="split">
+      <div>
+        <p class="statement">Six steps, from a <span class="whitespace-nowrap">see-saw</span> to the finger.</p>
+        <p class="measure mt-5">It runs in the browser, with no kit needed. Drag each one, then answer one question.</p>
+        <p class="meta mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span class="badge">Demo</span>
+          <span>A rough first version. Nothing is saved.</span>
+        </p>
+        <a class="btn btn-primary mt-6" href={p(SIM)}>Open the simulator <Arrow /></a>
+      </div>
+      <ol class="contents-list">
+        {simSteps.map((title, i) => (
+          <li><a class="link" href={p(`${SIM}#step-${i + 1}`)}>{title}</a></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="teachers">
+    <SectionLabel>For teachers</SectionLabel>
+    <div class="split">
+      <div>
+        <p class="statement">Every part comes with teacher notes: timing, common mistakes, and answers.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={p(TEACHERS)}>Open For teachers <Arrow /></a>
+          <a class="btn btn-secondary" href={demo('teacher')}>See the teacher view</a>
+        </div>
+      </div>
+      <ul class="rows" style="--rows-name: 11rem">
+        {forTeachers.map((t) => (
           <li>
-            <p>Lesson {l.data.number}{!untitled(l) && `: ${l.data.title}`}</p>
-            <p>{l.data.summary}</p>
+            <p><a class="link" href={p(`${TEACHERS}#${t.id}`)}>{t.name}</a></p>
+            <p>{t.fact}</p>
           </li>
         ))}
       </ul>
-      {track === 'beginner' && <p class="meta mt-5">After these, an intermediate track keeps the same three parts, with harder mechanisms.</p>}
-    </section>
-  )}
-
-  <section class="section">
-    <SectionLabel>Teaching it</SectionLabel>
-    <div class="split">
-      <p class="statement">Every part comes with teacher notes: timing, common mistakes, and answers.</p>
-      <div>
-        <p class="measure">The classroom demo shows a made-up class of 20: who has finished which part, and what is assigned.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-primary" href={demo('teacher')}>See the teacher view <Arrow /></a>
-          <a class="btn btn-secondary" href={p('/teachers/')}>For teachers</a>
-        </div>
-      </div>
     </div>
   </section>
 </Base>

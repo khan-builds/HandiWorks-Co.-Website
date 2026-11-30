@@ -17,7 +17,7 @@ import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import Stat from '../components/Stat.astro';
-import { p, demo } from '../lib/url';
+import { p } from '../lib/url';
 import { headline, sections, uncounted, notes, gap } from '../data/evidence';
 import { options, manual, research, guidance, market, strip, totals, GROUPS, LISTS, RATINGS, CHECKED, CONCEPT_COUNT, type Option, type Src, type Mark } from '../data/compare';
 import { LEFT, RIGHT, SHAPES, pose, trace } from '../scripts/problem/linkage';
@@ -131,7 +131,7 @@ const pt = (q: number[]) => q.map((v) => v.toFixed(1)).join(',');
             <circle class="duo-pin" data-pin-c cx={still.c[0].toFixed(1)} cy={still.c[1].toFixed(1)} r="4" />
             <circle class="duo-tip" data-tip cx={still.tip[0].toFixed(1)} cy={still.tip[1].toFixed(1)} r="6" />
           </svg>
-          <figcaption><strong>Change one bar.</strong> A different motion every time. <a class="link" href={demo('student', '/dashboard/student/simulator/')}>Try it in the simulator</a>.</figcaption>
+          <figcaption><strong>Change one bar.</strong> A different motion every time. <a class="link" href={p('/lessons/simulator/')}>Try it in the simulator</a>.</figcaption>
         </figure>
       </div>
     </div>

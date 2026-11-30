@@ -331,6 +331,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .footer-links { margin-top: 0.875rem; display: grid; gap: 0.5rem; }
 .footer-links a { color: var(--color-white); text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 160ms; overflow-wrap: anywhere; }
 .footer-links a:hover { text-decoration-color: currentColor; }
+.footer-links ul { display: grid; gap: 0.5rem; margin-top: 0.5rem; padding-left: 1rem; border-left: 1px solid var(--navy-line); }
 .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.125rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-soft); }
 @media (min-width: 48rem) {
   .footer-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
@@ -392,8 +393,6 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <a href="problem/" class="nav-link">The Problem</a>
             <a href="kit/" class="nav-link">The Kit</a>
             <a href="lessons/beginner/" class="nav-link">Lessons</a>
-            <a href="signin/?as=student&amp;to=%2Fdashboard%2Fstudent%2Fsimulator%2F" class="nav-link">Simulator</a>
-            <a href="teachers/" class="nav-link">For teachers</a>
             <a href="team/" class="nav-link">Team</a>
             <a id="nav-switch" href="signin/" class="nav-link" hidden>Switch role</a>
             <a id="nav-auth" href="signin/" class="btn btn-on-navy nav-cta">Classroom demo</a>
@@ -437,8 +436,8 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
                 <p class="scene-body">A robotic hand kit with lessons. Students ages 11 and up design it, wire it, and program it themselves. About $150 in parts for one hand.</p>
                 <div class="scene-actions">
                   <a class="btn btn-primary" href="kit/">See the kit</a>
-                  <a class="btn btn-secondary" href="teachers/">For teachers</a>
-                  <a class="scene-link" href="signin/?as=student&amp;to=%2Fdashboard%2Fstudent%2Fsimulator%2F">Try the simulator</a>
+                  <a class="btn btn-secondary" href="lessons/teachers/">For teachers</a>
+                  <a class="scene-link" href="lessons/simulator/">Try the simulator</a>
                 </div>
               </article>
               <article class="story-scene">
@@ -507,7 +506,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
             <h3>The simulator</h3>
             <p class="card-lead">For students.</p>
             <p>Six short steps, from a see-saw to the finger of the hand. Drag each one, then answer one question.</p>
-            <a class="btn btn-primary" href="signin/?as=student&amp;to=%2Fdashboard%2Fstudent%2Fsimulator%2F">Try the simulator</a>
+            <a class="btn btn-primary" href="lessons/simulator/">Try the simulator</a>
           </article>
           <article>
             <h3>The teacher view</h3>
@@ -526,7 +525,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
               Start learning
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="btn btn-secondary" href="teachers/">For teachers</a>
+            <a class="btn btn-secondary" href="lessons/teachers/">For teachers</a>
           </div>
         </div>
       </section>
@@ -1423,9 +1422,13 @@ window.addEventListener('resize',scheduleFinger);reduced.addEventListener('chang
             <ul class="footer-links">
               <li><a href="problem/">The Problem</a></li>
               <li><a href="kit/">The Kit</a></li>
-              <li><a href="lessons/beginner/">Lessons</a></li>
-              <li><a href="signin/?as=student&amp;to=%2Fdashboard%2Fstudent%2Fsimulator%2F">Simulator</a></li>
-              <li><a href="teachers/">For teachers</a></li>
+              <li>
+                <a href="lessons/beginner/">Lessons</a>
+                <ul>
+                  <li><a href="lessons/simulator/">Simulator</a></li>
+                  <li><a href="lessons/teachers/">For teachers</a></li>
+                </ul>
+              </li>
               <li><a href="team/">Team</a></li>
               <li><a href="signin/">Classroom demo</a></li>
             </ul>

@@ -14,6 +14,11 @@ export const TRACKS = {
 
 export type TrackKey = keyof typeof TRACKS;
 
+/** The Lessons page: where the nav's "Lessons" goes, and the first step of every breadcrumb
+    in the section (a lesson, a part, the Simulator, For teachers). It is the beginner track's
+    page while that is the only track with a lesson to read. */
+export const LESSONS_HOME = '/lessons/beginner/';
+
 export function splitLessonId(id: string): { track: TrackKey; slug: string } {
   const [track, slug] = id.split('/') as [TrackKey, string];
   return { track, slug };

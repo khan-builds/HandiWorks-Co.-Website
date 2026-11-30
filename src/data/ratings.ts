@@ -253,7 +253,7 @@ const mbot: Record<number, Rating[]> = {
 };
 
 // ---- HelpingHand, from this site as it stands ----
-const SIM = '/dashboard/student/simulator/';
+const SIM = '/lessons/simulator/';
 const L1 = '/lessons/beginner/01-finger-module/';
 const L1_CAD = '/lessons/beginner/01-finger-module/cad/';
 /* Explained: Lesson 1 and the Simulator's steps. Made by the student: what Lesson 1 has them

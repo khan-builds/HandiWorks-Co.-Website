@@ -7,7 +7,7 @@ import Arrow from '../components/Arrow.astro';
 /** The classroom demo's front door. The address is still /signin/ so old links keep working,
     but nothing here signs anyone in: it sets a role in this browser (localStorage, hh-role).
     A link can skip the choice: /signin/?as=teacher goes straight to the teacher dashboard,
-    and &to=/dashboard/student/simulator/ names another page inside the site (see demo() in
+    and &to=/lessons/beginner/01-finger-module/software/ names another page inside the site (see demo() in
     src/lib/url.ts). The homepage uses the same links, written by hand. */
 const roles = [
   { key: 'teacher', title: 'Explore as a teacher', body: 'A class, each student’s progress through Lesson 1, and what is assigned.' },
