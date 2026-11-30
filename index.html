@@ -20,8 +20,8 @@
    Three weights only, as on the poster: 400 for text, 600 for labels and small headings,
    700 for titles and the words that matter.
    Five sizes only, the --t- tokens below, plus 13px for the boxed labels. A rule that needs a
-   size takes one of those tokens. The one exception is the scroll story's own headings (the
-   hero title and the four scene headings), which are sized to the stage.
+   size takes one of those tokens. The one exception is the scroll story's own words (the hero
+   title and tagline, the three scene headings and their text), which are sized to the stage.
 
    Below the story the page is three sections: The kit, Try it now, and the closing lime block.
 
@@ -281,6 +281,21 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .story-steps i.on { background: var(--color-navy); }
 .story-hint { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.875rem; color: var(--color-rule); font-size: var(--t-small); font-weight: 400; transition: opacity 200ms linear; }
 .story-hint svg { width: 0.875rem; height: 0.875rem; flex: none; }
+
+/* Beside the hand on a laptop, the words are a compact column: 22rem wide, whatever the window,
+   so the hand has more of the page's width (the hand script measures the column and gives the
+   hand the rest). Each scene heading is one line, and 22rem is the room the longest of them,
+   "Try your own design.", needs at this size. The reduced-motion page and anything narrower
+   than 64rem keep the larger type above. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .storyboard { grid-template-columns: 22rem; }
+  .story-scene h1 { font-size: var(--t-display); }
+  .story-scene h2 { font-size: 2.375rem; line-height: 1.1; white-space: nowrap; }
+  .scene-tagline { margin-top: 0.75rem; font-size: 1.625rem; }
+  .scene-body { margin-top: 0.875rem; font-size: 1.125rem; }
+  .scene-actions { margin-top: 1.25rem; }
+  .story-bar { margin-top: 1.75rem; }
+}
 
 @media (max-width: 55.99rem) {
   .motion-track .home { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(ellipse 90% 55% at 50% 36%, var(--color-panel) 0, var(--color-white) 75%); }
