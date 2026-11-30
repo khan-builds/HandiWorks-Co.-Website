@@ -46,7 +46,7 @@ const isActive = (key: string) => path.includes(`/${key}/`);
     try { role = localStorage.getItem('hh-role'); } catch {}
     const auth = document.getElementById('nav-auth');
     if (role === 'student' || role === 'teacher') {
-      auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Student dashboard';
+      auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
       auth.href = `${base}/dashboard/${role}/`;
       document.getElementById('nav-switch').hidden = false;
     }

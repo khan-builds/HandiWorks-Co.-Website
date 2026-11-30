@@ -267,18 +267,18 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
 .scene-link { align-self: center; padding-block: 0.5rem; font-size: var(--t-small); font-weight: 600; color: var(--color-navy); text-decoration: underline; text-underline-offset: 0.25em; }
 .scene-link:hover { text-decoration-thickness: 2px; }
 /* Where the story is, and the way out of it, just under the words. The progress is one finger
-   of the hand drawn small from its side: the housing and the three segments, one part for
-   each caption. A part takes its colour on the hand when its caption begins (the hand script
+   of the hand seen small from its side: the outline of the CAD's own finger, which
+   scripts/finger_outline.py traces from the hand's data, in four parts, one for each caption.
+   A part takes its colour on the hand when its caption begins (the hand script
    gives each part that colour, --step, from the hand's own table). The arrow beside it skips
    the animation. The captions are not all one height, so the hand script lifts the row by
    --bar-lift to keep it under whichever caption is showing. The row is there for the whole
    story and leaves with it: the script fades it out over the story's last steps, so it is
    gone before the stage scrolls away under the nav. */
 .story-bar { display: flex; align-items: center; gap: 0.375rem; margin-top: 1.25rem; translate: 0 var(--bar-lift, 0px); }
-.story-steps { flex: none; width: 9.5rem; height: auto; overflow: visible; }
-.story-steps .step { fill: color-mix(in oklab, var(--color-navy) 15%, white); transition: fill 320ms var(--ease-out-expo); }
+.story-steps { flex: none; width: 12.5rem; height: auto; overflow: visible; }
+.story-steps .step { fill: color-mix(in oklab, var(--color-navy) 20%, white); transition: fill 320ms var(--ease-out-expo); }
 .story-steps .step.on { fill: var(--step, var(--color-navy)); }
-.story-steps .pin { fill: var(--color-white); }
 /* "Skip animation" is an arrow and nothing else: no words and no box, quiet until the pointer
    or the keyboard reaches it. Its name is in the markup, for a screen reader and as a tooltip.
    It goes straight to "The kit", the first section after the story (the script at the foot of
@@ -432,7 +432,7 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
         try { role = localStorage.getItem('hh-role'); } catch {}
         const auth = document.getElementById('nav-auth');
         if (role === 'student' || role === 'teacher') {
-          auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Student dashboard';
+          auth.textContent = role === 'teacher' ? 'Teacher dashboard' : 'Dashboard';
           auth.href = `dashboard/${role}/`;
           document.getElementById('nav-switch').hidden = false;
         }
@@ -477,16 +477,18 @@ main { position: relative; padding-bottom: clamp(4rem, 3rem + 5vw, 6.5rem); }
                 <p class="scene-body">Change a link, predict how the grip will move, then test it. Your next design starts with what you learn.</p>
               </article>
             </div>
-            <!-- Where the story is: one finger, its housing and three segments, a part for each caption.
-                 The arrow beside it leaves the story for "The kit". -->
+            <!-- Where the story is: one finger of the hand from its side, the outline of the CAD's own, in four
+                 parts (the housing with its drive, the first segment and its bar, the middle segment and its
+                 bar, the fingertip), a part for each caption. The arrow beside it leaves the story for "The kit". -->
             <div class="story-bar">
-              <svg class="story-steps" viewBox="0 0 128 16" aria-hidden="true" focusable="false">
-                <rect class="step" x="0" y="2" width="50" height="12" rx="2" />
-                <rect class="step" x="46" y="4.25" width="32" height="7.5" rx="3.75" />
-                <rect class="step" x="72" y="4.25" width="30" height="7.5" rx="3.75" />
-                <path class="step" d="M99.75 4.25H113c4.6 0 8.6.9 11.6 2.1a1.78 1.78 0 0 1 0 3.3c-3 1.2-7 2.1-11.6 2.1H99.75a3.75 3.75 0 0 1 0-7.5Z" />
-                <circle class="pin" cx="49.75" cy="8" r="1.5" /><circle class="pin" cx="75.5" cy="8" r="1.5" /><circle class="pin" cx="100.25" cy="8" r="1.5" />
+              <!-- FINGER-OUTLINE: written by scripts/finger_outline.py from the hand above, do not edit by hand -->
+              <svg class="story-steps" viewBox="0 0 293 47" aria-hidden="true" focusable="false">
+                <path class="step" fill-rule="evenodd" d="M116.5 1L113.6 3L107.6 15.9L1 15.9L1 46L131.5 46L131.5 44.9L132.6 46L156.5 46L158.8 44.4L159.5 42.4L159.5 19L159.1 17.6L161.2 17.1L163 15L163.2 13.2L162.4 11L160 9.5L122 2.8L119.4 1ZM117.4 4.4L119.2 5L119.5 6.1L118.8 7.5L117.4 7.6L116.4 6.9L116.4 5.1ZM123.1 11L146.6 15.4L134.6 15.4L132.9 16.2L131.5 18.4L131.5 15.9L123.1 15.9ZM159 11.9L160.2 12.2L160.8 13L160.6 14.4L159.2 15.2L158 14.9L157.5 14.1L157.6 12.8ZM3 19.9L4.4 20L5.1 20.9L5.1 22L4.4 23L2.6 23L1.9 22.1L1.9 21ZM128.4 19.9L129.9 20L130.5 20.9L130.6 21.6L129.9 23L128.1 23L127.4 22.1L127.5 20.6ZM6 25.6L62.9 25.6L62.9 36.4L6 36.4ZM154.1 38.4L155.4 38.5L156.1 39.4L156.1 40.5L155.4 41.5L153.6 41.5L152.9 40.5L153 39.1ZM3.1 38.9L4.4 39L5.1 39.9L4.9 41.5L3.6 42.1L2.4 41.8L1.9 41L2 39.6ZM128.5 38.9L129.9 39L130.6 40.2L130.2 41.6L129.1 42.1L127.8 41.8L127.2 40.6L127.5 39.6Z" />
+                <path class="step" fill-rule="evenodd" d="M199.6 7.1L197 8.2L195.2 10.6L175.5 22.6L160.5 19.8L164.1 17.1L165.1 15L165 12L164.1 10L162.1 8.2L160 7.5L156.8 7.9L154.6 9.5L153.4 11.5L153.1 12.9L149.8 16.9L146.1 17.6L142.6 20.8L141.5 24L142 28L144.1 31L146.8 32.6L148.1 33L152.6 32.6L157.4 33.5L155.1 35L153.5 35L151.8 35.8L150.8 36.5L149.8 38.2L149.5 40.8L150.1 42.6L151.8 44.2L153.4 45L155.9 45L157.1 44.4L159.6 41.5L169.1 35.8L204 42L208.8 44.1L211.1 44.1L213 43.5L215.9 41.4L217.5 38.6L217.9 34.8L216.8 31.8L220.2 22L221.5 20.9L222.6 18.9L222.6 15.1L220.8 12.4L218 11L215.8 11L212.8 12.5L211.1 14.8L210.9 18.6L207.2 28.4L187.6 24.9L199.6 17.2L202.4 16.9L204.5 15.1L205.4 13L204.8 9.5L202.2 7.4ZM200.2 10.5L201.5 10.9L202 11.6L201.9 13L200.8 13.8L199.5 13.6L198.8 12.8L199 11.1ZM159.1 11.9L160.2 12.2L160.8 13L160.6 14.4L159.2 15.2L158 14.9L157.5 14.1L157.6 12.8ZM216.4 15.4L217.8 15.5L218.2 16.1L218.5 17.2L217.8 18.5L216 18.5L215.2 17.6L215.2 16.5ZM149.5 22.9L150.6 23.1L151.6 24.8L151.2 26.2L149.6 27.1L148.4 26.9L147.4 25.2L147.8 23.8ZM154 38.4L155.4 38.5L156.1 39.4L156.1 40.5L155.4 41.5L153.6 41.5L152.9 40.5L153 39.1Z" />
+                <path class="step" fill-rule="evenodd" d="M199.5 5.1L197 5.9L194.6 8L193.5 10.6L193.4 13.4L194.8 16.5L196 17.8L199 19.4L203.9 32L202.8 35.9L203.1 38.4L204 40L205.9 41.9L208.5 43L212.2 42.8L214.6 41.2L216.8 38.2L234.5 29.9L246.2 35.6L247.4 37.6L249.9 39.2L252.9 39.2L255.8 36.9L256.4 35L256.2 33.2L255.5 31.4L254.5 30.4L252.2 29.2L249.5 29.5L242.8 26.1L250.9 22.1L252.9 22.1L254.8 21.5L256.9 19.6L257.9 17.6L257.9 14.6L256.9 12.5L254.8 10.6L252.9 10L250.4 10.1L248.5 11L246.5 13.1L231.5 20.2L221.9 15.6L220.8 13.8L219 12.4L215.6 12L214.4 12.5L212.8 13.9L211.9 15.6L211.9 18.1L212.6 20L215.4 22L218.6 21.8L223.1 24.1L212 29.4L211.2 28.8L206.2 16.2L207.4 13.4L207.2 10.5L206.4 8.4L203.2 5.6ZM200.2 10.5L201.5 10.9L202 11.6L201.9 13L200.8 13.8L199.5 13.6L198.8 12.8L199 11.1ZM216.4 15.4L217.8 15.5L218.2 16.1L218.5 17.2L217.8 18.5L216 18.5L215.2 17.6L215.2 16.5ZM251.2 32.6L252.4 33L252.9 33.8L252.8 35.1L251.4 36L250.1 35.6L249.6 34.5L250 33.1ZM209.4 34.4L210.8 34.5L211.2 35.1L211.5 36.2L210.8 37.5L209 37.5L208.2 36.6L208.2 35.5Z" />
+                <path class="step" fill-rule="evenodd" d="M285.8 5.6L264.2 7.1L263 7.5L260 9.6L250.6 11.1L249.1 11.9L247.6 13.4L246.9 15.2L247 17.2L247.8 19L250.6 21.1L256.5 20.5L246.8 31.9L246.2 34.6L247.1 37.2L250.1 39.4L253.5 39L255.5 37.2L271.2 18.8L289 13.6L290.8 12.8L292 10.5L292 8.8L291.2 7.1L289 5.6ZM251.5 14.5L253.4 15.1L253.6 16.2L253.1 17.4L251.9 17.8L250.6 17.2L250.2 15.9L250.5 15.1Z" />
               </svg>
+              <!-- END FINGER-OUTLINE -->
               <a class="story-skip" href="#kit" data-skip aria-label="Skip animation" title="Skip animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
             </div>
             <p class="story-hint" aria-hidden="true">Scroll to explore <svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></p>

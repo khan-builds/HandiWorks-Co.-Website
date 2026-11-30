@@ -12,7 +12,7 @@ import { PORTIONS } from '../../lib/lessons';
 
 const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[PORTIONS.length - 1];
 ---
-<Base title="Student dashboard" noindex>
+<Base title="Dashboard" noindex>
   <RoleGate role="student" />
   <PageHeader compact title={`Hi ${me.name}. Next up: ${next.label}.`}>
     <p class="meta mt-3">{me.className}</p>

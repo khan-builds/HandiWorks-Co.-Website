@@ -58,7 +58,7 @@ const roles = [
     // Sent here by a dashboard: say which role opens it.
     const hint = root.querySelector<HTMLElement>('[data-wanted]')!;
     if (wanted === 'teacher' || wanted === 'student') {
-      hint.textContent = `Pick the ${wanted} role to open the ${wanted} dashboard.`;
+      hint.textContent = `Pick the ${wanted} role to open the ${wanted === 'teacher' ? 'teacher dashboard' : 'dashboard'}.`;
       hint.hidden = false;
     }
 
