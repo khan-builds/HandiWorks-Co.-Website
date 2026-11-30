@@ -33,6 +33,12 @@ lime and buttons one rule each…"), 31 changed files and one new one
 entry under [Design changes](#design-changes). Nothing was merged: `main` and the live site
 are at `56fc3f7`, four commits behind the branch.
 
+**2026-11-30, morning: one more commit, pushed to `LZ-C5.2`.** The Kit's "What exists
+today" now says the team has a physical prototype ("Say on The Kit that there is a physical
+prototype", `src/pages/kit.astro` and this file). Lingbo said "push to the branch" after the
+report on it. It is the first entry under [Design changes](#design-changes). Not merged:
+`main` and the live site are at `56fc3f7`, five commits behind the branch.
+
 Checked against GitHub on 2026-11-24 at 11:35 Pacific.
 
 **The new site was merged into `main` on 2026-11-21, as pull request 6.** Lingbo asked for
@@ -428,6 +434,7 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 | Folder | What |
 |---|---|
 | `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. The two `lessons_simulator-*` pictures were taken again at 22:06 from `dist/` as built at 22:05, which has the change to how the Simulator moves (the thirty-ninth commit, not committed then): at rest the page looks as it did. |
+| `kit-today/` | The Kit with "A physical prototype." first under "Built", morning of 2026-11-30, from a build of the working folder (the change was not committed then). `today-1440.png` and `today-390.png`: the "What exists today" block at the two widths. `kit-1440.png`, `kit-390-a.png` and `-b.png`: the whole page. |
 | `sim-navy/` | The Simulator with its navy stage, midnight of 2026-11-29, from a build of the thirty-ninth commit with the simulator's five files laid over it. `before-and-after-step-3.png`: the whole page before and after. `stages-1-to-6-1440.png`: the stage in steps 1 to 6. `page-step-5-1440.png`, `page-step-7-1440.png` (the finger and its 3D view) and `page-step-5-390.png`: whole pages. `four-bar-into-six-bar.png`: four frames of the lift's switch. `the-three-candidates.png`: the three colourings Lingbo chose from, beside the page as it was. |
 | `sim-fluid/` | How the Simulator moves since the change of 2026-11-29 (the thirty-ninth commit, on `LZ-C5.2` only). `simulator-before.gif` and `simulator-after.gif`: ten seconds each of the same mouse doing the same things on the thirty-seventh commit's simulator and on the new one, the red dot being the pointer. `press-away-before.png` and `press-away-after.png`: five frames round a press away from the handle. `four-bar-into-six-bar.png`: six frames of the lift's four-bar growing into its six-bar. |
 | `sim-lift/` | The simulator's new step 5, "A parallelogram lift", 2026-11-29, from the same build. `lift-six-positions-1440.png`: the stage with the four-bar above and the six-bar below, each at the bottom, part way and the top of its travel. `step-5-four-bar-1440.png` and `step-5-six-bar-1440.png`: the whole page. `step-5-four-bar-390.png` and `step-5-six-bar-390.png`: on a phone. `step-4-before-it-1440.png` and `step-6-new-words-1440.png`: the steps on either side. `lessons-page-simulator-section-1440.png`: the Lessons page's list of the seven steps. |
@@ -945,6 +952,38 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-30, morning: The Kit says there is a physical prototype
+
+Lingbo: "for the what exists now we have a physical prototype. and for not yet list other
+fingers for other lessons". It is the "What exists today" block under The Kit's title, and
+it answers what the site review had left open ("Whether anything has been printed", the third
+of its open points below).
+
+| List | Before | Now |
+|---|---|---|
+| Built | Opened with "The design of the whole hand: the 3D models on this page." | Opens with "A physical prototype." The four lines that were there follow it |
+| Not yet | Opened with "The first full hand is not printed yet." | Opens with "Other fingers for the other lessons are not built yet." The other three lines are as they were |
+
+One file, `src/pages/kit.astro`. Built in a private copy: 18 pages, `astro check` with no
+errors, no script error on the page. `screenshots/kit-today/today-1440.png` and
+`today-390.png` are the block at the two widths; `kit-1440.png` and `kit-390-a.png` are the
+whole page. Committed and pushed to `LZ-C5.2` that morning, when Lingbo said "push to the
+branch"; not merged into `main`.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The line is "A physical prototype." and no more | It is all Lingbo said. No CAD note records a print, so the site cannot say which version it is, or whether it is one finger or the whole hand | "A physical prototype of the hand." |
+| It is the first line under "Built" | It is what a judge asks first, and the review had kept that place for it | Last, after the three links |
+| "The first full hand is not printed yet." is gone | Beside "A physical prototype." the two contradict each other if the prototype is the hand, and if it is one finger the new line under "Not yet" says what is missing | Keeping it |
+| "Other fingers for the other lessons are not built yet." | Lingbo's words made a sentence, like the three lines under it. The summaries of Lessons 3 and 4 already promise "a third finger, a third mechanism" and "a fourth finger" | Naming Lessons 2 to 4, whose titles are not settled |
+
+**Left as it was, for Lingbo to say.** Three places still say Final v3 is not printed, and
+none of them is on the site: the Home row of `README.md` ("which has not been printed"), and
+two lists in this file. They are true or not depending on what the prototype is. Lesson 1
+still says "How long one finger takes to print has not been measured yet."
+
 ### 2026-11-30, small hours: a pass for consistency and clarity, planned by four reviewers and built by six sessions
 
 Lingbo: "you are a professional designer, using multiple specialized agents and skills
@@ -1300,6 +1339,8 @@ in its own report to the coordinating session.
    answers: by how much the bar changes, and whether a bar the CAD does not have may be shown.
 3. Whether anything has been printed. The CAD notes say of Final v3: "Nothing is printed and
    no real part was measured." If a finger exists, one sentence goes first under "Built".
+   Answered on 2026-11-30: Lingbo said "we have a physical prototype", and "A physical
+   prototype." is that sentence.
 4. The simulator: whether mm is right, and whether to give up height inside a step so that
    one fits a 780 px-high window.
 5. The Kit: the cost table's height, and whether the finger should stop turning.

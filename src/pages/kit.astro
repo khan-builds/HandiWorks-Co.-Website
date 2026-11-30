@@ -25,7 +25,12 @@
       "What one hand is made of" was a section of its own that described them twice.
     - The contingency is explained once, in its own row of the cost table, and only the total
       is lime. What a classroom needs besides the parts is one sentence under that table.
-    - The closing band is the shared `ClosingBand`, labelled "Talk to us" as on For teachers. */
+    - The closing band is the shared `ClosingBand`, labelled "Talk to us" as on For teachers.
+    Later on 2026-11-30, Lingbo: "for the what exists now we have a physical prototype. and for
+    not yet list other fingers for other lessons". "Built" opens with the prototype, and "Not
+    yet" opens with the other lessons' fingers in place of "The first full hand is not printed
+    yet.". The prototype is Lingbo's word and is in no CAD note: the line says no more than
+    Lingbo did (not which version, and not whether it is the whole hand). */
 import Base from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ModelViewer from '../components/ModelViewer.astro';
@@ -61,16 +66,19 @@ const unpriced = bought.filter((b) => b.qty === 0);
    the status line under this page's title, the status lines of Lesson 1 ("Draft"), the
    simulator ("First version") and For teachers ("Not yet used in a classroom."), the circuit
    paragraph below, and this page's closing band. `to` links a line to the thing itself.
-   Since 2026-11-30 the status line no longer says "The first full hand is not printed yet.":
-   it stood 262 px above the same words here, and this list is now the one place for them. */
+   Since 2026-11-30 the status line no longer says "The first full hand is not printed yet.",
+   and later that day this list stopped saying it too: the team has a physical prototype.
+   The other lessons' fingers are the "third finger, a third mechanism" and the "fourth finger"
+   of the summaries of Lessons 3 and 4 (src/content/lessons/beginner). */
 const built: { text: string; to?: string; link?: string }[] = [
+  { text: 'A physical prototype.' },
   { text: 'The design of the whole hand: the 3D models on this page.' },
   { link: 'Lesson 1, Build a Finger', text: ', as a draft.', to: p('/lessons/beginner/01-finger-module/') },
   { link: 'The simulator', text: ', as a first version.', to: p('/lessons/simulator/') },
   { link: 'The classroom demo', text: ', with a sample class.', to: p('/signin/') },
 ];
 const notYet = [
-  'The first full hand is not printed yet.',
+  'Other fingers for the other lessons are not built yet.',
   'Not yet used in a classroom.',
   'A Wi-Fi module is proposed and not built yet.',
   'Kits are not for sale yet.',
