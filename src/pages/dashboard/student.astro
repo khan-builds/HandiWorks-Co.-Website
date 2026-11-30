@@ -77,17 +77,8 @@ const next = PORTIONS.find((pt) => me.progress[pt.key] !== 'done') ?? PORTIONS[P
 
   <section class="section">
     <SectionLabel>Practice</SectionLabel>
-    <div class="columns">
-      <div>
-        <h3 class="text-lead">Test your code</h3>
-        <p class="mt-2 text-rule">Plug in the hand and drive it from the browser: a slider for each motor, the tilt sensor's readings as they arrive, and the same hand moving on screen. With no hand connected, it moves the one on screen.</p>
-        <a class="btn btn-primary mt-5" href={p('/dashboard/student/test-your-code/')}>Open Test your code <Arrow /></a>
-      </div>
-      <div>
-        <h3 class="text-lead">Simulator</h3>
-        <p class="mt-2 text-rule">Six short steps for Lesson 1. Start with a see-saw, join two with a rod, and build up, bar by bar, to the finger of the hand. Drag each one, then answer one question.</p>
-        <a class="btn btn-secondary mt-5" href={p('/lessons/simulator/')}>Open the simulator <Arrow /></a>
-      </div>
-    </div>
+    <h3 class="text-lead">Simulator</h3>
+    <p class="measure mt-2 text-rule">Six short steps for Lesson 1. Start with a see-saw, join two with a rod, and build up, bar by bar, to the finger of the hand. Drag each one, then answer one question.</p>
+    <a class="btn btn-secondary mt-5" href={p('/lessons/simulator/')}>Open the simulator <Arrow /></a>
   </section>
 </Base>

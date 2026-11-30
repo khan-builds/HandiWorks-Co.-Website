@@ -8,9 +8,8 @@ as branch `LZ-C5.2`.
 
 | Date | What |
 |---|---|
-| Sun 2026-11-22 | Lingbo uploads the new motor housings. This was to be the site freeze; the plan Lingbo agreed on 2026-11-21 runs past it (the new hand, "Test your code", the simulator), so the freeze no longer holds. That is Claude's reading: Lingbo did not mention the freeze. |
+| Sun 2026-11-22 | Lingbo uploads the new motor housings. This was to be the site freeze; the plan Lingbo agreed on 2026-11-21 runs past it (the new hand, the simulator), so the freeze no longer holds. That is Claude's reading: Lingbo did not mention the freeze. |
 | Wed 2026-11-25 | Last day for a teammate's file. |
-| Sat 2026-11-28 | "Test your code" has moved the real hand, or Dec 1 shows it on screen only. |
 | Tue 2026-12-01 | Presentation to faculty judges. The site runs locally on Lingbo's Mac, in Chrome. |
 
 | Section | What it holds |
@@ -19,7 +18,6 @@ as branch `LZ-C5.2`.
 | [To do](#to-do) | Every open item, with who owes it. |
 | [Design changes](#design-changes) | A dated log of what changed, and the choices made without asking. |
 | [The hand on the homepage](#the-hand-on-the-homepage) | Where its shape and its motion come from, and how to rebuild it when the CAD changes. |
-| [Test your code](#test-your-code) | The page that drives the hand over USB: its files, the lines that cross the cable, and the sketch. |
 | [Simulator](#simulator) | The six guided steps: their files, and how to add a step. |
 | [Theme](#theme) | Colours, type, building blocks, motion, and the wording from the team poster. |
 | [The plan](#the-plan) | What the site has to do, the decisions, the rules, and the prompts still in use. |
@@ -197,9 +195,21 @@ block of styles. The name is Claude's. It is the first entry under
 
 **The thirty-first commit changes this file and the root `README.md` only**: the write-up
 of the thirtieth, made once the check had finished (85 steps at three window sizes; what it
-found is in the entry). GitHub's `LZ-C5.2` ends at it, and neither is in `main`. The site
+found is in the entry). GitHub's `LZ-C5.2` ended at it until the thirty-second, and neither is in `main`. The site
 was built before the thirtieth: 19 pages, every link between them followed, and its 46
 files are the ones in the offline copy named below.
+
+**The thirty-second commit, made and pushed later that night, is a sixth change of
+2026-11-29**: "Take Test your code and its Arduino sketch off the site". Lingbo asked a
+third session for the removal ("remove all mentions of the dashboard for the arduino
+interface thing and the arduino code"), and then said "push these changes". The name is
+Claude's. GitHub's `LZ-C5.2` ends at it, and it is not in `main`. It deletes
+`src/pages/dashboard/student/test-your-code.astro`, the four files of `src/scripts/bench/`
+and `public/downloads/helpinghand_bench.ino`, and changes
+`src/pages/dashboard/student.astro`, `scripts/screenshots.mjs`, this file and the root
+`README.md`. It is the entry "2026-11-29, later that night" under
+[Design changes](#design-changes). Built with it, the site is 18 pages and 41 files; that
+build is `dist/`, the offline copy named below and `screenshots/rehearsal/`.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -228,7 +238,7 @@ four files and Lessons 2 to 4's first lines under `src/content/lessons/beginner/
 `src/content.config.ts`, `scripts/screenshots.mjs`, the root `README.md`, and this file.
 
 **`main` is still the merge of 2026-11-21.** Nothing since the sixteenth commit is merged,
-so the live site has none of "Test your code", the Simulator, the link in Lesson 1's row,
+so the live site has none of the Simulator, the link in Lesson 1's row,
 the hand's new colours, the Final v3 hand on any page, the new four-into-one move, The
 Problem's robotics figures or its comparison, the cost table or the circuit diagram.
 
@@ -269,7 +279,7 @@ Roadmap is a section of Team.
 | The Kit | Since 2026-11-23, the hand and one finger of Final v3 from the CAD, in the homepage's colours, with Final v3's numbers beside them. Since 2026-11-24 the circuit from the final prototype poster, redrawn as a diagram; the earlier poster's two-motor testing table is gone. | Final v3 is not printed. The final carriage and lead screw were not uploaded, so the CAD assumes them and the page says only "a lead screw". "What is in the box" is a draft. The circuit is redrawn from the poster picture: Clarence's own file would replace it, and nobody on the team has checked the redrawing. |
 | Lessons | Since 2026-11-29 the front page of a section that also holds the Simulator (`/lessons/simulator/`) and For teachers (`/lessons/teachers/`): a contents list under the title, all four lessons in one numbered list (Lesson 1 live, Lessons 2 to 4 "Coming soon"), then a section for the Simulator and one for For teachers. The Intermediate track is one sentence. | Titles for lessons 3 and 4. |
 | Lesson 1 | Billy's lesson from `version-1`: five CAD steps, wiring, the sketch and its download, questions, teacher notes. Every page says "Draft · under team review". Since 2026-11-23 the five step models are the Final v3 finger, cut at five stages, and the lesson gives the finger's length as 291 mm. | Incomplete, in Lingbo's words on 2026-11-21. Its words are Billy's, written for an older finger, and still teach a servo. Billy has not seen the new step models. Team review (prompt 11). Wiring diagram is a labelled placeholder. No slides link. |
-| Sign in, dashboards | Two roles, a made-up class of 20, "Demo data" on both dashboards, Assign visibly switched off. Since 2026-11-21 the student dashboard has a "Test your code" section that opens a page of that name: it drives the hand over USB and shows the same hand moving on screen. See [Test your code](#test-your-code). A "Simulator" section opens six guided steps for Lesson 1, from a see-saw to the finger of the hand; since 2026-11-29 that page is in Lessons and opens for anyone. See [Simulator](#simulator). | "Test your code" has never met the real hand, and its Arduino sketch has never been compiled. Neither page has been used by hand in a real browser. Lingbo has not seen the simulator's wording or its questions. |
+| Sign in, dashboards | Two roles, a made-up class of 20, "Demo data" on both dashboards, Assign visibly switched off. The student dashboard's "Practice" section opens the Simulator: six guided steps for Lesson 1, from a see-saw to the finger of the hand; since 2026-11-29 that page is in Lessons and opens for anyone. See [Simulator](#simulator). | The simulator has not been used by hand in a real browser. Lingbo has not seen its wording or its questions. |
 | Roadmap | Since 2026-11-25 a section of the Team page, "Roadmap" (`/team/#next`); `/roadmap/` sends the reader there. It holds the four next steps from the final prototype poster, in the poster's words, as numbered points (on a page of their own from 2026-11-24). From 2026-11-21 until then the page was empty on purpose. | A fuller roadmap. Lingbo writes it later. Lingbo has not said the poster's four steps should stand here: see [Design changes](#design-changes). |
 | Team | Names and roles from the poster, each person's email, initials for photos, the one line about NYU Tandon, and since 2026-11-25 the roadmap. | Bios and photos. |
 | Every page | The HandiWorks mark in the nav, the footer and the browser tab, traced from the poster. Under Contact in the footer, all four people's addresses. | The real logo file. |
@@ -288,7 +298,7 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide, taken on 2026-11-29 between 16:53 and 16:56 with both changes of that day in: the Simulator and For teachers inside Lessons (the two are `lessons_simulator-*` and `lessons_teachers-*`; the pictures under their old names were deleted) and the homepage (the 23 `home-*` pictures, taken last at 20:01, with the words a compact column and the one-line headings of the thirtieth commit). The style guide's four pictures in the folder are from 2026-11-25. 60 images. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. |
 | `compact-words/` | The homepage story as it stands since the night of 2026-11-29 (the thirtieth commit), against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
 | `hand-beside/` | The homepage story as it stood from the late evening of 2026-11-29 until that night (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
 | `hand-stage/` | The caption version of 2026-11-29 that `hand-beside/` replaced: the homepage story before and after the hand was given the whole stage. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
@@ -305,7 +315,19 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-compact-words.zip`**
+**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-arduino-page-removed.zip`**
+(18 MB), built on 2026-11-29 at 20:08 from the working folder: the thirty-first commit plus
+the removal of "Test your code". It holds the same site as the thirty-second commit, which
+was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still says the
+removal is not committed. Its 41 site files are `dist/` as built. Five fewer than the copy before: the page, its script, its styles, the sketch, and a
+script the page shared with the simulator, which is now part of the simulator's own.
+Unzipped and served by its own `serve.py`, all 41 came back byte for byte, and the page's
+address and the sketch's both answered "not found". Its `HOW-TO-OPEN.txt` lost the page's
+step in the demo path, the line about Safari and the hand, and the closing section on
+driving the real hand; line 2 says what the copy holds. `serve.py` and VEX's manual are the
+earlier copy's. `screenshots/rehearsal/` is the same build.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-compact-words.zip`
 (18 MB), built on 2026-11-29 at 20:02 from the thirtieth commit, `8651ef7`: its 46 site
 files are `dist/` as built from that commit. It is the copy described in the next paragraph
 with the homepage's words as a compact column and the hand a little larger. Line 2 of its
@@ -526,12 +548,6 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
   five step models followed that evening.
 - [ ] **Lingbo:** the roadmap. Since 2026-11-24 the page shows the four next steps from the
   final prototype poster; anything fuller is still to write.
-- [ ] **Lingbo:** the hand's wiring, in the table at the top of
-  `public/downloads/helpinghand_bench.ino`: which shield and port each motor is on, which way
-  closes it, how long each takes from open to closed, the two button pins, and whether the
-  gyroscope is an MPU-6050. Then Verify, upload, and try it from "Test your code" on the Mac
-  in Chrome. If it has not moved the real hand by Saturday 2026-11-28, Dec 1 shows the page on
-  screen only.
 
 - [ ] **Golam:** the HandiWorks Co. logo as an SVG or a large PNG. Until then the site shows
   a mark traced by hand from the poster image (`src/components/Logo.astro`, with copies in
@@ -664,12 +680,6 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
 - [x] `npm run check`. Installed and run on 2026-11-21 (`@astrojs/check`, `typescript`,
   `@types/node`): no errors, no warnings, 36 hints, all of them about a deprecated name in
   `src/content.config.ts`.
-- [ ] The Arduino sketch, `public/downloads/helpinghand_bench.ino`. It has never been compiled:
-  the build machine has no Arduino tools and no C++ compiler, and installing them was not
-  allowed. Press Verify in the Arduino IDE first.
-- [ ] "Test your code" against a real board. Every check ran against a stand-in for the board
-  written in JavaScript. The browser's own USB serial code has not been exercised, and neither
-  has a motor, the gyroscope or a button.
 
 ### After any change
 
@@ -683,6 +693,60 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29, later that night: "Test your code" and its Arduino sketch taken off the site
+
+Lingbo: "remove all mentions of the dashboard for the arduino interface thing and the
+arduino code". Nothing was asked back. It was read as the student dashboard's "Test your
+code" page, which drove the hand's Arduino from the browser over USB, and the sketch written
+for that page, `helpinghand_bench.ino`. The page had never met the real hand, and the sketch
+had never been compiled.
+
+**What was removed.**
+
+| Where | What |
+|---|---|
+| The site | The page at `/dashboard/student/test-your-code/`, its four scripts in `src/scripts/bench/`, and the sketch at `public/downloads/helpinghand_bench.ino`. Both addresses now answer "not found". |
+| The student dashboard | The page's half of the "Practice" section: its heading, its paragraph and its button. "Practice" now holds the Simulator alone, with the heading, words and button it had, as one block of text and not the right-hand of two columns. |
+| `scripts/screenshots.mjs` | The page's address. `npm run shots -- rehearsal` takes 14 pages, not 15. |
+| This file | The section "Test your code", the 2026-11-28 date at the top, Lingbo's wiring item under "Who owes what", the two items about the page under "Not checked yet", and the page's name in the demo path, the pages table and the notes on the hand's colours and on rebuilding it. |
+| The root `README.md` | The page's row under the pages that still need review, and its name in three rows of the table of files. |
+| The offline copy | The page and the sketch; in `HOW-TO-OPEN.txt`, the page's step in the demo path, the line about Safari and the hand, and the closing section on driving the real hand. |
+
+No other page named it. The nav, the footer, Home, Lessons, For teachers and the classroom
+demo's two buttons were searched and needed no change.
+
+**What stays.** Lesson 1's own program, in its Software part and as the download
+`lesson-1-finger.ino`. The Arduino Mega wherever it is named as the kit's controller: The
+Kit, the circuit, the cost table, Lesson 1's Hardware part. `src/scripts/hand/view.ts` and
+`/hand-data.js`, which draw the 3D finger under the simulator's sixth step.
+
+**To bring it back.** Commit `891c1a6` has all of it:
+`git checkout 891c1a6 -- src/pages/dashboard/student/test-your-code.astro src/scripts/bench public/downloads/helpinghand_bench.ino`,
+then the two-column "Practice" section from that commit's
+`src/pages/dashboard/student.astro`, and the page's address in `scripts/screenshots.mjs`.
+
+**Checked.** `npm run build` makes 18 pages where it made 19, and 41 files where it made
+46. The type check gives no errors, no warnings and the same 36 hints. No built file names
+the page, the sketch or the browser's serial port, and every link and file the built pages
+ask for exists. Against the build before, the shared stylesheet lost four rules that only
+this page used and nothing else. The student dashboard was looked at at 1440 and 390 px.
+`screenshots/rehearsal/` was taken again: 14 pages at both widths, with no warning and no
+error.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| "The arduino code" is the sketch written for this page. Lesson 1's program and its download stay | Lesson 1's Software part is that program, and The Problem's comparison counts it under "code" | Taking every Arduino program off the site, which would end Lesson 1 at Hardware |
+| The page, its scripts and the sketch are deleted, not only unlinked | An unlinked page is still published and still in the offline copy | Removing the links and leaving the files |
+| Earlier entries of this log, and the commit-by-commit account under "Where things stand", still name the page | They record what was built and checked on those dates | Rewriting them so that the name appears nowhere in this file |
+| "Practice" keeps its label with one thing under it | The Simulator's block is then word for word what it was | Dropping the section, since "Your progress" already links to the simulator |
+| `src/scripts/hand/view.ts` is unchanged | The simulator draws with it. Two things in it, `gripPose` and `turnBetween`, now have no caller | Deleting those two |
+| Older pictures of the page are left: `screenshots/test-your-code/`, `screenshots/bench/`, one in `hand-final-v3/`, two each in `offline-copy/` and `rehearsal-before-2026-11-25/` | They are dated pictures of the site as it was, and the folder is not in git | Deleting them |
+
+**Not done.** Seen in headless Chrome only. Not in `main`, so the live site still has the
+page.
 
 ### 2026-11-29, night: the homepage's words a compact column with one-line headings, the hand a little larger
 
@@ -1967,8 +2031,9 @@ Lingbo asked for "an UI connected to the arduino so the user can control the han
 through a computer interface", as part of the site, on the student portal, "a bit more
 technical and cooler": sliders, the gyroscope's data printed, and "a sim hand moving the
 same", "very minimalist", marked as a demo "as it is very raw and incomplete". The details
-were settled question by question the same evening. How it works is under
-[Test your code](#test-your-code).
+were settled question by question the same evening. How it works was a section of this
+file, "Test your code", until the page was removed on 2026-11-29 (the entry of that date);
+commit `891c1a6` still has the section.
 
 What Lingbo decided:
 
@@ -2810,7 +2875,7 @@ trace's colours (`LIT`) are read from the same table, so when the trace lights a
 gives the link its own colour back.
 
 The same table is repeated in two places, because they are separate programs: `SCHEME` in
-`src/scripts/hand/view.ts` ("Test your code", and the 3D finger in the simulator) and the
+`src/scripts/hand/view.ts` (the 3D finger in the simulator) and the
 bar colours at the top of `src/scripts/sim/steps.ts` (the simulator's drawings). Change all
 three together. To try a new colour, `oklch.com` converts between the two notations; keep
 every colour inside what a screen can show.
@@ -2951,8 +3016,7 @@ The first two rebuild the moving hand. The next two rebuild the still models, wh
 separate files in `public/models/`: for a new hand, name its file in `MODELS` at the top of
 `scripts/step_to_glb.py` and check its lists of part names, and read the five step pictures
 against the lesson's words. Then change by hand what no script writes: The Kit's captions
-and numbers (`src/pages/kit.astro`), the finger's length in Lesson 1, and `closeAt` in
-`public/downloads/helpinghand_bench.ino`.
+and numbers (`src/pages/kit.astro`) and the finger's length in Lesson 1.
 
 For a new hand, first change `HAND` and `LABEL` at the top of the script, name the hand's
 file in `load_cad()`, and bring the lists of part names under them up to date. The script
@@ -2995,47 +3059,6 @@ for the rules above.
   takes an earlier carriage, and the 17.8 mm of travel and the 72.4° follow from that. The
   page shows what the CAD says, not a measured hand.
 
-## Test your code
-
-`/dashboard/student/test-your-code/`, reached from the "Test your code" section of the student
-dashboard. It drives the prototype hand over its USB cable and draws the same hand on screen.
-It is marked "Demo".
-
-| File | What |
-|---|---|
-| `src/pages/dashboard/student/test-your-code.astro` | The page: its markup and its styles (every class starts with `bench`). |
-| `src/scripts/bench/bench.ts` | What the page does: sliders, Open, Close, Stop, Reset, the tilt rule, the readout, connecting. |
-| `src/scripts/bench/protocol.ts` | The lines that cross the cable, both ways. The list is repeated at the top of the sketch. |
-| `src/scripts/bench/serial.ts` | The cable: the browser's serial-port access. Chrome and Edge on a computer only. |
-| `src/scripts/bench/pretend.ts` | A stand-in board inside the page. It covers every motor the plugged-in board lacks, and all six when nothing is plugged in. |
-| `src/scripts/hand/view.ts` | The hand from the CAD, posed by one number per motor and drawn in a canvas. |
-| `src/pages/hand-data.js.ts` | Serves the homepage's `HAND-DATA` block as `/hand-data.js`, at build time. One copy of the data stays in the repo. |
-| `public/downloads/helpinghand_bench.ino` | The sketch for the hand's Arduino Mega. |
-
-**The lines.** Plain text at 115200 baud, one per line. To the board: `?` (who are you),
-`T m pct` (motor m to pct percent of the way from open to closed), `J m dir` (nudge motor m;
-the guess does not change; it stops 0.3 s after the last one), `Z` (the hand is open: every
-guess is 0), `S` (stop everything). From the board: `HELLO helpinghand-bench 1 motors=2,3,4,5
-imu=1 buttons=1`, `P 2:45.0/60 ...` (per motor, the guess and where it is going), `G ax ay az
-gx gy gz` (g and degrees per second), `B close open` (the buttons), `E words` (a fault). Motor
-numbers: 0 pinky, 1 ring, 2 middle, 3 index, 4 thumb curl, 5 thumb swing.
-
-**The rule everything follows:** the hand has nothing that measures where a finger is. The
-board knows how long each motor takes from open to closed and counts how long it has run it.
-The page shows that count as "Guess", and the on-screen hand is drawn from it. When the guess
-and the real hand drift apart, Reset puts them back together by hand.
-
-**To change the wiring,** edit the block at the top of the sketch and nothing else: a line per
-motor (shield, port, which way closes, milliseconds from open to closed, how far "close" goes),
-the two button pins, the sensor. A finger with no motor is a commented-out line.
-
-**To change the lines,** change `protocol.ts`, `pretend.ts` and the sketch together. The page's
-checks are a scratch script, not in the repo; the 37 things it checks are listed in the design
-log entry of 2026-11-21.
-
-**Opening the port restarts the Arduino,** so on connecting the board believes the hand is
-open. The page says so and points at Reset.
-
 ## Simulator
 
 `/lessons/simulator/`, a page of Lessons since 2026-11-29: reached from the Lessons page,
@@ -3049,7 +3072,7 @@ opened only for the student role. Six guided steps for Lesson 1. It is marked "D
 | `src/scripts/sim/steps.ts` | Steps 1 to 5. Each is a title, two sentences, what to notice, one question, and a small machine worked out with circles. |
 | `src/scripts/sim/finger.ts` | Step 6: the finger of the hand, with its pins found from the CAD's tables. |
 | `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. |
-| `src/scripts/hand/view.ts` | The 3D finger under step 6's drawing (shared with "Test your code"). |
+| `src/scripts/hand/view.ts` | The 3D finger under step 6's drawing. |
 
 **To add a step,** add one more `Step` to the list at the end of `steps.ts`: its words, the
 range of the part the student moves, the one thing they can change, `draw` (where every bar
@@ -3363,7 +3386,7 @@ The plan covers the demo path and nothing else:
 4. Lessons
 5. Lesson 1: overview, then CAD, Hardware, Software
 6. Sign in as a teacher, teacher dashboard
-7. Sign in as a student, student dashboard, then "Test your code" and the Simulator from it
+7. Sign in as a student, student dashboard, then the Simulator from it
 8. Team, with the roadmap as its second section
 
 ### Decisions
