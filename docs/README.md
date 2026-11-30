@@ -122,12 +122,47 @@ teacher's read of the site**: "Lead The Problem with hands-on figures, round the
 add a change step to Lesson 1". Lingbo asked for the read, chose what to build, and then
 said "push and commit all changes you see queued up". The name is Claude's, offered a
 message earlier. The push carried the twenty-third commit with it, so GitHub's `LZ-C5.2`
-ends at the twenty-fourth. Neither is in `main`, so the live site has neither. It is
+ended at the twenty-fourth until 2026-11-29. Neither is in `main`, so the live site has neither. It is
 the first entry under [Design changes](#design-changes). It changed `index.html`, `Nav`,
 `Footer` and `StatusLine` in `src/components/`, the pages The Problem, The Kit, For
 teachers, Team, Lessons, sign-in, the teacher dashboard and the style guide,
 `src/data/evidence.ts`, `compare.ts` and `mock.ts`, `src/lib/lessons.ts`,
 `src/scripts/sim/sim.ts`, Lesson 1's overview and CAD part, Lesson 2's page, and this file.
+
+**Three commits were made and pushed on 2026-11-29: the two changes of that day, one
+each, and their write-up.** Lingbo asked two sessions for one change each that afternoon,
+in the same working folder, and then told both "push to branch". One session made all
+three. The two changes are separate commits so that either can be undone alone. The names
+are Claude's. GitHub's `LZ-C5.2` ends at the third, `main` has none of them, and so the
+live site has none of them.
+
+**The twenty-fifth commit (`a3ecbb3`) is the Simulator and For teachers inside Lessons**:
+"Move the Simulator and For teachers into Lessons and make the Lessons page a contents
+page". What changed is the entry of that date about Lessons under
+[Design changes](#design-changes). It moved `src/pages/teachers.astro` and
+`src/pages/dashboard/student/simulator.astro` into `src/pages/lessons/`, rebuilt
+`src/pages/lessons/[track]/index.astro`, and changed `index.html`, `Nav`, `Footer` and
+`Arrow` in `src/components/`, `src/styles/global.css`, `src/lib/lessons.ts` and `url.ts`,
+`src/data/ratings.ts`, `scripts/screenshots.mjs`, Lesson 1's CAD part, the two lesson
+templates beside the Lessons page, The Problem, The Kit, sign-in, the student dashboard and
+the 404 page. Its `index.html` is the homepage as it stood before the hand changed: the
+four-link nav, the new links and the footer, and nothing else. That file was put together
+again from the commit before and this change's own edits, and is byte for byte the homepage
+in the offline copy made at 16:22. Built on its own, this commit is that offline copy's
+site, file for file.
+
+**The twenty-sixth commit (`8a8361f`) is the homepage's hand in the middle of the whole
+screen**: "Put the homepage's hand in the middle of the stage, with the words as its
+caption". Lingbo asked for it the same afternoon ("larger and a more central focus rather
+than only taking up half of the screen"). It is the first entry under
+[Design changes](#design-changes), above the one for Lessons. It changes `index.html` and
+nothing else: the scroll story's styles, the first caption's markup, and the hand script's
+sizing. `git revert 8a8361f` takes the hand back to where it was and leaves Lessons alone.
+
+**The twenty-seventh commit changes this file and the root `README.md` only**: the
+write-up of both changes, which the two sessions wrote into the same two files. The site
+was built before it: 19 pages, and its 46 files are the same, file for file, as the ones in
+the offline copy named below.
 
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
@@ -195,9 +230,9 @@ Roadmap is a section of Team.
 | Home | Golam's four captions, in the poster theme, with the shared nav and footer. Since 2026-11-23 the hand is Final v3 from the CAD, the hand built round Lingbo's final motor housings (from 2026-11-18 until then it was hand v11), and every joint moves by the CAD's own numbers; beside "The kit" one finger module curls and opens, drawn from the same data. The scroll story does what each caption says: the hand starts closed and flat and opens with its fingers toward the visitor; the four finger modules come out, loosen into their parts and close into one, which is rebuilt link by link; its motion is traced from the carriage to the fingertip, each link in its own colour; and at the end the fingers drop back into the palm, the whole hand comes apart, and the parts gather into the HandiWorks mark. The same parts lie in pale sky behind the rest of the page. See [The hand on the homepage](#the-hand-on-the-homepage). Every button leads to a real page. | Lingbo has not yet seen the new hand in the story, or the new way four fingers become one (both 2026-11-23). |
 | The Problem | Rebuilt on 2026-11-24 round a comparison: two lead numbers and three lead figures on who has robotics; the LEGO question, a moving drawing, VEX's 215-page manual and what researchers say; a table of five widely used options and HelpingHand, with a "How we compare" window holding 49 mechanics concepts and every rating; Lingbo's words on what HelpingHand changes. The other 18 figures and the 36 sources fold away. Motion is Anime.js, on this page only. | Three VEX cells say "To be confirmed". The EG price list's own address is missing. Nobody on the team has read the ratings. On mechanics VEX and FIRST rate far above HelpingHand, and the page says so. |
 | The Kit | Since 2026-11-23, the hand and one finger of Final v3 from the CAD, in the homepage's colours, with Final v3's numbers beside them. Since 2026-11-24 the circuit from the final prototype poster, redrawn as a diagram; the earlier poster's two-motor testing table is gone. | Final v3 is not printed. The final carriage and lead screw were not uploaded, so the CAD assumes them and the page says only "a lead screw". "What is in the box" is a draft. The circuit is redrawn from the poster picture: Clarence's own file would replace it, and nobody on the team has checked the redrawing. |
-| Lessons | Lesson 1 live. Lessons 2 to 4 and the Intermediate track are coming-soon rows. | Titles for lessons 3 and 4. |
+| Lessons | Since 2026-11-29 the front page of a section that also holds the Simulator (`/lessons/simulator/`) and For teachers (`/lessons/teachers/`): a contents list under the title, all four lessons in one numbered list (Lesson 1 live, Lessons 2 to 4 "Coming soon"), then a section for the Simulator and one for For teachers. The Intermediate track is one sentence. | Titles for lessons 3 and 4. |
 | Lesson 1 | Billy's lesson from `version-1`: five CAD steps, wiring, the sketch and its download, questions, teacher notes. Every page says "Draft · under team review". Since 2026-11-23 the five step models are the Final v3 finger, cut at five stages, and the lesson gives the finger's length as 291 mm. | Incomplete, in Lingbo's words on 2026-11-21. Its words are Billy's, written for an older finger, and still teach a servo. Billy has not seen the new step models. Team review (prompt 11). Wiring diagram is a labelled placeholder. No slides link. |
-| Sign in, dashboards | Two roles, a made-up class of 20, "Demo data" on both dashboards, Assign visibly switched off. Since 2026-11-21 the student dashboard has a "Test your code" section that opens a page of that name: it drives the hand over USB and shows the same hand moving on screen. See [Test your code](#test-your-code). A "Simulator" section opens six guided steps for Lesson 1, from a see-saw to the finger of the hand. See [Simulator](#simulator). | "Test your code" has never met the real hand, and its Arduino sketch has never been compiled. Neither page has been used by hand in a real browser. Lingbo has not seen the simulator's wording or its questions. |
+| Sign in, dashboards | Two roles, a made-up class of 20, "Demo data" on both dashboards, Assign visibly switched off. Since 2026-11-21 the student dashboard has a "Test your code" section that opens a page of that name: it drives the hand over USB and shows the same hand moving on screen. See [Test your code](#test-your-code). A "Simulator" section opens six guided steps for Lesson 1, from a see-saw to the finger of the hand; since 2026-11-29 that page is in Lessons and opens for anyone. See [Simulator](#simulator). | "Test your code" has never met the real hand, and its Arduino sketch has never been compiled. Neither page has been used by hand in a real browser. Lingbo has not seen the simulator's wording or its questions. |
 | Roadmap | Since 2026-11-25 a section of the Team page, "Roadmap" (`/team/#next`); `/roadmap/` sends the reader there. It holds the four next steps from the final prototype poster, in the poster's words, as numbered points (on a page of their own from 2026-11-24). From 2026-11-21 until then the page was empty on purpose. | A fuller roadmap. Lingbo writes it later. Lingbo has not said the poster's four steps should stand here: see [Design changes](#design-changes). |
 | Team | Names and roles from the poster, each person's email, initials for photos, the one line about NYU Tandon, and since 2026-11-25 the roadmap. | Bios and photos. |
 | Every page | The HandiWorks mark in the nav, the footer and the browser tab, traced from the poster. Under Contact in the footer, all four people's addresses. | The real logo file. |
@@ -216,7 +251,8 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path, and the style guide, at 1440 and 390 px wide. 59 images, all taken on 2026-11-25 after the design overhaul. |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide, taken on 2026-11-29 between 16:53 and 16:56 with both changes of that day in: the Simulator and For teachers inside Lessons (the two are `lessons_simulator-*` and `lessons_teachers-*`; the pictures under their old names were deleted) and the homepage's hand in the middle of the stage (the 23 `home-*` pictures, taken last at 17:07 from the final build). The style guide's four pictures in the folder are from 2026-11-25. 60 images. |
+| `hand-stage/` | The homepage story before and after the hand was given the whole stage on 2026-11-29. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 24 steps at other window sizes. |
 | `rehearsal-before-2026-11-25/` | The same pages as they stood at commit `a420005`, before the overhaul, to set beside the new ones. 65 images. |
 | `model-stills/` | What `scripts/model-stills.mjs` writes: the hand and the finger on a clear background, before they are cropped into `public/images/`. |
 | `problem-v2/` | The rebuilt Problem page and The Kit at both widths; `motion-drawing-1` to `-3` and `motion-table-1` and `-2`, frames of the page moving; `window-1440.png` and `window-390.png`, "How we compare" open; `crop-kit-cost.png`, The Kit's cost table. `problem-robotics/`, the morning's pictures, was deleted. |
@@ -230,7 +266,31 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-25-judge.zip`**
+**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-stage.zip`**
+(18 MB), built on 2026-11-29 at 17:08 from the working folder: the twenty-fourth commit plus
+both changes of that day. It holds the same site as the twenty-sixth and twenty-seventh
+commits, which were made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still says the two
+changes are not committed. It is the copy described in the next
+paragraph with one more thing in it, the homepage's hand in the middle of the whole
+stage. Its 46 site files are `dist/` as built, compared file by file after unzipping, and
+VEX's manual in it is the same file, carried over. Served by its own `serve.py`, Home,
+Lessons, the Simulator, For teachers, The Kit, Team, the hand's data and the font came
+back. Line 2 of its `HOW-TO-OPEN.txt` names both changes; the rest of that file is the
+earlier copy's. `screenshots/rehearsal/` is the same build.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-lessons.zip`
+(18 MB), built on 2026-11-29 at 16:22 from the working folder: the twenty-fourth commit plus
+the first change of that day only. It holds the same site as the twenty-fifth commit, which
+was built on its own and compared with it. It has the same four things in it as the
+zips below, and VEX's manual in it is the same file, carried over. Its 46 site files are
+`dist/` as built. Unzipped and served by its own `serve.py`, Home, Lessons, the Simulator
+and For teachers at their new addresses, Lesson 1's CAD part, the student dashboard, The
+Problem, The Kit, Team and the hand's data all came back, and the two old addresses did
+not. Its `HOW-TO-OPEN.txt` says the nav has four links and where the two pages are. If the
+homepage's hand changed after 16:22 that day, this copy does not have it. The four older
+zips were left as they were.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-25-judge.zip`
 (18 MB), built on 2026-11-25 at 13:35 from the working folder: the twenty-third commit plus
 the fixes from the judge's read. It holds the same site as the twenty-fourth commit, which
 was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still says the
@@ -556,6 +616,190 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29: the homepage hand in the middle of the whole screen, the words as its caption
+
+Lingbo: "the animation for the home page should be larger and a more central focus rather
+than only taking up half of the screen". Nothing more was said and no question was asked
+back, so how those words were built is this session's: it is in "Decided here" below. This
+is the second change of the day; the entry under this one is the first, made by another
+session in the same folder.
+
+**What was measured first** (a 1440 x 900 window, where the stage under the nav is
+1440 x 836 px). The hand stood in the right 64% of the stage and the words had the left
+36%. On the first screen the hand was drawn 547 x 360 px, a sixth of the stage, with its
+middle 184 px right of the stage's middle. The later scenes were already 552 to 720 px
+tall. So it is the stage's height that limits the hand, not its width, and the room to
+give it was at the sides and under the words.
+
+**What changed**, on a laptop (896 px and wider, with motion allowed):
+
+| What | Before | Now |
+|---|---|---|
+| Where the hand stands | In the right two thirds of the stage | In the middle of the whole stage, kept there as parts leave it and come back |
+| The words | A column down the left third | A caption across the foot of the stage on the page's 5:7 split: heading on the left, text on the right |
+| Sizes of the words | Heading 68 px, tagline 30, text 20 | "HelpingHand" 56 px (the display size), the tagline 30, the three scene headings 30 (the statement size), text 17. The story now uses only the site's five sizes on a laptop |
+| How much of the stage the words take | 36% of the width, all of the height | 165 px of the height on the first screen, 73 px for the other three captions |
+| "Skip animation" | Beside the dashes, under the words | The stage's top right corner |
+| The four dashes | Four 32 px dashes, each lit once its caption has begun | A 4 px rule along the very foot of the stage, edge to edge. Each part is as long as its share of the story (13%, 41%, 22%, 24%) and fills as the scroll goes through it |
+| "Scroll to explore" | Under the dashes | Under the hand, in the middle, until the first scroll |
+| The one finger (the second and third captions) | Lying at about 32 degrees | Lying at about 9 degrees, so it can run the width of the stage |
+
+The story itself did not change: the same moves at the same steps, the same colours, the
+same 780 screens of scroll. Only where the picture stands and how large it is drawn.
+
+**How large the hand is drawn now**, same window, the box round what is drawn:
+
+| Step | Scene | Before | Now |
+|---|---|---|---|
+| 0 | First screen, the closed hand | 547 x 360 | 846 x 557 |
+| 1500 | The open hand, held out | 735 x 561 | 804 x 614 |
+| 2300 | The four modules coming out | 536 x 552 | 681 x 700 |
+| 3450 | The fingers as lines of parts | 300 x 531 | 354 x 629 |
+| 4100 | The one line that is left | 100 x 645 (cut off at the foot) | 104 x 688 (whole) |
+| 6650 | The one finger, curled | 510 x 625 | 915 x 656 |
+| 9600 | The one finger, straight | 696 x 565 | 1178 x 402 |
+| 10700 | The fingers held above the palm | 385 x 720 | 377 x 704 |
+| 11200 | The whole hand before it comes apart | 385 x 463 | 494 x 596 |
+| 12000 | The hand in parts | 584 x 695 | 583 x 692 |
+| 12990 | The mark | 487 x 627 | 492 x 633 |
+
+The first screen's hand is 1.55 times as wide and covers 2.4 times the area. The one finger
+is drawn 1.44 times as large. Three scenes are the size they were, because they already
+ran the height of the stage: the fingers held above the palm, the hand in parts, the mark.
+Before, the hand's middle was 107 to 290 px right of the stage's middle at every step
+filmed. Now it is within 30 px of the middle at 68 of 85 steps. The others are moments
+when one part swings out to a side and the view does not chase it: the thumb opening
+(58 px at step 600), the one finger being rebuilt and then curling back over its own
+housing (up to 228 px, the housing stays where it is), and the view on its way back to the
+whole hand (90 px at step 10000).
+
+**How it is built.** The canvas already filled the stage. Three things are new in the hand
+script, all used only on the laptop's stage: the hand is sized by the room above the
+words and stood in the middle of that room; a table, `STAGE_KEYS`, says at 23 steps of the
+story how much larger to draw the hand and how far to move the picture down and across,
+with a smooth line between the steps; and the one module is laid flatter (`STAGE_LAY`).
+The story's own dials and moves were not touched, so a phone's story is the same numbers
+as before. "The hand on the homepage" below says how to change any of it.
+
+**Checked.** No script error at 1440 x 900, 1512 x 860, 1366 x 768, 1280 x 720,
+1920 x 1080, 1024 x 768 and 900 x 760. At 1440 x 900, filmed at 85 steps, the hand is
+never closer than 19 px to the nav or 18 px to the words. The least room at the sides is
+56 px at 1024 x 768 and 41 px at 900 x 760. On a phone (390 x 844) and a tablet
+(768 x 1024) the hand and the words are where they were at 11 steps; the only change is
+that the dashes fill. With reduced motion the page is the same picture as before, pixel
+for pixel, at 1440, 1024 and 390 px wide. The hand's data in `index.html` (the block
+between the two `HAND-DATA` comments) is byte for byte what it was.
+
+Pictures are in `screenshots/hand-stage/`: `first-screen-1440-before.png` and
+`first-screen-1440.png`; `story-1440-before.png` and `story-1440.png`, 21 steps of the
+story each; and the story at 1024 x 768, 1280 x 720 and 1920 x 1080.
+
+**Decided here, not by Lingbo.**
+
+| Decision | Why | The option not taken |
+|---|---|---|
+| The words go under the hand, as a caption | The hand cannot be in the middle with a column of words beside it, and laid over the hand at the sides the words run into it in the open-hand scenes. Under it, the hand has the full width | Words kept on the left with a larger hand beside them: about as large, but still off to one side |
+| The caption is small: 56, 30 and 17 px | Every pixel of the caption's height is taken from the hand, which is limited by height. These are the site's own sizes, so the homepage's one exception to the five sizes is gone on a laptop | The 68 px headings kept, in a taller caption |
+| "Skip animation" in the top corner, the dashes as a rule on the bottom edge | A row for them under the caption cost the hand 46 px of height | The row kept under the caption |
+| The dashes fill bit by bit and are as long as their parts of the story | Run across the whole stage, four blocks that switch on would not say how far along the story is. This does | Four equal blocks, each lit when its caption begins |
+| The view draws back a little as the hand opens (it used to come closer) | The first screen is what everyone sees, so the closed hand is drawn as large as its room allows. The open hand is taller and needs the view further out | The first screen drawn smaller so that the view can still come closer |
+| The picture is moved to keep what is on the stage in its middle | "A more central focus": once the palm fades, the fingers alone stood 120 px left of the middle | A view that stays where it was first pointed |
+| The one finger lies flatter | At its old angle it could be drawn only 6% larger before its curl hit the nav. Flatter, it is 1.44 times as large | The old angle |
+| The fingers held above the palm, the hand in parts and the mark stay the size they were | They ran the height of the stage already; the caption takes 73 px of it and the framing gives the rest back | Making them larger by letting them run off the stage |
+| The phone and the reduced-motion page are left as they were | The phone pass waits until after Dec 1, and Lingbo's words were about the half-screen layout a laptop shows | The same caption layout on a phone |
+
+**Not done.** It has been seen only as frames from headless Chrome, like every change to
+the story: it needs one look in Chrome on the laptop that will show it, at the window size
+it will be shown at. A window less than about 600 px tall leaves the hand little room. If
+the three scene headings read too small at 30 px, the size is one line in the laptop block
+of the stylesheet (`.story-scene h2`), and a taller caption takes its height from the hand
+without anything else needing to change.
+
+### 2026-11-29: the Simulator and For teachers inside Lessons, and the Lessons page as a contents page
+
+Lingbo: "move the simulator and for teachers into the lessons section and update the
+structure of the lessons page to follow in the style of vitaly freedman". Nothing more was
+said and no question was asked back, so how those words were read is this session's: it is
+in "Decided here" below.
+
+**What "the style of Vitaly Friedman" was taken to mean.** Two things of his were read on
+the day. Nothing was taken from memory.
+
+- His own course page, <https://smart-interface-design-patterns.com/>, the one page of his
+  that lists lessons. From the top it is: a title; one line of facts ("40 video lessons +
+  4-weeks UX training"); links down the page ("Jump to details", "Jump to the table of
+  contents"); every lesson in one numbered list in one format (number, title, a paragraph,
+  "Duration", and "Coming soon!" on the ones not out yet); then what else comes with the
+  course, as a list of bold names with a line each. No lesson is folded away.
+- His Smashing Magazine articles on navigation and accordions (2017, 2021, 2022). The rules
+  used here: no menu that opens on hover; a label does one job ("avoid overloading category
+  titles with multiple functions"), so no label that is a link and also opens a menu;
+  "make links obvious by underlining them"; and, for a small site, "perhaps we don't need
+  to show all levels of navigation".
+
+**What changed.**
+
+| Where | What |
+|---|---|
+| Every page | The nav has four links, The Problem, The Kit, Lessons and Team, and the "Classroom demo" button. "Lessons" is a plain link and stays lit on the Simulator and on For teachers. The footer lists those two set in under Lessons. Home's own copy of the nav and the footer changed with them. |
+| Addresses | The Simulator is `/lessons/simulator/` (it was `/dashboard/student/simulator/`). For teachers is `/lessons/teachers/` (it was `/teachers/`). Neither old address was ever on the live site, so nothing is left at them. Every link on the site changed, and so did `scripts/screenshots.mjs` and `src/data/ratings.ts`. |
+| The Simulator | It opens for anyone. It was a page of the student dashboard and sent a visitor without the student role to the classroom demo's front door, which is why every link to it went through `/signin/?as=student`. Those are plain links now, and following one no longer makes the visitor a student. Its breadcrumb is "Lessons / Simulator". The student dashboard still links to it. |
+| For teachers | The same page, with the breadcrumb "Lessons / For teachers". |
+| Lessons | Rebuilt: see the next paragraph. |
+| Lesson 1's pages | The breadcrumb starts "Lessons" (it said "Beginner track"), so that page has one name everywhere. |
+
+**The Lessons page, from the top.**
+
+1. The title and the sentence under it, as they were, then **"On this page"**: three links
+   down the page, each with one fact. "Lessons: 1 of 4 ready to open". "Simulator: 6 steps,
+   no kit needed". "For teachers: Class time and cost". The two counts are worked out from
+   the lessons and from the simulator's steps.
+2. **Lessons**: all four lessons in one numbered list and one format: "Lesson N", the title
+   if it has one, its label ("Demo · subject to change" or "Coming soon"), and what it
+   covers. Lesson 1 also has its minutes, the button "Open Lesson 1", and its three parts as
+   numbered lines in the parts' colours, each a link with its minutes. Before, Lesson 1 was
+   a section of its own with three boxes and the others were rows under "Coming next".
+3. **Simulator**: "Six steps, from a see-saw to the finger.", the button, and the six steps
+   by name. Each name opens the simulator on that step (`#step-1` to `#step-6`, which the
+   simulator has understood since 2026-11-25).
+4. **For teachers**: the sentence about teacher notes, two buttons, and that page's five
+   sections by their own names ("In class", "What it costs", "What you need", "See it for
+   yourself", "Questions"). Each is a link to that section, with one fact beside it read
+   from the same data that page uses.
+
+All three sections use one layout: on the left what the thing is and the way in, on the
+right a ruled list of what is inside it. "Teaching it" is gone as a section: its sentence
+leads "For teachers" and its two buttons are there.
+
+New in `src/styles/global.css`: `jump` (the contents under a title), `lesson-list`, and
+`contents-list` (numbered lines that are links). `Arrow` has a fourth direction, `down`, for
+a link that goes down the same page. `LESSONS_HOME` in `src/lib/lessons.ts` is the address
+the nav, the footer and the breadcrumbs use for "Lessons".
+
+**Decided here, not by Lingbo.** Say so if any of these should change.
+
+| Choice | Why | Not taken |
+|---|---|---|
+| "The style of Vitaly Friedman" is the order of his course page and his rules for navigation | It is the one page of his that lists lessons, and the request was about a lessons page and a nav. | Copying the look of his site (its colours and type). Asking first what was meant. |
+| The two are pages inside Lessons, each with a section on the Lessons page | The simulator is a tool and needs a page of its own. For teachers is five sections, and would have tripled the Lessons page. | Folding both whole into the Lessons page. |
+| No menu under "Lessons" in the nav | There are three things in the section. His rule is that a label does one job. A menu would also have to be built twice, since Home has its own copy of the nav, two days before Dec 1. | A menu that opens on a click, holding "All lessons", "Simulator" and "For teachers". It is a small job if wanted. |
+| The addresses moved, and nothing is left at the old ones | The address, the breadcrumb and the lit nav link then all say "Lessons". Neither old address was live. | Changing the nav only. A page at each old address that sends the reader on. |
+| The simulator opens without the student role | A page listed under Lessons should open for anyone. | Keeping it behind the classroom demo. |
+| "Try the simulator" stays on Home's first screen, and Home's "Try it now" keeps its card | Lingbo's words were about the nav. From Home it is now the only way to the simulator in one click. | Taking both off Home. |
+| Lesson 1's title is large and the coming lessons' titles are small | One list in one format, as on his page, but the one lesson that opens should be found first. | All four the same size. |
+| On this page the three parts lost their one-line descriptions | They are on the lesson's own page, and the sentence under the title says what CAD is. | Three boxes with descriptions, as before. |
+| A lesson's breadcrumb says "Lessons", not "Beginner track" | The page it goes to is called Lessons in the nav, and only one track has a page. | Two names for one page. |
+| A lesson that is not out is not a link | A click that lands on "Coming soon" is wasted. Lesson 2 has a page, and this page did not link to it before either. | Linking Lesson 2's row. |
+| No "back to top" links, and nothing that sticks while scrolling | The page is under three screens at 1440px. | His longer pages have both. |
+
+**Checked.** `npm run build` makes 19 pages. `npm run check` has no error in the site's own
+files (the same nine as before, all in `screenshots/roadmap-queue/draft-source/`). A script
+followed every link between the built pages: 231 links, none broken, and every `#place`
+they name exists. `npm run shots -- rehearsal` printed no script error; the Lessons page was
+also looked at 1024px wide. `/lessons/simulator/#step-3` was opened in headless Chrome with
+no role set and showed "A four-bar". Not checked: a real browser, a real phone, and the
+phone's menu beyond the 390px pictures.
 
 ### 2026-11-25: a judge's and a teacher's read, after the overhaul
 
@@ -2267,9 +2511,45 @@ bar colours at the top of `src/scripts/sim/steps.ts` (the simulator's drawings).
 three together. To try a new colour, `oklch.com` converts between the two notations; keep
 every colour inside what a screen can show.
 
-**The hand's size.** `HAND_SIZE` draws the hand a tenth larger on a wide stage, where there
-is room. On a stage squarer than about 3:2, and on a phone, the hand already fills its place
-and is the size it was.
+**The hand's size and place.** There are two stages, chosen by the stylesheet.
+
+*Stacked* (a phone, anything narrower than 896 px, and the page with reduced motion): the
+canvas is the upper part of the stage and the words stand under it. The hand is sized by
+the canvas's shorter side and nothing below applies.
+
+*The whole stage* (a laptop, since 2026-11-29): the canvas fills the stage, the words lie
+across its foot, and the stylesheet sets `--hand-over: 1` on `.home-visual` to say so. The
+script then works in "the room", the stage above the words:
+
+- `measureCaptions()` measures how much of the stage's foot the words take: the first
+  screen's (165 px at 1440 x 900) and the tallest of the other three captions' (73 px). It
+  measures again when the window changes or the font arrives. The room grows from the one
+  to the other over the first `ROOM_GROWS` (450) steps of the second caption, and the
+  script sets `--hand-clear` on the stage, which places the shadow, the mark and "Scroll to
+  explore".
+- The hand's base size is `HAND_SIZE` (1.24) of the room's height, or of `HAND_WIDE` (0.57)
+  of the stage's width where that is less, on a stage squarer than about 3:2. `span()`
+  works that out, with a floor of 60 px for a window so low the words leave no room.
+- `STAGE_KEYS` frames the story for the room. Each row is a step and three numbers: how many
+  times larger to draw the hand than the view's own zoom does, how far down the room to set
+  the picture, and how far to the right, the last two as shares of the room's height.
+  `ride()` draws a smooth line through the rows that never overshoots one. `STAGE_BURST` is
+  the same three numbers for the hand in parts, which plays on its own clock.
+- `STAGE_LAY` (0.4 radians) lays the one module flatter across the stage. `STAGE_MARK`
+  (0.82) is the closing mark's height as a share of the room.
+
+The story's own dials and moves do not know about any of this, which is why a phone's
+story did not change when the laptop's was reframed.
+
+**To reframe a scene on the whole stage**, change its rows in `STAGE_KEYS` and look. The
+rows were set from measurements, not by eye: the story was filmed at 85 steps in headless
+Chrome with every row set to `[step, 1, 0, 0]`, the box round the drawn hand was read back
+from the canvas at each step, and the size and the two shifts that centre that box in the
+room with about 20 px to spare were worked out from it. A row's size must stay under what
+fits at every step between it and its neighbours, not only at the row itself: the open hand
+at steps 750 to 900 and the single line of parts at 3850 to 4150 are the tight places. If
+the words under the hand get taller (a larger heading, a longer sentence), the room gets
+shorter and every scene shrinks with it, so nothing needs changing for that.
 
 **The parts go on down the page, in its margins.** Below the story, a few of the same parts
 lie beside the rest of the homepage in pale sky. `litterPage()` draws each part once into a
@@ -2289,7 +2569,10 @@ the story's own parts: the story ends on the mark.
 **Below the story** the page has three sections since 2026-11-25: "The kit" (`id="kit"`,
 where "Skip animation" lands), "Try it now", and the closing lime block. The four dashes
 and "Skip animation" fade out between 95.5% and 98% of the story's scroll, so they no
-longer slide under the nav.
+longer slide under the nav. Since 2026-11-29 each dash fills from the left as the scroll
+goes through its caption's part of the story (`--fill`), and on a laptop the four are one
+rule along the foot of the stage, each as long as its part, with "Skip animation" in the
+stage's top right corner.
 
 The coming apart, the fingers loosened into lines and hopped into one, the gathering into
 the mark and the litter are the things in the story that are **not motions of the CAD**. No
@@ -2441,12 +2724,14 @@ open. The page says so and points at Reset.
 
 ## Simulator
 
-`/dashboard/student/simulator/`, reached from the "Simulator" section of the student
-dashboard. Six guided steps for Lesson 1. It is marked "Demo".
+`/lessons/simulator/`, a page of Lessons since 2026-11-29: reached from the Lessons page,
+the footer, Home, Lesson 1's "Change it" step, and the "Simulator" section of the student
+dashboard. It opens for anyone. Until that day it was `/dashboard/student/simulator/` and
+opened only for the student role. Six guided steps for Lesson 1. It is marked "Demo".
 
 | File | What |
 |---|---|
-| `src/pages/dashboard/student/simulator.astro` | The page: its markup and its styles (every class starts with `sim`). |
+| `src/pages/lessons/simulator.astro` | The page: its markup and its styles (every class starts with `sim`). |
 | `src/scripts/sim/steps.ts` | Steps 1 to 5. Each is a title, two sentences, what to notice, one question, and a small machine worked out with circles. |
 | `src/scripts/sim/finger.ts` | Step 6: the finger of the hand, with its pins found from the CAD's tables. |
 | `src/scripts/sim/sim.ts` | What the page does: draws the machine, follows the pointer, plays the motion, marks the answers. |
@@ -2577,6 +2862,12 @@ These are the poster's own parts. Every page is assembled from them.
   dashboards, which are worked in, use a main column with a sidebar (`with-aside`).
 - **Rows.** A ruled list of name and note (`rows`): parts, what you need, questions, lessons
   to come. The rules run the full width and the note keeps its measure.
+- **Contents** (`jump`, `contents-list`), since 2026-11-29, on the Lessons page. `jump` sits
+  under the page's title: "On this page", then a link down to each section with one fact
+  about it. `contents-list` is what is inside one thing, as numbered lines that are links:
+  a lesson's three parts with their minutes, the simulator's six steps. Every link is
+  underlined, and nothing is folded away. `lesson-list` is every lesson as a row in the two
+  columns of `split`.
 - **A row that opens** (`more`). For what most readers do not need: The Kit's circuit and
   specifications, The Problem's research and sources. Closed until asked for.
 - **Closing band** (`band-close`). The navy band that ends a selling page with its one
@@ -2767,9 +3058,11 @@ The plan covers the demo path and nothing else:
   page is a static Astro page under `src/`, built and published together with it.
 - **Static mock through Dec 1.** No accounts, no database, no server. Real login is a
   Roadmap item.
-- **One nav on every page:** The Problem · The Kit · Lessons · Simulator (since 2026-11-25,
-  a link that goes in as a student) · For teachers · Team, plus a
-  "Classroom demo" button. Roadmap left the nav on 2026-11-25: it is a section of Team
+- **One nav on every page:** The Problem · The Kit · Lessons · Team, plus a
+  "Classroom demo" button. Four links since 2026-11-29, when Lingbo moved the Simulator and
+  For teachers into Lessons (`/lessons/simulator/`, `/lessons/teachers/`): the Lessons page
+  lists both and the footer links to them. From 2026-11-25 until then the Simulator was a
+  nav link that went in as a student, and For teachers was one from 2026-11-24. Roadmap left the nav on 2026-11-25: it is a section of Team
   (`/team/#next`), and `/roadmap/` sends the reader there. On the homepage the product and team sections stay as
   teasers that link to the full pages. Until 2026-11-24 there was no For teachers page and
   the button said "Sign in"; a first-time visitor read that as needing an account. The page
