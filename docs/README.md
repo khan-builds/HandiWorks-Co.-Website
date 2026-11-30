@@ -39,6 +39,21 @@ prototype", `src/pages/kit.astro` and this file). Lingbo said "push to the branc
 report on it. It is the first entry under [Design changes](#design-changes). Not merged:
 `main` and the live site are at `56fc3f7`, five commits behind the branch.
 
+**2026-11-30, 09:00: the branch was merged into `main` a fifth time, as pull request 10.**
+Lingbo said "push and merge with main" after the report on the Team page. The merge carries
+six commits, everything on `LZ-C5.2` since pull request 9: how the Simulator moves
+(`3dd1c7d`), the site review's fixes with the simulator's navy stage (`57b7681`), the fix to
+the simulator's Play (`64eb05d`), the design pass (`7111131`), The Kit's "A physical
+prototype." (`63d41ab`), and the Team page without the line on what each person made ("Take
+what each person made off the Team page", committed for this merge). `main` had not changed
+since pull request 9, so nothing of a teammate's was overwritten. Before the merge the site
+was built in a private copy (18 pages, `astro check` with no errors) and every page of the
+demo path was opened at 1440 and 390 px wide: no script error, and nothing loaded from
+another site. What the "Deploy site" run and the live site showed is in that pull request's
+conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/10>. The two lines
+above this one, and entries further down that say a commit "is not merged", were written
+before this merge and are true of their own hour only.
+
 Checked against GitHub on 2026-11-24 at 11:35 Pacific.
 
 **The new site was merged into `main` on 2026-11-21, as pull request 6.** Lingbo asked for
@@ -434,6 +449,7 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 | Folder | What |
 |---|---|
 | `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. The 23 `home-*` pictures were taken once more at 20:39, with the small finger under the words traced from the CAD (the thirty-fifth commit, made after the merge that day). **The whole folder was taken again on 2026-11-29 between 21:15 and 21:18**, all 14 pages, from `dist/` as built at 21:15: the thirty-sixth commit (the site in `main` after pull request 8) plus the simulator's seventh step, which was not committed then and is the thirty-seventh commit: the folder is that commit's site. So `lessons_simulator-*` shows seven step buttons, and `lessons_beginner-*`, `lessons_teachers-*`, `dashboard_student-*` and the `home-*` picture of the simulator card say "Seven" where `main` says "Six". 58 images; nothing printed a warning. **The 23 `home-*` pictures were taken once more at 21:39**, with the small finger under the words showing only the parts the story has reached and curled at the end: a change that was not committed then (the entry "late that night" under Design changes). For them `dist/index.html` in the working folder was replaced by the homepage as it stood; the other 40 files of `dist/` are the 21:15 build. The two `lessons_simulator-*` pictures were taken again at 22:06 from `dist/` as built at 22:05, which has the change to how the Simulator moves (the thirty-ninth commit, not committed then): at rest the page looks as it did. |
+| `team-no-made/` | Team without the line on what each person made, morning of 2026-11-30, from a build of the working folder (the change was not committed then). `team-rows-1440.png` and `team-rows-390.png`: the four rows at the two widths. `team-1440.png` and `team-390.png`: the whole page. |
 | `kit-today/` | The Kit with "A physical prototype." first under "Built", morning of 2026-11-30, from a build of the working folder (the change was not committed then). `today-1440.png` and `today-390.png`: the "What exists today" block at the two widths. `kit-1440.png`, `kit-390-a.png` and `-b.png`: the whole page. |
 | `sim-navy/` | The Simulator with its navy stage, midnight of 2026-11-29, from a build of the thirty-ninth commit with the simulator's five files laid over it. `before-and-after-step-3.png`: the whole page before and after. `stages-1-to-6-1440.png`: the stage in steps 1 to 6. `page-step-5-1440.png`, `page-step-7-1440.png` (the finger and its 3D view) and `page-step-5-390.png`: whole pages. `four-bar-into-six-bar.png`: four frames of the lift's switch. `the-three-candidates.png`: the three colourings Lingbo chose from, beside the page as it was. |
 | `sim-fluid/` | How the Simulator moves since the change of 2026-11-29 (the thirty-ninth commit, on `LZ-C5.2` only). `simulator-before.gif` and `simulator-after.gif`: ten seconds each of the same mouse doing the same things on the thirty-seventh commit's simulator and on the new one, the red dot being the pointer. `press-away-before.png` and `press-away-after.png`: five frames round a press away from the handle. `four-bar-into-six-bar.png`: six frames of the lift's four-bar growing into its six-bar. |
@@ -952,6 +968,28 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
 
+### 2026-11-30, morning: Team no longer says what each person made
+
+Lingbo: "for the team page remove contributions". Each person's row carried one line on what
+they made, since 2026-11-29 ("Wrote Lesson 1, Build a Finger.", "Built the homepage and its
+moving hand.", "Built the team's first finger simulator.", "Designed the hand and built the
+rest of this site."). The four lines are gone. A row is the picture or initials, the name,
+the role and the address, and each row is 93 px high at 1440 px wide.
+
+Two files: `src/pages/team.astro` no longer prints the line, and `src/lib/team.ts` no longer
+holds it (`made` is out of the data, since nothing else read it). A bio, when a person sends
+one, takes the place under the name. Built in a private copy: 18 pages, `astro check` with no
+errors, no script error on the page, and none of the four sentences is in the built page.
+`screenshots/team-no-made/team-rows-1440.png` and `team-rows-390.png` are the rows at the two
+widths; `team-1440.png` and `team-390.png` are the whole page. Committed, pushed and merged
+into `main` the same morning, as pull request 10, when Lingbo said "push and merge with
+main".
+
+**Decided here, not by Lingbo.** "Contributions" was read as those four lines: the page has
+nothing else that says who did what. The roles ("Programming Lead") stay, since they are the
+poster's titles, and so does the Roadmap. The lines were deleted from the data and not only
+hidden: nobody on the team had confirmed them, and this file keeps their words above.
+
 ### 2026-11-30, morning: The Kit says there is a physical prototype
 
 Lingbo: "for the what exists now we have a physical prototype. and for not yet list other
@@ -1346,7 +1384,8 @@ in its own report to the coordinating session.
 5. The Kit: the cost table's height, and whether the finger should stop turning.
 6. The Problem: the 81% sentence and its extra line; the rule for "behind" on the teacher
    dashboard.
-7. Team: confirm the four lines with the team, Clarence's above all.
+7. Team: confirm the four lines with the team, Clarence's above all. Not needed since
+   2026-11-30: Lingbo had the four lines removed.
 8. Lesson 1: the names "Block" and "Drive bar"; one "Before class" or two (the new section
    and the teacher note both carry the heading); on a phone, wrap the three long code lines
    or let them scroll.
