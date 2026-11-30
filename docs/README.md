@@ -32,6 +32,16 @@ the merge that day. The first run of the new publishing step and a look at the l
 came straight after it; what they showed is written in that pull request's conversation,
 <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/6>.
 
+**It was merged again on 2026-11-29, as pull request 7.** Lingbo asked that night for the
+branch to be committed, pushed and merged. The merge carries eighteen commits, the
+seventeenth to the thirty-fourth: everything under
+[On the build machine](#on-the-build-machine) up to and including VEX's figures on The
+Problem. `main` had not changed since pull request 6, so nothing of a teammate's was
+overwritten. What the "Deploy site" run and the live site showed is in that pull request's
+conversation, <https://github.com/khan-builds/HandiWorks-Co.-Website/pull/7>. Paragraphs
+further down that say a commit "is not in `main`" were written before this merge and are
+true of their own day only. Work done after the thirty-fourth commit is not in `main`.
+
 ### On GitHub
 
 Until the merge `main` was at `5fb3427`, "Finish removing the interactive finger module
@@ -222,6 +232,18 @@ words: 54 lines added, 24 removed) and this file. GitHub's `LZ-C5.2` ends at it,
 not in `main`. `dist/`, the offline copy named below and the 23 `home-*` pictures in
 `screenshots/rehearsal/` were built from the same `index.html` before the commit.
 
+**The thirty-fourth commit, made and pushed after that on 2026-11-29, is VEX's figures on
+The Problem**: "Give VEX's price, ages and cost to go further in The Problem's comparison".
+Lingbo asked for the three "To be confirmed" cells to be researched, then said "implement
+this into the website", and then, of a list of four next steps, "do the steps 1-4": commit
+and push this change, merge the branch into `main`, delete the old offline zips and keep
+one, and check the newest offline copy in full. The name is Claude's. It changes
+`src/data/compare.ts` and `src/pages/problem.astro`, this file and the root `README.md`,
+and nothing else: another session's change to `index.html` was in the working folder at the
+time and was left out. The prices are from search results and the page says that: see
+[Design changes](#design-changes). GitHub's `LZ-C5.2` ends at it, and it is the last commit
+in `main` after pull request 7.
+
 What follows was written on 2026-11-24, before that push. The twenty-first is
 "Compare the kits on The Problem, and put the final poster's cost, circuit and next steps on
 the site". Lingbo said on 2026-11-24 "do all three stages and commit to the branch named
@@ -248,8 +270,9 @@ four files and Lessons 2 to 4's first lines under `src/content/lessons/beginner/
 `public/downloads/lesson-1-finger.ino`, `src/styles/global.css`, `src/layouts/BaseLayout.astro`,
 `src/content.config.ts`, `scripts/screenshots.mjs`, the root `README.md`, and this file.
 
-**`main` is still the merge of 2026-11-21.** Nothing since the sixteenth commit is merged,
-so the live site has none of the Simulator, the link in Lesson 1's row,
+**Until 2026-11-29 `main` was the merge of 2026-11-21** (the merge of 2026-11-29 is at the
+top of this section). Until then nothing since the sixteenth commit was merged,
+so the live site had none of the Simulator, the link in Lesson 1's row,
 the hand's new colours, the Final v3 hand on any page, the new four-into-one move, The
 Problem's robotics figures or its comparison, the cost table or the circuit diagram.
 
@@ -286,7 +309,7 @@ Roadmap is a section of Team.
 | Page | State | Still open |
 |---|---|---|
 | Home | Golam's four captions, in the poster theme, with the shared nav and footer. Since 2026-11-23 the hand is Final v3 from the CAD, the hand built round Lingbo's final motor housings (from 2026-11-18 until then it was hand v11), and every joint moves by the CAD's own numbers; beside "The kit" one finger module curls and opens, drawn from the same data. The scroll story does what each caption says: the hand starts closed and flat and opens with its fingers toward the visitor; the four finger modules come out, loosen into their parts and close into one, which is rebuilt link by link; its motion is traced from the carriage to the fingertip, each link in its own colour; and at the end the fingers drop back into the palm, the whole hand comes apart, and the parts gather into the HandiWorks mark. The same parts lie in pale sky behind the rest of the page. See [The hand on the homepage](#the-hand-on-the-homepage). Every button leads to a real page. | Lingbo has not yet seen the new hand in the story, or the new way four fingers become one (both 2026-11-23). |
-| The Problem | Rebuilt on 2026-11-24 round a comparison: two lead numbers and three lead figures on who has robotics; the LEGO question, a moving drawing, VEX's 215-page manual and what researchers say; a table of five widely used options and HelpingHand, with a "How we compare" window holding 49 mechanics concepts and every rating; Lingbo's words on what HelpingHand changes. The other 18 figures and the 36 sources fold away. Motion is Anime.js, on this page only. | Three VEX cells say "To be confirmed". The EG price list's own address is missing. Nobody on the team has read the ratings. On mechanics VEX and FIRST rate far above HelpingHand, and the page says so. |
+| The Problem | Rebuilt on 2026-11-24 round a comparison: two lead numbers and three lead figures on who has robotics; the LEGO question, a moving drawing, VEX's 215-page manual and what researchers say; a table of five widely used options and HelpingHand, with a "How we compare" window holding 49 mechanics concepts and every rating; Lingbo's words on what HelpingHand changes. The other 18 figures and the 36 sources fold away. Motion is Anime.js, on this page only. | VEX's three prices came from search results on 2026-11-29, not from VEX's own pages, and the page says so. The EG price list's own address is missing. Nobody on the team has read the ratings. On mechanics VEX and FIRST rate far above HelpingHand, and the page says so. |
 | The Kit | Since 2026-11-23, the hand and one finger of Final v3 from the CAD, in the homepage's colours, with Final v3's numbers beside them. Since 2026-11-24 the circuit from the final prototype poster, redrawn as a diagram; the earlier poster's two-motor testing table is gone. | Final v3 is not printed. The final carriage and lead screw were not uploaded, so the CAD assumes them and the page says only "a lead screw". "What is in the box" is a draft. The circuit is redrawn from the poster picture: Clarence's own file would replace it, and nobody on the team has checked the redrawing. |
 | Lessons | Since 2026-11-29 the front page of a section that also holds the Simulator (`/lessons/simulator/`) and For teachers (`/lessons/teachers/`): a contents list under the title, all four lessons in one numbered list (Lesson 1 live, Lessons 2 to 4 "Coming soon"), then a section for the Simulator and one for For teachers. The Intermediate track is one sentence. | Titles for lessons 3 and 4. |
 | Lesson 1 | Billy's lesson from `version-1`: five CAD steps, wiring, the sketch and its download, questions, teacher notes. Every page says "Draft · under team review". Since 2026-11-23 the five step models are the Final v3 finger, cut at five stages, and the lesson gives the finger's length as 291 mm. | Incomplete, in Lingbo's words on 2026-11-21. Its words are Billy's, written for an older finger, and still teach a servo. Billy has not seen the new step models. Team review (prompt 11). Wiring diagram is a labelled placeholder. No slides link. |
@@ -309,7 +332,8 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 | Folder | What |
 |---|---|
-| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). |
+| `rehearsal/` | Every page of the demo path at 1440 and 390 px wide: 14 pages since "Test your code" was removed. Taken on 2026-11-29 between 20:04 and 20:07 from the working folder as it stood just before the thirty-second commit, which holds the same site. The Simulator and For teachers are `lessons_simulator-*` and `lessons_teachers-*`; the homepage is the 23 `home-*` pictures, with the words a compact column and the one-line headings of the thirtieth commit. The removed page's two pictures were deleted. The style guide's four pictures in the folder are from 2026-11-25. 58 images. The 23 `home-*` pictures were taken again at 20:22, after the story's progress became a small finger under the words and "Skip animation" an arrow (the seventh change of that day, the thirty-third commit). The three `problem-*` pictures were taken again at 20:31 with VEX's figures in the comparison, a change not committed when they were taken. |
+| `vex-prices/` | The Problem with VEX's row filled in, 2026-11-29. `crop-table-1440.png` and `crop-table-390.png`: the comparison at both widths. `crop-window-costs-1440.png`: "How we compare" open, at the cost to go further and the rules. `window-1440.png` and `window-390.png`: the whole window. `problem-1440.png`, `problem-390-a.png`, `-b.png`: the whole page. |
 | `progress-finger/` | The row under the homepage story's words since the last change of 2026-11-29. `words-column-before-and-now.png`: the words' column on the first screen and at "Build one finger", before above and now below. `progress-finger-enlarged.png`: the finger with all four parts lit, four times its size. `first-screen-1440.png`, and `story-1440.png`, 21 steps of the story. |
 | `compact-words/` | The homepage story as it stood on the night of 2026-11-29 (the thirtieth commit), before the row under the words changed, against the late evening's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1280x720.png` and `story-1024x768.png`: the same 21 steps at two other window sizes. |
 | `hand-beside/` | The homepage story as it stood from the late evening of 2026-11-29 until that night (taken at 19:15), the words on the left and the hand as large as fits beside them inside the page's column, against that morning's. `first-screen-1440-before.png` and `first-screen-1440.png`: the first screen. `story-1440-before.png` and `story-1440.png`: 21 steps of the story on one sheet each. `story-1024x768.png`, `story-1280x720.png`, `story-1920x1080.png`: 26 steps at other window sizes. |
@@ -327,7 +351,33 @@ Screenshots, in `screenshots/` on the build machine (the folder is not in git):
 
 All but the last two were taken again on 2026-11-18.
 
-**The offline copy to open is `~/workspace/HelpingHand-site-offline-2026-11-29-progress-finger.zip`**
+**The offline copy to open, and the only one kept, is
+`~/workspace/HelpingHand-site-offline-2026-11-29-vex-prices.zip`** (18 MB), built on
+2026-11-29 at 20:32. It holds the same site as the thirty-fourth commit and as `main` after
+pull request 7. It was built before that commit, from a clean copy of the thirty-third
+commit with the two changed files laid over it (not from the working folder, because another
+session was at work there), and the commit changed no site file after it. It differs from
+the copy before it in one file, `problem/index.html`. Line 2 of its `HOW-TO-OPEN.txt` was
+rewritten after the commit to name it; the rest of that file, `serve.py` and VEX's manual
+are the earlier copy's.
+
+It was checked in full on 2026-11-29: unzipped afresh, served by its own `serve.py`, and
+opened in headless Chrome with every other host made unreachable, as in a room with no
+network. All 41 files come back byte for byte. The 16 pages load at 1440 and at 390 px wide
+with no script error, nothing asked of another host, nothing that failed to load, no
+sideways scroll, no broken picture, and the site's own font. All 8 models on the pages load
+in their viewers, and the 7 model files are real. The 56 links inside the site open, 38 of
+them to a place on a page, and the simulator's six step links each open their step. The one
+download opens. `/lessons/` and `/roadmap/` send the visitor on, and the two one-click demo
+links land on their dashboards. 45 of 45 checks. The one thing that needs the network is the
+button on The Problem that loads VEX's manual from VEX's server: in the room, open the copy
+of the manual in the zip (215 pages). Not checked: a real Windows laptop, and the 102 links
+that leave the site.
+
+**The eleven copies described from here down were deleted on 2026-11-29**, when Lingbo said
+to delete the old offline zips and keep one. What follows is the record of what each held.
+
+The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-progress-finger.zip`
 (18 MB), built on 2026-11-29 at 20:23 from the working folder: the thirty-second commit
 plus the seventh change of that day. It holds the same site as the thirty-third commit,
 which was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still
@@ -337,7 +387,7 @@ finger, "Skip animation" an arrow. Its 41 site files are `dist/` as built, compa
 file after unzipping. Line 2 of its `HOW-TO-OPEN.txt` says what it holds; the rest of that
 file, `serve.py` and VEX's manual are the earlier copy's.
 
-The copy before it is `~/workspace/HelpingHand-site-offline-2026-11-29-arduino-page-removed.zip`
+The copy before that is `~/workspace/HelpingHand-site-offline-2026-11-29-arduino-page-removed.zip`
 (18 MB), built on 2026-11-29 at 20:08 from the working folder: the thirty-first commit plus
 the removal of "Test your code". It holds the same site as the thirty-second commit, which
 was made after it with no change to the site's files; its `HOW-TO-OPEN.txt` still says the
@@ -555,6 +605,8 @@ Lingbo does these. `main` is the live site, and it changes only when Lingbo merg
   rebuilt homepage, so a teammate's edit to `index.html` starts from the new markup.
 - [x] Merge into `main`. Done on 2026-11-21, as pull request 6. Whether the "Deploy site" run
   passed and what the live site showed is in that pull request's conversation.
+- [x] Merge into `main` again. Done on 2026-11-29, as pull request 7, up to the thirty-fourth
+  commit. Its conversation holds what the run and the live site showed.
 
 ### Who owes what
 
@@ -603,10 +655,15 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
   (`public/downloads/lesson-1-finger.ino`) was written from the shield library's
   documentation and has never been compiled or run. Read it, try it on a real finger, and
   send the wiring picture: the page has none.
-- [ ] **Lingbo: VEX's price and ages, read in a browser.** The comparison on The Problem
-  says "To be confirmed" twice in VEX's row, and once more in "How we compare". VEX's store
-  refuses the tools on the build machine. They go in `src/data/compare.ts`, in the row with
-  `key: 'vex'`.
+- [ ] **Lingbo: VEX's three prices, looked at once in a browser.** Since 2026-11-29 the
+  comparison gives $1,284.99 (the Competition Starter Kit), $18.99 (the Winch and Pulley Kit)
+  and $2,149.99 (the Competition Super Kit). They came from search results, because VEX's
+  store refuses the tools on the build machine, and the page says so in three places. The
+  pages to open: `https://www.vexrobotics.com/v5-competition-starter-kit.html`,
+  `https://www.vexrobotics.com/276-1546.html` and
+  `https://www.vexrobotics.com/v5-competition-super-kit.html`. A price that differs goes in
+  `src/data/compare.ts`, in the row with `key: 'vex'`. Once they match, "from search
+  results" can come out of the cells, the line under the table and the window's rule.
 - [ ] **The team: what the kit would sell for**, or a sentence saying no price is set. The
   site gives the cost of the parts and nothing else, beside other makers' selling prices.
 - [ ] **The team: which motor is $1.16.** The cost table lists six DC motors at $1.16 and
@@ -696,6 +753,9 @@ What has not arrived by then stays a labelled placeholder on Dec 1.
 
 - [ ] A real phone. Phone widths were checked in headless Chrome only.
 - [ ] A real Windows laptop, opening the offline copy with no network.
+- [x] The offline copy with no network, in headless Chrome. Done on 2026-11-29: every page
+  at both widths, every link inside the site, every model and the download. What was checked
+  is with [the offline copy](#on-the-build-machine).
 - [ ] Hover states and the page-to-page cross-fade, which a screenshot cannot show.
 - [ ] How the scroll story feels under a real mouse wheel, trackpad and finger. Its poses
   were checked frame by frame; its smoothness in motion can only be judged by scrolling it.
@@ -715,6 +775,58 @@ What waits until after Dec 1 is under [Not in this plan](#not-in-this-plan).
 
 Newest first. Each entry says what changed and why, then what was decided during the work and
 not by Lingbo, with the option not taken. Say so if any of those should change.
+
+### 2026-11-29, after the last push: VEX's price, who its kit is for and the cost to go further
+
+Lingbo: "you go over the to be confirmed and do the researcha nd confirm it to me", and,
+after the report, "implement this into the website". Committed and pushed later that night
+as the thirty-fourth commit, when Lingbo said to, and merged into `main` with it.
+
+**What changed**, all in VEX's row of The Problem's comparison:
+
+| Cell | Before | Now | Where it comes from |
+|---|---|---|---|
+| Cost | To be confirmed | **$1,284.99**. "For one team. Price from search results, 29 Nov 2026." | Three web searches on 2026-11-29 gave it as the price on VEX's US store page for the V5 Competition Starter Kit (part 276-7030). An index site, hchq.com, has the same figure, dated 18 Aug 2026. Not read on VEX's page. |
+| Ages | To be confirmed | **Middle school and up**. "Through college. VEX gives no age." | VEX Library, "Selecting a V5 Robot Kit", last updated 11 May 2026 and opened on the build machine: "the V5 Competition kits are specifically designed to help middle school, high school, and college robotics teams be competitive". No age or grade is printed for the kit. |
+| Cost to go further, in "How we compare" | To be confirmed | **From $18.99**. "A winch and pulley kit. The next whole kit up, the Competition Super Kit, is $2,149.99. Prices from search results, 29 Nov 2026." | Search results for VEX's store pages: the Winch and Pulley Kit (part 276-1546) and the Competition Super Kit (part 276-7040; hchq.com has $2,149.99 too). Not read on VEX's pages. |
+
+In "How we compare" the rule about "To be confirmed" became "VEX's prices are the one
+exception", which says where the three prices came from and that nobody on the team has read
+them on VEX's pages. The line under the table gained "VEX's price is from search results on
+29 Nov."
+
+**Why the prices are not first-hand.** `www.vexrobotics.com` answers 403 to the build
+machine's tools, and this session was not permitted to read an archived copy of the page.
+The competition organiser's help pages, where search results put "grades 6 to 12", answered
+403 as well, so that range is not on the page.
+
+**Checked.** Built from a clean copy of the thirty-third commit with the two changed files
+laid over it: `npm run build` (18 pages) and the type check (no errors). The built page has
+no "To be confirmed" left. The row was looked at in pictures at 1440 and 390 px, and the
+window at both: `screenshots/vex-prices/`. The three `problem-*` pictures in
+`screenshots/rehearsal/` were taken again, and the offline copy rebuilt: see
+[the offline copy](#on-the-build-machine).
+
+**Decided here, not by Lingbo.**
+
+- **"From $18.99" leads the cost to go further, with $2,149.99 beside it.** The report
+  Lingbo approved gave $2,149.99, the next kit up. The window's own rule for that column is
+  "the maker's cheapest official add-on that gives the student something new to build", and
+  VEX sells small add-on kits; the Winch and Pulley Kit is the cheapest one the search found
+  on VEX's store. Not taken: $2,149.99 alone, which is unfair to VEX by the page's own rule
+  and which a judge who knows VEX would catch. It says "From" because nobody has checked
+  that no add-on is cheaper.
+- **The page says where the prices came from**, in each cell, under the table and in the
+  window. Not taken: showing them as read on VEX's page, which they were not.
+- **"Middle school and up", not an age.** VEX's sentence names teams, not ages. Not taken:
+  "Grades 6–12", the organiser's range for the competition, which could not be opened.
+- **The `tbc` flag and its grey style stay in the code**, unused, for the next cell nobody
+  can read.
+- **A new zip beside the others**, not in place of one. The others were deleted later that
+  night, when Lingbo said to keep one.
+
+**Not done.** Nobody has read the three prices on VEX's own pages: it is under
+[Who owes what](#who-owes-what). Seen in headless Chrome only.
 
 ### 2026-11-29, last that night: the story's progress as a small finger under the words, and "Skip animation" as a bare arrow
 

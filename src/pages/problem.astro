@@ -180,7 +180,7 @@ const pt = (q: number[]) => q.map((v) => v.toFixed(1)).join(',');
     </div>
     <div class="cmp-foot mt-5">
       <a class="btn btn-secondary" href="#how-we-compare" data-method-open>How we compare</a>
-      <p class="meta measure">Read on each maker’s own pages on 24 Nov 2026, one of them linked in each row.</p>
+      <p class="meta measure">Read on each maker’s own pages on 24 Nov 2026, one of them linked in each row. VEX’s price is from search results on 29 Nov.</p>
     </div>
   </section>
 
@@ -343,7 +343,7 @@ const pt = (q: number[]) => q.map((v) => v.toFixed(1)).join(',');
       <h3>The rules</h3>
       <ul class="method-rules">
         <li><strong>Other makers’ products</strong> are described only from the maker’s or organizer’s own pages. In this window each cell links to the page it was read on; the table on the page keeps one link a row. A blank means we found nothing there, not that nothing exists.</li>
-        <li><strong>“To be confirmed”</strong> marks what nobody on the team has read at its source yet. VEX’s store blocks our price check, and its ages are not on the pages we could open.</li>
+        <li><strong>VEX’s prices are the one exception.</strong> VEX’s store blocks our price check, so its three prices are the ones search results showed for VEX’s own store pages on 29 Nov 2026. Nobody on the team has read them there yet. VEX gives no age for the kit: “middle school and up” is from its help page on choosing a kit.</li>
         <li><strong>Cost</strong> is the price on the maker’s page on the day we checked, with the number of students the maker says one kit serves. <strong>Cost to go further</strong> is the maker’s cheapest official add-on that gives the student something new to build.</li>
         <li><strong>How it gets built</strong> is what the maker ships: step-by-step instructions for a set robot, nothing to build, or the student’s own design.</li>
         <li><strong>HelpingHand is rated by the same rules</strong>, from this site as it stands. Anything no lesson here teaches today is marked * (WIP), even where the hand already has the part.</li>
@@ -466,7 +466,7 @@ const pt = (q: number[]) => q.map((v) => v.toFixed(1)).join(',');
   .cmp-col-option { width: 27%; }
   .cmp-col-cost { width: 24%; }
   .cmp-col-ages { width: 15.5%; }
-  /* On a tablet the narrowest column still has to hold "To be confirmed". */
+  /* On a tablet the narrowest column still has to hold "Middle school and up". */
   @media (max-width: 63.99rem) { .cmp-col-option { width: 25%; } .cmp-col-ages { width: 19%; } }
   .cmp-table th, .cmp-table td { overflow-wrap: break-word; }
   .cmp-lead, .cmp-sub { display: block; }

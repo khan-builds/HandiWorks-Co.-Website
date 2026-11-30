@@ -5,6 +5,10 @@
  * window on the page:
  *   - Every cell about another maker's product is a fact read on that maker's own page, with
  *     the link. A cell nobody could read at its source says "To be confirmed".
+ *     One exception, since 2026-11-29 and on Lingbo's word: VEX's store refuses the tools on
+ *     the build machine, so VEX's three prices are the ones search results showed for its
+ *     store pages that day. Each cell says so, and so does the window. Nobody on the team has
+ *     read them on VEX's pages yet.
  *   - Mechanics is rated against CONCEPTS, a list merged from the seven public lists in LISTS.
  *     A concept can earn three marks: E, explained (an official lesson or help page teaches it
  *     by name); S, built from steps (the official build instructions for a set model have the
@@ -44,6 +48,7 @@ const VEX_KB_BUILD: Src = { label: 'VEX Library, Building with VEX V5', url: 'ht
 const VEX_KB_KITS: Src = { label: 'VEX Library, Selecting a V5 Robot Kit', url: 'https://kb.vex.com/hc/en-us/articles/360035591012-Selecting-a-V5-Robot-Kit' };
 const VEX_KB_V5: Src = { label: 'VEX Library, V5', url: 'https://kb.vex.com/hc/en-us/categories/360002333191-V5' };
 const VEX_STORE: Src = { label: 'VEX Robotics, V5 Competition Starter Kit', url: 'https://www.vexrobotics.com/v5-competition-starter-kit.html' };
+const VEX_STORE_MORE: Src = { label: 'VEX Robotics, Winch and Pulley Kit', url: 'https://www.vexrobotics.com/276-1546.html' };
 const MBOT: Src = { label: 'Makeblock, mBot2 product page', url: 'https://www.makeblock.com/products/buy-mbot2' };
 const MBOT_ADDON: Src = { label: 'Makeblock, mBot2 Smart World 3-in-1 Add-on Pack', url: 'https://www.makeblock.com/products/smart-world-3-in-1-add-on-pack-for-mbot2' };
 const SPHERO: Src = { label: 'Sphero, BOLT+ product page', url: 'https://sphero.com/products/sphero-bolt-plus' };
@@ -81,9 +86,9 @@ export const options: Option[] = [
     name: 'V5 Competition Starter Kit',
     maker: 'VEX Robotics',
     reach: { text: '316,271 students', detail: 'In all VEX competitions, 2024–25.', src: { label: 'REC Foundation, annual report 2024–25', url: 'https://online.flippingbook.com/view/607606491' } },
-    cost: { text: 'To be confirmed', detail: 'VEX’s store blocks our price check.', src: VEX_STORE, tbc: true },
-    ages: { text: 'To be confirmed', detail: 'Not on the pages we could open.', tbc: true },
-    more: { text: 'To be confirmed', detail: 'Next kit up: the Competition Super Kit.', src: VEX_KB_KITS, tbc: true },
+    cost: { text: '$1,284.99', detail: 'For one team. Price from search results, 29 Nov 2026.', src: VEX_STORE },
+    ages: { text: 'Middle school and up', detail: 'Through college. VEX gives no age.', src: VEX_KB_KITS },
+    more: { text: 'From $18.99', detail: 'A winch and pulley kit. The next whole kit up, the Competition Super Kit, is $2,149.99. Prices from search results, 29 Nov 2026.', src: VEX_STORE_MORE },
     build: { kind: 'steps', tag: 'Step by step first', text: 'A 215-page manual for the first robot. Teams design the next one.', src: VEX_KB_BUILD },
     circuits: { text: 'Motors and sensors plug into ports', src: VEX_KB_KITS },
     code: { text: 'Blocks, Python and C++', src: VEX_KB_V5 },
