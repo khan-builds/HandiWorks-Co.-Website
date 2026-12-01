@@ -34,24 +34,23 @@ A static demo. There are no accounts, no database and no server.
 
 Real accounts, classrooms and progress tracking are planned. Nothing of them is built.
 
-## Pages that still need review and updating
+## What is still open
 
-As of 2026-11-25. A page not listed here has no known work waiting.
+As of 2026-11-30. The full list, with who owes what, is in `docs/README.md` under "To do".
 
-| Page | What it still needs |
-|---|---|
-| Every page | On 2026-11-25 the length, layout and type of every page changed (shorter pages, one heading per section, five type sizes, the hand's colours on the lesson parts). The new look has only been seen in still pictures from headless Chrome: it needs one look in a real browser on the laptop that will show it. The phone layout was not reworked, apart from The Kit no longer running off the right edge. |
-| Home | The 3D hand is the team's current CAD, Final v3 of 22 Nov 2026, which has not been printed. Since 2026-11-29 the hand is drawn as large as fits beside the words on a laptop, scene by scene, inside the page's column so that the white space on the two sides matches (the first screen's hand is a sixth larger than it was; the open hand and the single finger are about 13% smaller); since that night the words on a laptop are a narrower column with each scroll heading on one line at 38 px, which makes the hand 6% larger again; a phone shows what it did. The scroll animation, and this new sizing of it, have only been judged from still frames: they need watching in a real browser, at the window size the demo will use. |
-| The Problem | VEX's three prices in the comparison ($1,284.99, $18.99 and $2,149.99) came from search results on 2026-11-29, and the page says so: VEX's store does not open for the tool the prices were checked with, so someone has to look at them once in a browser. The ratings behind "How we compare" have not been read by the team. The animations have only been seen in headless Chrome. |
-| The Kit | The two models and the specs beside them are Final v3's. The printed parts are a list under "The hand" (since 2026-11-30; the section "What one hand is made of" is gone), and the list says what is printed and not who prints it: that is not decided. The circuit and the specifications are one row that opens. The circuit diagram is redrawn from the team's final prototype poster and has not been checked by the team. |
-| Lessons | Rebuilt on 2026-11-29 as the front page of a section that holds the Simulator and For teachers; the new page has only been seen in still pictures. Lessons 2 to 4 have no final titles or summaries. The intermediate track is one sentence until it has a lesson. |
-| Lesson 1 (overview, CAD, Hardware, Software) | Every page of it says "Demo · subject to change". Since 2026-11-24 its hardware and software parts teach one DC motor on the motor shield, as the hand has. That rewrite, and the program it gives (`public/downloads/lesson-1-finger.ino`), have not been read by the team, compiled or tried on a finger. There is no wiring picture and no slides link. |
-| Lessons, "For teachers" | New on 2026-11-24, and a page of Lessons since 2026-11-29. "What you need" lists hex keys only for tools: nobody has said whether anything is soldered. It has no grade band, no standards and no terms for getting a kit: the team has not decided them. Its five answers are worth one read by the team. |
-| Lessons, "Simulator" | A page of Lessons since 2026-11-29; it opens for anyone. A demo: seven guided steps for Lesson 1, from a see-saw to the finger of the hand. Its wording and its questions have not been reviewed, and the words of step 5, "A parallelogram lift", added on 2026-11-29, are Claude's and have not been reviewed either. That step is on `LZ-C5.2` and not in `main`. |
-| Team | Photos and bios are missing; the page shows initials. Since 2026-11-25 the roadmap is a section of this page: the four next steps from the team's final prototype poster. A fuller roadmap has not been written. |
-| Every page | The logo is traced by hand from the team poster until the real file arrives. |
-
-The full list, with who owes what, is in `docs/README.md` under "To do".
+- **Lesson 1** is a draft, and every page of it says "Demo · subject to change". Its hardware
+  and software parts teach one DC motor on the motor shield. The program it gives
+  (`public/downloads/lesson-1-finger.ino`) has not been tried on a finger yet, and there is no
+  wiring picture. Lessons 2 to 4 have no final titles or summaries.
+- **The 3D hand** on Home and The Kit is the team's current CAD, Final v3 of 22 Nov 2026.
+  That design has not been printed. The circuit diagram on The Kit is redrawn from the team's
+  final prototype poster.
+- **The Problem:** VEX's three prices in the comparison came from search results, and the
+  page says so.
+- **The Simulator** is a first version: seven guided steps for Lesson 1.
+- **Team** shows initials until photos and bios arrive, and the logo on every page is traced
+  by hand from the team poster until the real file arrives.
+- **Phones:** the layout was checked at phone width in headless Chrome only.
 
 ## What is in this repository
 
@@ -65,8 +64,8 @@ The full list, with who owes what, is in `docs/README.md` under "To do".
 | `src/scripts/` | What the pages run in the browser: `sim/` is the simulator's seven steps, and `hand/view.ts` draws the 3D finger under the last of them. `problem/` is The Problem's motion, made with Anime.js. |
 | `src/pages/hand-data.js.ts` | Hands the homepage's hand data to the inner pages as `/hand-data.js`. |
 | `public/` | Files served as they are: 3D models, fonts, downloads (Lesson 1's sketch), and `images/`, two stills of the hand and the finger for the headers of For teachers and Lessons. |
-| `scripts/` | `check-homepage.mjs` checks the homepage's scripts before a build. `screenshots.mjs` takes review screenshots. `model-stills.mjs` renders the two stills in `public/images/` from the 3D models. `hand_motion.py` exports the homepage's moving hand from the CAD: its parts and how each one moves. `finger_outline.py` traces the small finger under the homepage story's words from that hand (run it after `hand_motion.py`). `step_to_glb.py` exports the still hand and finger models on The Kit page from the CAD. `finger_steps.py` cuts Lesson 1's five step models from that same finger. `stl_to_glb.py` made the step models the lesson had before, from the `version-1` branch, and is kept as the way back. |
-| `docs/README.md` | One file: where the site stands, the to-do list, the log of design changes, the theme (colours, type, building blocks, the wording from the team poster), and the plan with its prompts. |
+| `scripts/` | `check-homepage.mjs` checks the homepage's scripts before a build. `screenshots.mjs` takes review screenshots. `model-stills.mjs` renders the two stills in `public/images/` from the 3D models. `hand_motion.py` exports the homepage's moving hand from the CAD: its parts and how each one moves. `finger_outline.py` traces the small finger under the homepage story's words from that hand (run it after `hand_motion.py`). `step_to_glb.py` exports the still hand and finger models on The Kit page from the CAD. `finger_steps.py` cuts Lesson 1's five step models from that same finger. `stl_to_glb.py` made the step models the lesson had before, from the `version-1` branch, and is kept as the way back. `homepage-still.mjs` draws the picture that stands in for the homepage hand until its script has started, and writes it into `index.html`. `lesson-1-stills.mjs` renders the flat stills of Lesson 1's five step models. `share-card.html` is the source of the picture a shared link shows (`public/images/share.png`). |
+| `docs/` | `README.md` is the design reference and the to-do list: every open item with who owes it, how the homepage's hand is exported from the CAD, the Simulator's files, and the theme (colours, type, building blocks, the wording from the team poster). `cost-table-2026-11-24.png` is the team's cost table, the source of the costs in `src/data/compare.ts`. |
 | `.github/workflows/deploy.yml` | Builds and publishes the site on every push to `main`. |
 
 ## Run it
@@ -125,8 +124,10 @@ for 14 days.
 | Branch | What |
 |---|---|
 | `main` | The live site. |
+| `LZ-C5.2` | Where this site is worked on. It goes into `main` by pull request. |
 | `version-1` | Billy's learning app with real login and a database. It needs a server, so it is not what is published. It holds the full Lesson 1: steps, 3D models for each step, wiring, and the Arduino sketch. |
-| `a/project-setup`, `a/db-schema`, `a/auth-and-lessons`, `a/wire-frontend` | Earlier stages of `version-1`. |
+| `a/project-setup`, `a/db-schema`, `a/auth-and-lessons`, `a/wire-frontend` | Earlier stages of `version-1`: pull requests 1 to 4, still open. |
+| `feature/interactive-finger-module` | Clarence's finger simulator, built on the earlier site. Not in `main`. |
 | `nov15-hand-model` | An earlier version of the homepage hand. `main` has moved past it. |
 
 Two things that used to be on `main` left it when this site was merged on 2026-11-21 and
